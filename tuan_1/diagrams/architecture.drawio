@@ -1,0 +1,169 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="26.0.0">
+  <diagram id="architecture" name="ETL Architecture">
+    <mxGraphModel dx="1740" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1740" pageHeight="1000" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="kicker" value="CLOUD COMPUTING  /  DATA &amp;amp; ANALYTICS  /  TUẦN 1" style="text;html=1;strokeColor=none;fillColor=none;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;align=left;fontFamily=Arial;fontSize=16;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="44" y="20" width="1650" height="26" />
+        </mxCell>
+        <mxCell id="title" value="Kiến trúc AWS Glue ETL Pipeline" style="text;html=1;strokeColor=none;fillColor=none;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;align=left;fontFamily=Arial;fontSize=39;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="44" y="48" width="1650" height="55" />
+        </mxCell>
+        <mxCell id="sub" value="CSV sang Parquet  •  AWS Learner Lab  •  us-east-1  •  Thiết kế dự kiến, chưa triển khai" style="text;html=1;strokeColor=none;fillColor=none;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;align=left;fontFamily=Arial;fontSize=19;fontColor=#000000;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="44" y="105" width="1650" height="28" />
+        </mxCell>
+        <mxCell id="p1" value="" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;connectable=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="150" width="1660" height="270" />
+        </mxCell>
+        <mxCell id="h1" value="01  |  Điều phối AWS Glue Workflow" style="text;html=1;strokeColor=none;fillColor=none;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;align=left;fontFamily=Arial;fontSize=25;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="62" y="162" width="1600" height="36" />
+        </mxCell>
+        <mxCell id="wf" value="retail-etl-workflow  •  Max concurrent runs: 1  •  Các trigger có điều kiện chỉ chạy khi bước trước thành công" style="text;html=1;strokeColor=none;fillColor=none;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;align=left;fontFamily=Arial;fontSize=16;fontColor=#000000;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="62" y="197" width="1600" height="23" />
+        </mxCell>
+        <mxCell id="start" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;&lt;span style=&quot;font-size:20px;color:#000000;font-weight:bold;&quot;&gt;Scheduled Trigger&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#000000;&quot;&gt;Khởi chạy theo lịch&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=4;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;glass=0;shadow=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="64" y="239" width="200" height="88" />
+        </mxCell>
+        <mxCell id="rawc" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;&lt;span style=&quot;font-size:21px;color:#000000;font-weight:bold;&quot;&gt;Raw Crawler&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:17px;color:#000000;&quot;&gt;Quét CSV&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=4;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;glass=0;shadow=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="306" y="239" width="220" height="88" />
+        </mxCell>
+        <mxCell id="t1" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;&lt;span style=&quot;font-size:16px;color:#000000;font-weight:bold;&quot;&gt;Conditional Trigger&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:17px;color:#000000;font-weight:bold;&quot;&gt;SUCCEEDED&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=4;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;glass=0;shadow=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="568" y="239" width="184" height="88" />
+        </mxCell>
+        <mxCell id="job" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;&lt;span style=&quot;font-size:21px;color:#000000;font-weight:bold;&quot;&gt;Glue Job · PySpark&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:17px;color:#000000;&quot;&gt;G.1X × 2  |  2 DPU&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px;color:#000000;&quot;&gt;Concurrency: 1&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=4;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;glass=0;shadow=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="794" y="239" width="255" height="88" />
+        </mxCell>
+        <mxCell id="t2" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;&lt;span style=&quot;font-size:16px;color:#000000;font-weight:bold;&quot;&gt;Conditional Trigger&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:17px;color:#000000;font-weight:bold;&quot;&gt;SUCCEEDED&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=4;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;glass=0;shadow=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1091" y="239" width="184" height="88" />
+        </mxCell>
+        <mxCell id="curc" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;&lt;span style=&quot;font-size:21px;color:#000000;font-weight:bold;&quot;&gt;Curated Crawler&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:17px;color:#000000;&quot;&gt;Quét Parquet và partition&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=4;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;glass=0;shadow=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1317" y="239" width="351" height="88" />
+        </mxCell>
+        <mxCell id="wf_start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;dashPattern=7 5;" edge="1" parent="1" source="start" target="rawc">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="wf_rawc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;dashPattern=7 5;" edge="1" parent="1" source="rawc" target="t1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="wf_t1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;dashPattern=7 5;" edge="1" parent="1" source="t1" target="job">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="wf_job" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;dashPattern=7 5;" edge="1" parent="1" source="job" target="t2">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="wf_t2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;dashPattern=7 5;" edge="1" parent="1" source="t2" target="curc">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="role" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;&lt;span style=&quot;font-size:17px;color:#000000;font-weight:bold;&quot;&gt;IAM LabRole  ·  Role có sẵn cho cả 2 Crawler và Glue Job&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=4;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;glass=0;shadow=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="64" y="350" width="688" height="49" />
+        </mxCell>
+        <mxCell id="cw" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;&lt;span style=&quot;font-size:17px;color:#000000;font-weight:bold;&quot;&gt;Amazon CloudWatch  ·  Log và metrics từ Glue Job&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=4;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;glass=0;shadow=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="794" y="350" width="874" height="49" />
+        </mxCell>
+        <mxCell id="joblogs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.14588100686498856;entryY=0;entryDx=0;entryDy=0;dashed=1;dashPattern=7 5;" edge="1" parent="1" source="job" target="cw">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="p2" value="" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;connectable=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="40" y="436" width="1660" height="455" />
+        </mxCell>
+        <mxCell id="h2" value="02  |  Luồng dữ liệu và metadata" style="text;html=1;strokeColor=none;fillColor=none;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;align=left;fontFamily=Arial;fontSize=25;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="62" y="449" width="1600" height="36" />
+        </mxCell>
+        <mxCell id="s3name" value="S3 bucket dự kiến: aws-glue-etl-24110066  •  Các vùng raw, curated và athena-results là prefix trong cùng bucket." style="text;html=1;strokeColor=none;fillColor=none;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;align=left;fontFamily=Arial;fontSize=16;fontColor=#000000;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="62" y="484" width="1600" height="24" />
+        </mxCell>
+        <mxCell id="source" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;&lt;span style=&quot;font-size:21px;color:#000000;font-weight:bold;&quot;&gt;Nguồn CSV&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:18px;color:#000000;&quot;&gt;sales.csv&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px;color:#000000;&quot;&gt;10.100 dòng&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=4;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;glass=0;shadow=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="64" y="535" width="185" height="108" />
+        </mxCell>
+        <mxCell id="raw" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;&lt;span style=&quot;font-size:21px;color:#000000;font-weight:bold;&quot;&gt;Amazon S3 · Raw&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:17px;color:#000000;&quot;&gt;raw/sales/&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#000000;&quot;&gt;CSV đầu vào&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=4;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;glass=0;shadow=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="290" y="535" width="230" height="108" />
+        </mxCell>
+        <mxCell id="etl" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;&lt;span style=&quot;font-size:21px;color:#000000;font-weight:bold;&quot;&gt;Glue Job · PySpark&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:17px;color:#000000;&quot;&gt;Clean / Transform&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:17px;color:#000000;&quot;&gt;Load to Parquet&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=4;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;glass=0;shadow=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="561" y="535" width="260" height="108" />
+        </mxCell>
+        <mxCell id="curated" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;&lt;span style=&quot;font-size:19px;color:#000000;font-weight:bold;&quot;&gt;Amazon S3 · Curated&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:17px;color:#000000;&quot;&gt;curated/sales/&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#000000;&quot;&gt;Parquet · year/month&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=4;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;glass=0;shadow=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="862" y="535" width="250" height="108" />
+        </mxCell>
+        <mxCell id="athena" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;&lt;span style=&quot;font-size:21px;color:#000000;font-weight:bold;&quot;&gt;Amazon Athena&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:17px;color:#000000;&quot;&gt;Truy vấn SQL&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px;color:#000000;&quot;&gt;Sau khi ETL hoàn tất&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=4;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;glass=0;shadow=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1153" y="535" width="220" height="108" />
+        </mxCell>
+        <mxCell id="results" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;&lt;span style=&quot;font-size:20px;color:#000000;font-weight:bold;&quot;&gt;Amazon S3 · Results&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:17px;color:#000000;&quot;&gt;athena-results/&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#000000;&quot;&gt;Kết quả truy vấn&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=4;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;glass=0;shadow=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1414" y="535" width="254" height="108" />
+        </mxCell>
+        <mxCell id="data_source" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="source" target="raw">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="data_raw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="raw" target="etl">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="data_etl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="etl" target="curated">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="data_curated" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="curated" target="athena">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="data_athena" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="athena" target="results">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="rawc2" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;&lt;span style=&quot;font-size:21px;color:#000000;font-weight:bold;&quot;&gt;Raw Crawler&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#000000;&quot;&gt;Đọc schema CSV&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=4;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;glass=0;shadow=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="290" y="715" width="230" height="85" />
+        </mxCell>
+        <mxCell id="cat" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;&lt;span style=&quot;font-size:21px;color:#000000;font-weight:bold;&quot;&gt;Glue Data Catalog&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:17px;color:#000000;&quot;&gt;retail_etl_db&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:15px;color:#000000;&quot;&gt;raw_sales · curated_sales&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=4;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;glass=0;shadow=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="561" y="715" width="260" height="85" />
+        </mxCell>
+        <mxCell id="curc2" value="&lt;div style=&quot;line-height:1.35;&quot;&gt;&lt;span style=&quot;font-size:21px;color:#000000;font-weight:bold;&quot;&gt;Curated Crawler&lt;/span&gt;&lt;br&gt;&lt;span style=&quot;font-size:16px;color:#000000;&quot;&gt;Schema và partition&lt;/span&gt;&lt;/div&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;spacing=4;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontFamily=Arial;glass=0;shadow=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="862" y="715" width="250" height="85" />
+        </mxCell>
+        <mxCell id="scanraw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="raw" target="rawc2">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="scancur" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="curated" target="curc2">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="scan1" value="Quét CSV" style="text;html=1;strokeColor=none;fillColor=none;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;align=left;fontFamily=Arial;fontSize=15;fontColor=#000000;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="416" y="665" width="180" height="25" />
+        </mxCell>
+        <mxCell id="scan2" value="Quét Parquet" style="text;html=1;strokeColor=none;fillColor=none;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;align=left;fontFamily=Arial;fontSize=15;fontColor=#000000;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="998" y="665" width="220" height="25" />
+        </mxCell>
+        <mxCell id="metaraw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;dashPattern=7 5;" edge="1" parent="1" source="rawc2" target="cat">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="metacur" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;endSize=8;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;dashed=1;dashPattern=7 5;" edge="1" parent="1" source="curc2" target="cat">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="metaath" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#000000;strokeWidth=3;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;dashed=1;dashPattern=7 5;" edge="1" parent="1" source="cat" target="athena">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="691" y="847" />
+              <mxPoint x="1263" y="847" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="metatext" value="Metadata bảng và partition cho Athena" style="text;html=1;strokeColor=none;fillColor=none;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;align=center;fontFamily=Arial;fontSize=16;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="750" y="818" width="420" height="25" />
+        </mxCell>
+        <mxCell id="repeat" value="Crawler và Job ở hai phần là cùng tài nguyên." style="text;html=1;strokeColor=none;fillColor=none;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;align=left;fontFamily=Arial;fontSize=15;fontColor=#000000;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="64" y="855" width="600" height="25" />
+        </mxCell>
+        <mxCell id="legend1" value="Nét liền: Dữ liệu / đọc / ghi" style="text;html=1;strokeColor=none;fillColor=none;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;align=left;fontFamily=Arial;fontSize=18;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="908" width="340" height="29" />
+        </mxCell>
+        <mxCell id="legend2" value="Nét đứt: Điều phối thành công" style="text;html=1;strokeColor=none;fillColor=none;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;align=left;fontFamily=Arial;fontSize=18;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="405" y="908" width="400" height="29" />
+        </mxCell>
+        <mxCell id="legend3" value="Nét đứt: Metadata" style="text;html=1;strokeColor=none;fillColor=none;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;align=left;fontFamily=Arial;fontSize=18;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="825" y="908" width="375" height="29" />
+        </mxCell>
+        <mxCell id="legend4" value="Nét đứt: Giám sát" style="text;html=1;strokeColor=none;fillColor=none;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;align=left;fontFamily=Arial;fontSize=18;fontColor=#000000;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1220" y="908" width="480" height="29" />
+        </mxCell>
+        <mxCell id="foot" value="Tuần 1: S3, LabRole, VPC hiện có, Glue Database, Athena, tags Project/Owner  |  Không tạo VPC hoặc IAM Role mới." style="text;html=1;strokeColor=none;fillColor=none;verticalAlign=middle;whiteSpace=wrap;rounded=0;spacing=0;align=left;fontFamily=Arial;fontSize=17;fontColor=#000000;fontStyle=0;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="48" y="951" width="1650" height="28" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
