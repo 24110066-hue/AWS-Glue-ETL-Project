@@ -66,12 +66,12 @@ Ngày 05/12/2026, nhóm đã truy cập AWS Learner Lab, sử dụng Region `us-
 | Thành phần | Thông số |
 | --- | --- |
 | Region | `us-east-1` (N. Virginia) |
-| IAM Role | `LabRole` (role có sẵn, theo thiết kế) |
-| VPC | Kiểm tra VPC hiện có; không yêu cầu tạo VPC mới cho kiến trúc S3–Glue–Athena |
+| IAM Role | `LabRole` có sẵn; ảnh trust xác nhận Glue và Athena; quyền thực thi Job sẽ kiểm tra tuần 2 |
+| VPC | Default VPC Available, CIDR `172.31.0.0/16`; không tạo VPC mới |
 | S3 Bucket | `aws-glue-etl-24110066-24110061` |
-| Block Public Access | `true` (cấu hình ghi nhận, đối chiếu ảnh bảo mật) |
-| Default encryption | `SSE-S3` (cấu hình ghi nhận, đối chiếu ảnh bảo mật) |
-| Bucket versioning | `false` (cấu hình ghi nhận, đối chiếu thực tế) |
+| Block Public Access | `true` (đã xác nhận qua ảnh số 9) |
+| Default encryption | `SSE-S3` (dự kiến theo JSON, chưa có ảnh Properties xác nhận) |
+| Bucket versioning | `false` (dự kiến theo JSON, chưa có ảnh Properties xác nhận) |
 | Glue Database | `retail_etl_db` |
 | Athena Workgroup | `primary` |
 | Athena engine | Version 3 |
@@ -95,7 +95,7 @@ aws-glue-etl-24110066-24110061/
 
 Đường dẫn dữ liệu đầu vào: `s3://aws-glue-etl-24110066-24110061/raw/sales/sales.csv`.
 
-Vùng `curated/sales/` được dành cho dữ liệu Parquet sẽ tạo ở tuần sau. Chi tiết các object đã upload được đối chiếu với ảnh minh chứng S3.
+Vùng `curated/sales/` được dành cho dữ liệu Parquet sẽ tạo ở tuần sau. Ảnh upload xác nhận `sales.csv` 533.1 KB, thành công 100%, không có file lỗi.
 
 ### 5.3. Resource tags
 
@@ -104,9 +104,9 @@ Bộ tags thống nhất trong file cấu hình:
 | Key | Value |
 | --- | --- |
 | `Project` | `aws-glue-etl` |
-| `Owner` | `24110061-24110066` |
+| `Owner` | `24110066-24110061` |
 
-Áp dụng cho tài nguyên do nhóm tạo có hỗ trợ tagging và được Learner Lab cấp quyền. Kiểm tra giá trị thực tế bằng minh chứng S3 tags; không mặc định Glue Database đã được gắn tags nếu chưa kiểm tra.
+Áp dụng cho tài nguyên do nhóm tạo có hỗ trợ tagging và được Learner Lab cấp quyền. Ảnh [S3 tags](./evidence/8-s3-tags.png) xác nhận cả hai tag. Tags của Glue Database chưa xác nhận; cần kiểm tra và gắn nếu quyền Learner Lab cho phép.
 
 ### 5.4. Kiểm thử Athena
 
@@ -140,7 +140,7 @@ Câu lệnh kiểm tra bổ sung:
 SHOW TABLES IN retail_etl_db;
 ```
 
-Database được dự kiến chưa có bảng vì Glue Crawler chưa chạy. Đối chiếu kết quả với ảnh `013-athena-show-tables.png`.
+Đây là câu lệnh kiểm tra bổ sung, chưa có minh chứng đã chạy. Ảnh [14-athena-show-databases.png](./evidence/14-athena-show-databases.png) ghi nhận `SHOW DATABASES;` và giao diện 0 bảng/0 view.
 
 ## 6. Phân công công việc
 
@@ -168,26 +168,28 @@ Bảng dưới đây tóm tắt kế hoạch đã xây dựng trong [phan_cong_c
 | V05 | Quản lý GitHub, tổng hợp báo cáo, rà soát worklog và kết quả nhóm | 1.5 |
 | | **Tổng dự kiến** | **8.0** |
 
-**Tổng kế hoạch của nhóm: 16 giờ.** Cả hai thành viên phối hợp kiểm tra kết quả, bảo mật tài nguyên và chuẩn bị nội dung vấn đáp. Số giờ thực tế được ghi riêng trong [worklog.md](./docs/worklog.md).
+**Tổng kế hoạch của nhóm: 16 giờ.** Cả hai thành viên phối hợp kiểm tra kết quả, bảo mật tài nguyên và chuẩn bị nội dung vấn đáp. Số giờ thực tế được ghi riêng trong [worklog.csv](./docs/worklog.csv).
 
 ## 7. Minh chứng triển khai
 
-Các liên kết bên dưới tương ứng với tên file trong thư mục `evidence/` của project. Nhóm cần kiểm tra nội dung từng ảnh, đảm bảo thể hiện Account ID, Region và thời gian theo yêu cầu giảng viên.
-
 | STT | Nội dung minh chứng | File |
 | ---: | --- | --- |
-| 01–04 | Kiểm tra IAM LabRole | [01](./evidence/01-iam-labrole.png) · [02](./evidence/02-iam-labrole.png) · [03](./evidence/03-iam-labrole.png) · [04](./evidence/04-iam-labrole.png) |
-| 05 | Kiểm tra VPC | [05-vpc.png](./evidence/05-vpc.png) |
-| 06 | S3 Bucket | [06-s3-bucket.png](./evidence/06-s3-bucket.png) |
-| 07 | Tags Project/Owner | [07-s3-tags.png](./evidence/07-s3-tags.png) |
-| 08 | Bảo mật S3 | [08-s3-security.png](./evidence/08-s3-security.png) |
-| 09 | Cấu trúc thư mục S3 | [09-s3-folders.png](./evidence/09-s3-folders.png) |
-| 10 | Upload CSV | [010-upload-csv.png](./evidence/010-upload-csv.png) |
-| 11 | Glue Database | [011-glue-database.png](./evidence/011-glue-database.png) |
-| 12 | Cấu hình Athena | [012-athena-settings.png](./evidence/012-athena-settings.png) |
-| 13 | Kiểm tra bảng Athena | [013-athena-show-tables.png](./evidence/013-athena-show-tables.png) |
+| 1 | Learner Lab đang hoạt động; ngân sách hiển thị Used $0 of $50 | [1-lab-ready.png](./evidence/1-lab-ready.png) |
+| 2 | IAM LabRole – trust relationship (phần đầu) | [2-iam-labrole.png](./evidence/2-iam-labrole.png) |
+| 3 | IAM LabRole – 7 permissions policies; AccessDenied đối với ListPolicyGenerations | [3-iam-labrole.png](./evidence/3-iam-labrole.png) |
+| 4 | IAM LabRole – trust có glue.amazonaws.com và athena.amazonaws.com | [4-iam-labrole.png](./evidence/4-iam-labrole.png) |
+| 5 | IAM LabRole – phần cuối trust relationship, sts:AssumeRole | [5-iam-labrole.png](./evidence/5-iam-labrole.png) |
+| 6 | Default VPC Available; CIDR 172.31.0.0/16 | [6-vpc.png](./evidence/6-vpc.png) |
+| 7 | Tạo S3 Bucket thành công | [7-s3-bucket.png](./evidence/7-s3-bucket.png) |
+| 8 | Project=aws-glue-etl; Owner=24110066-24110061 | [8-s3-tags.png](./evidence/8-s3-tags.png) |
+| 9 | Block all public access On; Bucket owner enforced (ACLs disabled) | [9-s3-security.png](./evidence/9-s3-security.png) |
+| 10 | 5 prefix cấp gốc: raw, curated, scripts, temp, athena-results | [10-s3-folders.png](./evidence/10-s3-folders.png) |
+| 11 | Upload sales.csv thành công 100%; 533.1 KB; 0 file lỗi | [11-upload-csv.png](./evidence/11-upload-csv.png) |
+| 12 | retail_etl_db tạo lúc 04:43:49 UTC (11:43:49 UTC+7) ngày 05/12/2026 | [12-glue-database.png](./evidence/12-glue-database.png) |
+| 13 | Athena primary, engine v3; cập nhật query result location | [13-athena-settings.png](./evidence/13-athena-settings.png) |
+| 14 | SHOW DATABASES; Completed, 438 ms, queue 74 ms, Tables/Views 0/0 | [14-athena-show-databases.png](./evidence/14-athena-show-databases.png) |
 
-Bổ sung ảnh riêng của `SHOW DATABASES;`, ngân sách Learner Lab và cleanup nếu chưa lưu. Không đưa Access Key, Secret Key, Session Token, mật khẩu hoặc mã xác thực vào ảnh công khai. Có thể giữ minh chứng đầy đủ theo yêu cầu của giảng viên ở nơi chỉ nhóm và giảng viên được truy cập.
+Ảnh số 14 đã được đổi tên để phản ánh đúng câu lệnh `SHOW DATABASES;`. Chưa có minh chứng chạy riêng `SHOW TABLES;`. Các ảnh bị cắt cần bổ sung minh chứng Console/CLI có Account ID, Region và thời gian theo yêu cầu GVHD. Không đưa Access Key, Secret Key, Session Token hoặc mật khẩu lên GitHub. Ảnh số 1 ghi ngân sách trước khi kết thúc phiên; ảnh riêng sau End Lab và minh chứng xóa tài nguyên vẫn cần bổ sung.
 
 ## 8. Cấu trúc thư mục tuần 1
 
@@ -201,10 +203,11 @@ Bổ sung ảnh riêng của `SHOW DATABASES;`, ngân sách Learner Lab và clea
 | [scripts/](./scripts/) | Script sinh dữ liệu và các script hỗ trợ đã chuẩn bị |
 | README.md | Tổng quan tiến độ tuần 1 |
 
-Các template và script triển khai/kiểm tra/cleanup (nếu có) cần được kiểm tra tên bucket, tags và quyền trước khi chạy. Không ghi nhận CloudFormation hay IaC đã triển khai nếu thực tế chỉ thao tác trên Console.
+`infra/foundation.yaml`, `infra/parameters.json`, `scripts/deploy.ps1`, `scripts/verify.ps1`, `scripts/cleanup.ps1` hiện là 5 file placeholder trống cho phần automation/IaC dự kiến tuần 3. Chưa có mã triển khai hoặc kết quả chạy các file này. Tuần 1 đã triển khai bằng AWS Console; không chạy placeholder và không khai báo CloudFormation đã triển khai.
 
+Ngày 05/12/2026, ảnh Learner Lab khi đang hoạt động hiển thị `Used $0 of $50`. Sau khi bấm End Lab, thành viên xác nhận màn hình vẫn hiển thị `Used $0 of $50` (chưa có ảnh riêng sau End Lab). Chênh lệch hiển thị là $0, không phải chi phí cuối cùng vì số liệu có thể cập nhật trễ. Chưa xác nhận S3 Bucket và Glue Database đã được xóa hoặc được GVHD cho phép giữ lại. End Lab không thay thế cleanup. Không xóa LabRole, LabInstanceProfile, Default VPC hay Athena Workgroup dùng chung.
 
-Chi phí thực tế: chưa cập nhật. Không ghi chi phí bằng 0 khi chưa kiểm tra ngân sách. Sau mỗi phiên, dừng/xóa tài nguyên của nhóm theo quy định của giảng viên; không xóa LabRole, VPC mặc định hoặc tài nguyên có sẵn của lớp. Chỉ giữ tài nguyên qua phiên nếu được giảng viên cho phép.
+Giờ thực tế của cả hai thành viên vẫn để trống theo yêu cầu nhóm; từng thành viên cần điền ngày, giờ thực tế tối thiểu 8 giờ/người trước khi nộp.
 
 ## 9. Công bố sử dụng AI
 
@@ -216,6 +219,6 @@ ChatGPT được sử dụng để hỗ trợ nghiên cứu và soạn tài li�
 - [Nghiên cứu dịch vụ](./docs/nghien_cuu_dich_vu.md)
 - [Thiết kế dữ liệu](./docs/thiet_ke_du_lieu.md)
 - [Phân công công việc](./docs/phan_cong_cong_viec.md)
-- [Worklog](./docs/worklog.md)
+- [Worklog](./docs/worklog.csv)
 
 **Kết luận:** Nền tảng S3–Glue Data Catalog–Athena đã được thiết lập ở mức đã xác nhận ở trên. Nhóm tiếp tục rà soát minh chứng, tags, bảo mật, chi phí và hoàn thiện tài liệu trước khi kết thúc tuần 1. Chưa ghi nhận ETL Job, Parquet đầu ra hay Workflow đã chạy.

@@ -60,7 +60,7 @@ Số lượng bản ghi do generator thông báo là 10.100, không tính header
 
 - [Script sinh dữ liệu](../scripts/generate_data.py)
 - [File CSV](../data/sales.csv)
-- [Minh chứng upload CSV](../evidence/010-upload-csv.png)
+- [Minh chứng upload CSV](../evidence/11-upload-csv.png)
 
 ## 3. Schema đầu vào
 
@@ -169,7 +169,7 @@ Sau ETL, kỳ vọng không còn mã trùng, trường bắt buộc rỗng, giá
 
 ## 8. Bảo mật, quản lý và AI hỗ trợ
 
-Dữ liệu giả lập không chứa thông tin cá nhân khách hàng. File cấu hình ghi nhận Block Public Access bật, SSE-S3 và versioning tắt; đối chiếu với [ảnh bảo mật S3](../evidence/08-s3-security.png) để xác nhận. Không ghi thông tin xác thực vào CSV, code hoặc Git. Nhóm đã chạy generator; minh chứng upload lên Learner Lab được lưu theo tên file ở mục 2.1. Cần đối chiếu object key và dung lượng thực tế khi nghiệm thu.
+Dữ liệu giả lập không chứa thông tin cá nhân khách hàng. [Ảnh bảo mật S3](../evidence/9-s3-security.png) xác nhận Block Public Access bật và ACLs disabled. SSE-S3 và versioning tắt là giá trị dự kiến theo JSON, cần kiểm tra Properties để xác nhận. Không ghi thông tin xác thực vào CSV, code hoặc Git. Nhóm đã chạy generator; minh chứng upload lên Learner Lab được lưu theo tên file ở mục 2.1. Ảnh upload xác nhận `sales.csv` 533.1 KB, thành công 100%, không có file lỗi.
 
 ChatGPT hỗ trợ thiết kế schema, dữ liệu lỗi, logic xử lý và tiêu chí kiểm thử. Nhóm cần đối chiếu với script thực tế và giải thích được từng quy tắc.
 

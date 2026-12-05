@@ -56,7 +56,7 @@
 | Dựng nền tảng AWS | Hữu Vinh | Tân Tiến | Tài nguyên tạo thực tế đúng Region, đúng tags; không tạo IAM Role/User mới. |
 | Kiểm tra và tài liệu | Cả hai | Cả hai | Có minh chứng thật, nhật ký giờ làm cá nhân, cấu hình và README cập nhật. |
 
-Nhóm thống nhất sử dụng `us-east-1`, `LabRole`, tags `Project=aws-glue-etl` và `Owner=24110061-24110066` (MSSV của cả hai thành viên theo file cấu hình). Tên bucket thực tế: `aws-glue-etl-24110066-24110061`. Giá trị tag trên AWS cần đối chiếu ảnh minh chứng. Nếu giảng viên yêu cầu giá trị Owner khác, cập nhật đồng bộ trên tài nguyên và tài liệu. Không thực hiện đồng thời các thao tác tạo/xóa trên cùng tài nguyên khi chưa phối hợp.
+Nhóm thống nhất sử dụng `us-east-1`, `LabRole`, tags `Project=aws-glue-etl` và `Owner=24110066-24110061` (MSSV của cả hai thành viên theo file cấu hình). Tên bucket thực tế: `aws-glue-etl-24110066-24110061`. Ảnh [S3 tags](../evidence/8-s3-tags.png) xác nhận hai tag; tags Glue Database chưa xác nhận. Nếu giảng viên yêu cầu giá trị Owner khác, cập nhật đồng bộ trên tài nguyên và tài liệu. Không thực hiện đồng thời các thao tác tạo/xóa trên cùng tài nguyên khi chưa phối hợp.
 
 ## 5. Đối chiếu phân công với sản phẩm tuần 1
 
@@ -69,15 +69,15 @@ Bảng ghi nhận sản phẩm chung đã chuẩn bị hoặc triển khai, khô
 | T03 | [Generator](../scripts/generate_data.py), [CSV](../data/sales.csv); Terminal báo 10.100 bản ghi |
 | V02 | [Draw.io](../diagrams/architecture.drawio), [PNG đen trắng](../diagrams/architecture.png) |
 | V03, T04 | Bucket đã tạo ở `us-east-1`; thư mục minh chứng có ảnh IAM, VPC, tags, S3 và upload CSV; cần rà soát chi tiết các ảnh |
-| V04, T04 | Glue Database `retail_etl_db`; Athena `SHOW DATABASES;` Completed, 438 ms; chi phí và cleanup chưa xác nhận |
+| V04, T04 | Glue Database `retail_etl_db`; Athena `SHOW DATABASES;` Completed, 438 ms; ngân sách hiển thị $0/$50 sau End Lab theo xác nhận thành viên; chưa xác nhận xóa tài nguyên |
 | T05, V05 | [Minh chứng](../evidence/), [cấu hình](../infra/foundation-config.json), [README](../README.md), [báo cáo](bao_cao_tuan_1.md); Git log xác nhận đã push cấu hình và ảnh |
 
-Số giờ trong mục 3 vẫn là kế hoạch 8 giờ/người. Nhóm bổ sung ngày thực hiện, người thực hiện, số giờ và kết quả thật vào [worklog.md](worklog.md); không suy ra số giờ từ số file hay số commit.
+Số giờ trong mục 3 vẫn là kế hoạch 8 giờ/người. Nhóm bổ sung ngày thực hiện, người thực hiện, số giờ và kết quả thật vào [worklog.csv](worklog.csv); không suy ra số giờ từ số file hay số commit.
 
 ## 6. Phạm vi và nguyên tắc thực hiện
 
 - Tuần 1 chỉ nghiên cứu, thiết kế và dựng nền tảng; chưa chạy Glue Job, Crawler hay Workflow.
-- Các công việc được phân công ở trên là **kế hoạch đề xuất**, không phải xác nhận đã hoàn thành. Hai thành viên cập nhật kết quả và giờ làm thực tế trong `worklog.md`.
+- Các công việc được phân công ở trên là **kế hoạch đề xuất**, không phải xác nhận đã hoàn thành. Hai thành viên cập nhật kết quả và giờ làm thực tế trong `worklog.csv`.
 - Mỗi sinh viên phải trực tiếp tham gia, hiểu cấu hình và giải thích phần công việc của mình.
 - Không đưa AWS Access Key, Secret Key, Session Token hoặc thông tin xác thực khác lên GitHub.
 - Dừng/xóa tài nguyên dự án sau mỗi buổi theo quy định giảng viên; không xóa tài nguyên mặc định của Lab.

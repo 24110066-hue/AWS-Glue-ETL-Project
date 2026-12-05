@@ -26,7 +26,7 @@ Phạm vi tuần 1 là nghiên cứu, lựa chọn công nghệ và xác định
 | Trần Nguyễn Tân Tiến – 24110061 | Amazon S3, Glue Data Catalog, Glue Crawler, Amazon Athena, CSV và Apache Parquet; tìm hiểu schema và phân vùng dữ liệu. | 2 giờ |
 | Nguyễn Hữu Vinh – 24110066 (trưởng nhóm) | Glue Job, PySpark, Trigger, Workflow, IAM LabRole, VPC, CloudWatch; tìm hiểu giới hạn tài nguyên và phương án kiến trúc. | 1,5 giờ |
 
-Hai thành viên phối hợp rà soát tài liệu, thống nhất kiến trúc và các quy tắc ETL. Thời gian trong bảng chỉ là phần nghiên cứu dự kiến, không phải toàn bộ thời lượng tuần 1. Mỗi sinh viên cần thực hiện tối thiểu 8 giờ trong tuần và cập nhật công việc, số giờ thực tế trong [worklog.md](./worklog.md). Chi tiết nhiệm vụ được trình bày trong [phan_cong_cong_viec.md](./phan_cong_cong_viec.md).
+Hai thành viên phối hợp rà soát tài liệu, thống nhất kiến trúc và các quy tắc ETL. Thời gian trong bảng chỉ là phần nghiên cứu dự kiến, không phải toàn bộ thời lượng tuần 1. Mỗi sinh viên cần thực hiện tối thiểu 8 giờ trong tuần và cập nhật công việc, số giờ thực tế trong [worklog.csv](./worklog.csv). Chi tiết nhiệm vụ được trình bày trong [phan_cong_cong_viec.md](./phan_cong_cong_viec.md).
 
 
 ## 2. Tổng quan ETL và kiến trúc serverless
@@ -297,7 +297,7 @@ Ngày 05/12/2026, nhóm triển khai nền tảng trên AWS Learner Lab. Kết q
 | IAM/VPC/S3 security/tags/upload | Đã có danh mục ảnh minh chứng; chi tiết cần đối chiếu ảnh thực tế |
 | Glue Crawler, Glue Job, Workflow, CloudWatch | Thiết kế và nghiên cứu; chưa có kết quả chạy tuần 1 |
 
-File cấu hình thống nhất: [foundation-config.json](../infra/foundation-config.json). Tags theo file cấu hình: `Project=aws-glue-etl`, `Owner=24110061-24110066`. Các giá trị thực tế phải đối chiếu trên tài nguyên.
+File cấu hình thống nhất: [foundation-config.json](../infra/foundation-config.json). Tags theo file cấu hình: `Project=aws-glue-etl`, `Owner=24110066-24110061`. Hai tag đã được xác nhận trên S3 qua [ảnh minh chứng](../evidence/8-s3-tags.png); tags Glue Database chưa xác nhận.
 
 Kiểm tra Athena đã thực hiện:
 
