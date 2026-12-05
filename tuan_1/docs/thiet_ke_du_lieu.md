@@ -1,6 +1,8 @@
 # TUẦN 1 – THIẾT KẾ DỮ LIỆU
 
 **Đề tài:** ETL Pipeline with an AWS Glue Job (PySpark) Converting CSV to Parquet  
+**Môn học:** Cloud Computing – HK1 2026–2027  
+**Mã học phần:** CLCO332779  
 **GVHD:** Huỳnh Xuân Phụng  
 **Thành viên:** 24110061 – Trần Nguyễn Tân Tiến; 24110066 – Nguyễn Hữu Vinh (trưởng nhóm).
 
@@ -8,7 +10,7 @@
 
 Nhóm lựa chọn dữ liệu đơn hàng bán linh kiện máy tính để mô phỏng nguồn dữ liệu bán lẻ. Dữ liệu đầu vào là CSV; đầu ra dự kiến là Parquet có phân vùng theo năm và tháng, phục vụ truy vấn bằng Athena. Một bản ghi tương ứng với một đơn hàng gồm một loại sản phẩm và số lượng mua. `order_id` là khóa nghiệp vụ duy nhất của đơn hàng hợp lệ.
 
-Tuần 1 chỉ thiết kế cấu trúc dữ liệu, chuẩn bị CSV và quy tắc xử lý; chưa triển khai script ETL trên AWS Glue.
+Tuần 1 đã chuẩn bị dữ liệu CSV và quy tắc xử lý. Chương trình sinh dữ liệu đã chạy thành công trên máy tính; chưa chạy ETL trên AWS Glue.
 
 ## 2. Nguồn dữ liệu
 
@@ -38,6 +40,27 @@ Danh mục sản phẩm mô phỏng (đơn giá giả định, không phải gi�
 | Ryzen 5 7500F | CPU | 2800000 |
 
 Các thành phố: `HCM`, `Ha Noi`, `Da Nang`, `Dong Nai` (tên địa điểm dùng để mô phỏng, giữ nguyên quy ước chuỗi của bộ sinh dữ liệu).
+
+### 2.1. Kết quả tạo dữ liệu thực tế
+
+Chạy từ thư mục gốc repository trên Windows bằng Python Launcher (Python 3.14.10):
+
+```powershell
+py tuan_1/scripts/generate_data.py
+```
+
+Kết quả Terminal:
+
+```text
+Created: D:\AWS-Glue-ETL-Project\tuan_1\data\sales.csv
+Total rows: 10100
+```
+
+Số lượng bản ghi do generator thông báo là 10.100, không tính header. Mã nguồn và CSV đã được commit lên GitHub. Các thống kê lỗi chi tiết ở mục 7 là kỳ vọng theo quy tắc sinh dữ liệu, chưa phải thống kê đọc trực tiếp toàn bộ CSV.
+
+- [Script sinh dữ liệu](../scripts/generate_data.py)
+- [File CSV](../data/sales.csv)
+- [Minh chứng upload CSV](../evidence/010-upload-csv.png)
 
 ## 3. Schema đầu vào
 
@@ -107,10 +130,10 @@ Khi ghi phân vùng, Spark thường biểu diễn các khóa partition qua đư
 
 ## 6. Tổ chức dữ liệu trên Amazon S3
 
-Bucket đề xuất: `aws-glue-etl-24110066` (thêm hậu tố nếu tên không khả dụng).
+Bucket đã tạo trên AWS Learner Lab: `aws-glue-etl-24110066-24110061`, Region `us-east-1`. Cấu trúc bên dưới kết hợp đường dẫn đầu vào theo thiết kế và đường dẫn đầu ra dự kiến; các file Parquet chưa được tạo.
 
 ```text
-s3://aws-glue-etl-24110066/
+s3://aws-glue-etl-24110066-24110061/
 ├── raw/sales/sales.csv
 ├── curated/sales/
 │   └── year=2026/
@@ -124,7 +147,7 @@ s3://aws-glue-etl-24110066/
 
 Đường dẫn Parquet chỉ là minh họa. Job sẽ tạo các partition và file khi thực thi ở giai đoạn sau. Crawler đầu vào và đầu ra chỉ quét các prefix tương ứng, không quét toàn bộ bucket.
 
-Glue Database dự kiến: `retail_etl_db`; bảng `raw_sales` (CSV) và `curated_sales` (Parquet). Tên bảng phải được đối chiếu sau khi Crawler chạy.
+Glue Database `retail_etl_db` đã được tạo và Athena đã nhận diện qua `SHOW DATABASES;`. Hai bảng dự kiến: `raw_sales` (CSV) và `curated_sales` (Parquet). Tên bảng phải được đối chiếu sau khi Crawler chạy.
 
 ## 7. Tiêu chí kiểm thử dữ liệu dự kiến
 
@@ -146,11 +169,23 @@ Sau ETL, kỳ vọng không còn mã trùng, trường bắt buộc rỗng, giá
 
 ## 8. Bảo mật, quản lý và AI hỗ trợ
 
-Dữ liệu giả lập không chứa thông tin cá nhân khách hàng. Bucket bật Block Public Access và SSE-S3. Không ghi thông tin xác thực vào CSV, code hoặc Git. Nhóm tự chạy generator, kiểm tra dữ liệu và upload lên Learner Lab.
+Dữ liệu giả lập không chứa thông tin cá nhân khách hàng. File cấu hình ghi nhận Block Public Access bật, SSE-S3 và versioning tắt; đối chiếu với [ảnh bảo mật S3](../evidence/08-s3-security.png) để xác nhận. Không ghi thông tin xác thực vào CSV, code hoặc Git. Nhóm đã chạy generator; minh chứng upload lên Learner Lab được lưu theo tên file ở mục 2.1. Cần đối chiếu object key và dung lượng thực tế khi nghiệm thu.
 
 ChatGPT hỗ trợ thiết kế schema, dữ liệu lỗi, logic xử lý và tiêu chí kiểm thử. Nhóm cần đối chiếu với script thực tế và giải thích được từng quy tắc.
 
-## 9. Tài liệu tham khảo
+## 9. Liên kết với nền tảng đã triển khai
+
+| Thành phần | Giá trị |
+| --- | --- |
+| S3 input | `s3://aws-glue-etl-24110066-24110061/raw/sales/sales.csv` |
+| S3 output dự kiến | `s3://aws-glue-etl-24110066-24110061/curated/sales/` |
+| Glue Database | `retail_etl_db` |
+| Athena query results | `s3://aws-glue-etl-24110066-24110061/athena-results/` |
+| Kiểm thử metadata | `SHOW DATABASES;` — Completed, runtime 438 ms |
+
+Kết quả Athena chỉ xác nhận khả năng truy cập catalog, chưa xác nhận nội dung CSV hay Parquet. Xem [cấu hình nền tảng](../infra/foundation-config.json) và [báo cáo tuần 1](bao_cao_tuan_1.md).
+
+## 10. Tài liệu tham khảo
 
 - [PySpark DataFrame API](https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/dataframe.html)
 - [Apache Parquet](https://parquet.apache.org/docs/)

@@ -49,10 +49,10 @@ Amazon S3 là dịch vụ lưu trữ đối tượng. Dữ liệu được lưu 
 
 ### 3.2. Áp dụng vào đề tài
 
-Sử dụng một bucket để lưu dữ liệu đầu vào, dữ liệu đầu ra, mã nguồn và các kết quả truy vấn. Cấu trúc prefix dự kiến:
+Sử dụng một bucket để lưu dữ liệu đầu vào, dữ liệu đầu ra, mã nguồn và các kết quả truy vấn. Bucket đã tạo trên Learner Lab có tên `aws-glue-etl-24110066-24110061`. Cấu trúc prefix theo thiết kế và file cấu hình:
 
 ```text
-s3://<bucket-name>/
+s3://aws-glue-etl-24110066-24110061/
 ├── raw/sales/          # CSV đầu vào
 ├── curated/sales/      # Parquet đã xử lý
 ├── scripts/            # Mã nguồn PySpark
@@ -81,7 +81,7 @@ AWS Glue là dịch vụ tích hợp dữ liệu được quản lý, cung cấp
 
 Data Catalog quản lý metadata, bao gồm tên bảng, kiểu dữ liệu của cột, định dạng file, đường dẫn lưu trữ và thông tin phân vùng. Database trong Data Catalog là nơi tổ chức các bảng metadata, không phải nơi lưu toàn bộ bản ghi như một hệ quản trị cơ sở dữ liệu quan hệ.
 
-Database dự kiến: `retail_etl_db`.
+Database `retail_etl_db` đã được tạo trên AWS Glue Data Catalog và được Athena nhận diện trong truy vấn kiểm tra tuần 1.
 
 | Bảng dự kiến | Định dạng | Nguồn dữ liệu |
 | --- | --- | --- |
@@ -157,7 +157,7 @@ Tài liệu tham khảo: [AWS Glue][3], [Glue Crawler][4], [Glue Worker Types][5
 
 Amazon Athena là dịch vụ truy vấn dữ liệu theo mô hình serverless. Athena cho phép sử dụng SQL để phân tích dữ liệu lưu trên S3 mà không cần nhập toàn bộ dữ liệu vào một máy chủ cơ sở dữ liệu riêng.
 
-Trong đề tài, Athena sử dụng metadata trong Glue Data Catalog để xác định schema, vị trí và phân vùng dữ liệu. Kết quả truy vấn dự kiến được lưu tại prefix `athena-results/` theo cấu hình được Workgroup cho phép.
+Trong đề tài, Athena sử dụng metadata trong Glue Data Catalog để xác định schema, vị trí và phân vùng dữ liệu. Vị trí lưu kết quả đã được cấu hình thành công: `s3://aws-glue-etl-24110066-24110061/athena-results/`, Workgroup `primary`, Athena engine version 3.
 
 Ví dụ câu truy vấn doanh thu theo nhóm sản phẩm trong tháng 11/2026 (chạy sau khi bảng Parquet được tạo):
 
@@ -282,17 +282,42 @@ Tài liệu tham khảo: [Glue monitoring][15], [Job run information][16], [Glue
 | Báo cáo chi phí | Ghi nhận ngân sách đầu kỳ, các lần chạy và chi phí cuối đợt. |
 | Minh chứng và Git | Lưu tài liệu, mã nguồn và ảnh triển khai thật trong thư mục từng tuần. |
 
-## 10. Kết luận nghiên cứu
+## 10. Đối chiếu nghiên cứu với triển khai tuần 1
+
+Ngày 05/12/2026, nhóm triển khai nền tảng trên AWS Learner Lab. Kết quả xác nhận từ màn hình Console và Terminal:
+
+| Thành phần | Kết quả / áp dụng |
+| --- | --- |
+| Region | `us-east-1` (N. Virginia) |
+| S3 | Bucket `aws-glue-etl-24110066-24110061` đã được tạo |
+| CSV | Generator chạy thành công, 10.100 bản ghi |
+| Glue Data Catalog | Database `retail_etl_db` đã tạo |
+| Athena | `SHOW DATABASES;` trả về `default` và `retail_etl_db`; Completed |
+| Thời gian Athena | Queue 74 ms, runtime 438 ms; không phải runtime Glue Job |
+| IAM/VPC/S3 security/tags/upload | Đã có danh mục ảnh minh chứng; chi tiết cần đối chiếu ảnh thực tế |
+| Glue Crawler, Glue Job, Workflow, CloudWatch | Thiết kế và nghiên cứu; chưa có kết quả chạy tuần 1 |
+
+File cấu hình thống nhất: [foundation-config.json](../infra/foundation-config.json). Tags theo file cấu hình: `Project=aws-glue-etl`, `Owner=24110061-24110066`. Các giá trị thực tế phải đối chiếu trên tài nguyên.
+
+Kiểm tra Athena đã thực hiện:
+
+```sql
+SHOW DATABASES;
+```
+
+Thao tác này xác nhận truy cập metadata, chưa phải truy vấn dữ liệu bán hàng. Xem [báo cáo tuần 1](bao_cao_tuan_1.md), [thiết kế dữ liệu](thiet_ke_du_lieu.md) và [minh chứng](../evidence/).
+
+## 11. Kết luận nghiên cứu
 
 Phương án S3 – Glue – Athena phù hợp với mục tiêu xây dựng ETL Pipeline trên AWS Learner Lab. S3 đảm nhiệm lưu trữ, Glue thực hiện lập danh mục và xử lý dữ liệu, Athena cung cấp khả năng truy vấn SQL. PySpark và Parquet giúp triển khai quy trình làm sạch, biến đổi và tổ chức dữ liệu phục vụ phân tích.
 
-Kết quả của tài liệu là cơ sở lý thuyết và lựa chọn cấu hình dự kiến để thực hiện thiết kế kiến trúc và triển khai nền tảng trong tuần 1. Chưa có kết quả thực thi Job, Workflow, runtime hay chi phí thực tế được xác nhận trong tài liệu nghiên cứu này.
+Kết quả nghiên cứu đã được áp dụng vào thiết kế kiến trúc và triển khai nền tảng S3, Glue Data Catalog và Athena trong tuần 1. Chưa có kết quả thực thi Job, Workflow, runtime hay chi phí thực tế được xác nhận trong tài liệu nghiên cứu này.
 
-## 11. Công bố sử dụng AI
+## 12. Công bố sử dụng AI
 
 Nhóm sử dụng ChatGPT để hỗ trợ tổng hợp tài liệu kỹ thuật, diễn giải các khái niệm, đề xuất cấu hình và soạn bản nghiên cứu ban đầu. Nguyễn Hữu Vinh (trưởng nhóm) và Trần Nguyễn Tân Tiến có trách nhiệm đọc lại các tài liệu tham khảo, kiểm chứng cấu hình trên AWS Learner Lab và tự giải thích được vai trò của từng dịch vụ khi vấn đáp. Hai thành viên ghi nhận nội dung AI hỗ trợ và công việc thực tế trong worklog. Không sử dụng nội dung do AI tạo thay cho minh chứng triển khai thực tế.
 
-## 12. Tài liệu tham khảo
+## 13. Tài liệu tham khảo
 
 1. AWS – [Amazon S3 User Guide][1].
 2. AWS – [Blocking public access to your Amazon S3 storage][2].

@@ -2,6 +2,7 @@
 
 **Đề tài:** ETL Pipeline with an AWS Glue Job (PySpark) Converting CSV to Parquet  
 **Môn học:** Cloud Computing – HK1 2026–2027  
+**Mã học phần:** CLCO332779  
 **GVHD:** Huỳnh Xuân Phụng  
 **Nhóm đề tài:** Data & Analytics
 
@@ -55,9 +56,25 @@
 | Dựng nền tảng AWS | Hữu Vinh | Tân Tiến | Tài nguyên tạo thực tế đúng Region, đúng tags; không tạo IAM Role/User mới. |
 | Kiểm tra và tài liệu | Cả hai | Cả hai | Có minh chứng thật, nhật ký giờ làm cá nhân, cấu hình và README cập nhật. |
 
-Nhóm thống nhất sử dụng `us-east-1`, `LabRole`, tags `Project=aws-glue-etl` và `Owner=24110066` (MSSV trưởng nhóm đại diện tài nguyên nhóm). Nếu giảng viên yêu cầu giá trị Owner khác, cập nhật đồng bộ trên tài nguyên và tài liệu. Không thực hiện đồng thời các thao tác tạo/xóa trên cùng tài nguyên khi chưa phối hợp.
+Nhóm thống nhất sử dụng `us-east-1`, `LabRole`, tags `Project=aws-glue-etl` và `Owner=24110061-24110066` (MSSV của cả hai thành viên theo file cấu hình). Tên bucket thực tế: `aws-glue-etl-24110066-24110061`. Giá trị tag trên AWS cần đối chiếu ảnh minh chứng. Nếu giảng viên yêu cầu giá trị Owner khác, cập nhật đồng bộ trên tài nguyên và tài liệu. Không thực hiện đồng thời các thao tác tạo/xóa trên cùng tài nguyên khi chưa phối hợp.
 
-## 5. Phạm vi và nguyên tắc thực hiện
+## 5. Đối chiếu phân công với sản phẩm tuần 1
+
+Bảng ghi nhận sản phẩm chung đã chuẩn bị hoặc triển khai, không khẳng định từng người đã hoàn tất toàn bộ nhiệm vụ được giao. Hai thành viên xác nhận phần đóng góp cá nhân trong worklog.
+
+| Mã nhiệm vụ | Sản phẩm / kết quả chung của nhóm |
+| --- | --- |
+| T01, V01 | [Tài liệu nghiên cứu dịch vụ](nghien_cuu_dich_vu.md) |
+| T02 | [Thiết kế dữ liệu](thiet_ke_du_lieu.md), quy tắc làm sạch và partition dự kiến |
+| T03 | [Generator](../scripts/generate_data.py), [CSV](../data/sales.csv); Terminal báo 10.100 bản ghi |
+| V02 | [Draw.io](../diagrams/architecture.drawio), [PNG đen trắng](../diagrams/architecture.png) |
+| V03, T04 | Bucket đã tạo ở `us-east-1`; thư mục minh chứng có ảnh IAM, VPC, tags, S3 và upload CSV; cần rà soát chi tiết các ảnh |
+| V04, T04 | Glue Database `retail_etl_db`; Athena `SHOW DATABASES;` Completed, 438 ms; chi phí và cleanup chưa xác nhận |
+| T05, V05 | [Minh chứng](../evidence/), [cấu hình](../infra/foundation-config.json), [README](../README.md), [báo cáo](bao_cao_tuan_1.md); Git log xác nhận đã push cấu hình và ảnh |
+
+Số giờ trong mục 3 vẫn là kế hoạch 8 giờ/người. Nhóm bổ sung ngày thực hiện, người thực hiện, số giờ và kết quả thật vào [worklog.md](worklog.md); không suy ra số giờ từ số file hay số commit.
+
+## 6. Phạm vi và nguyên tắc thực hiện
 
 - Tuần 1 chỉ nghiên cứu, thiết kế và dựng nền tảng; chưa chạy Glue Job, Crawler hay Workflow.
 - Các công việc được phân công ở trên là **kế hoạch đề xuất**, không phải xác nhận đã hoàn thành. Hai thành viên cập nhật kết quả và giờ làm thực tế trong `worklog.md`.

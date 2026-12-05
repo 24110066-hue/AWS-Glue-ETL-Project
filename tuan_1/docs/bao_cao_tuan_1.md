@@ -5,15 +5,16 @@
 | Thông tin | Nội dung |
 | --- | --- |
 | Môn học | Cloud Computing đợt 2 – HK1 2026–2027 |
+| Mã học phần | CLCO332779 |
 | Nhóm đề tài | Data & Analytics |
 | Giảng viên hướng dẫn | Huỳnh Xuân Phụng |
 | Sinh viên | 24110061 – Trần Nguyễn Tân Tiến |
 | Trưởng nhóm | 24110066 – Nguyễn Hữu Vinh |
 | Giai đoạn | Tuần 1 – Khảo sát, thiết kế và triển khai nền tảng |
-| Thời gian thực hiện | [Điền ngày bắt đầu và ngày kết thúc thực tế] |
-| Repository | [Điền đường dẫn GitHub] |
+| Thời gian thực hiện | Chuẩn bị tài liệu và dữ liệu trước phiên Lab; triển khai AWS ngày 05/12/2026 (ngày kết thúc tuần và giờ cá nhân theo worklog) |
+| Repository | [AWS-Glue-ETL-Project](https://github.com/24110066-hue/AWS-Glue-ETL-Project) |
 
-> **Trạng thái:** Bản báo cáo tuần 1 đã soạn phần nghiên cứu và thiết kế. Các mục xác nhận triển khai, ảnh chụp, chi phí, giờ làm và kết quả kiểm thử AWS cần được nhóm cập nhật sau khi thực hiện trên AWS Learner Lab. Không sử dụng nội dung dự kiến như bằng chứng đã triển khai.
+> **Trạng thái:** Bản cập nhật theo kết quả triển khai nền tảng ngày 05/12/2026. S3, Glue Database và kiểm tra Athena đã được xác nhận; chi tiết một số ảnh, chi phí, cleanup và giờ làm cá nhân cần đối chiếu. Chưa chạy ETL Job hoặc Workflow.
 
 ## 1. Giới thiệu đề tài
 
@@ -72,34 +73,13 @@ Xem nội dung nghiên cứu và các tài liệu tham khảo chi tiết tại [
 
 ### 4.1. Sơ đồ kiến trúc logic
 
-Sơ đồ dưới đây mô tả thiết kế toàn bộ hệ thống, không khẳng định tài nguyên đã triển khai. Mũi tên liền thể hiện luồng dữ liệu hoặc thao tác với metadata; mũi tên nét đứt thể hiện điều phối, quyền hoặc giám sát.
+![Sơ đồ kiến trúc AWS Glue ETL Pipeline](../diagrams/architecture.png)
 
-```mermaid
-flowchart TD
-    Source[CSV giả lập] --> Raw[S3 raw/sales/]
-    subgraph AWS["AWS Cloud - us-east-1"]
-        Raw --> CR[Raw Crawler]
-        Raw --> Job[Glue Job - PySpark]
-        subgraph WF[Glue Workflow]
-            Start[Scheduled Trigger] -.-> CR
-            CR -.->|Succeeded| Job
-            Job -.->|Succeeded| CC[Curated Crawler]
-        end
-        Job --> Curated[S3 curated/sales/ - Partitioned Parquet]
-        Curated --> CC
-        CR --> Catalog[Glue Data Catalog]
-        CC --> Catalog
-        Catalog --> Athena[Amazon Athena]
-        Curated --> Athena
-        Athena --> Results[S3 athena-results/]
-        Role[IAM LabRole] -.-> CR
-        Role -.-> Job
-        Role -.-> CC
-        Job -.-> Logs[Amazon CloudWatch]
-    end
-```
+[Sơ đồ Draw.io chỉnh sửa được](../diagrams/architecture.drawio).
 
-Sơ đồ Draw.io và ảnh xuất PNG sẽ được lưu tại `../diagrams/architecture.drawio` và `../diagrams/architecture.png` sau khi nhóm hoàn thành. Sơ đồ cần tách luồng dữ liệu khỏi luồng kích hoạt để làm rõ Crawler chỉ tạo metadata, không trực tiếp truyền hoặc chuyển đổi dữ liệu.
+Sơ đồ đen trắng mô tả kiến trúc tổng thể. Các kiểu nét và chú giải phân biệt luồng dữ liệu, luồng điều phối, metadata và giám sát. Crawler chỉ khám phá schema, không chuyển CSV thành Parquet. Workflow dự kiến bắt đầu bằng Scheduled Trigger, sau đó Conditional Trigger kích hoạt Job và Crawler đầu ra khi tác vụ trước thành công. Athena truy vấn dữ liệu qua Data Catalog; không phải một Glue Job trong Workflow.
+
+Tuần 1 mới triển khai nền tảng S3–Glue Data Catalog–Athena; các khối Job, Crawler, Trigger, Workflow và giám sát Glue là thiết kế cho giai đoạn sau.
 
 ### 4.2. Luồng xử lý dự kiến
 
@@ -118,7 +98,7 @@ Sơ đồ Draw.io và ảnh xuất PNG sẽ được lưu tại `../diagrams/arc
 | Region | `us-east-1` | Chọn và xác nhận |
 | IAM Role | `LabRole` | Kiểm tra role có sẵn |
 | VPC | VPC hiện có (nếu có), không tạo VPC mới | Kiểm tra và ghi nhận |
-| S3 Bucket | `aws-glue-etl-24110066` | Tạo, cấu hình và upload CSV |
+| S3 Bucket | `aws-glue-etl-24110066-24110061` | Tạo, cấu hình và upload CSV |
 | Glue Database | `retail_etl_db` | Tạo database |
 | Athena | Kết quả tại `athena-results/` nếu Workgroup cho phép | Cấu hình, kiểm tra catalog |
 | Glue Raw Crawler | `retail-raw-crawler` | Thiết kế |
@@ -129,13 +109,13 @@ Sơ đồ Draw.io và ảnh xuất PNG sẽ được lưu tại `../diagrams/arc
 | Workflow | `retail-etl-workflow`, concurrency 1 | Thiết kế |
 | Output | Parquet (Snappy), partition year/month | Thiết kế |
 | Monitoring | CloudWatch | Thiết kế |
-| Tags | `Project=aws-glue-etl`, `Owner=24110066` | Gắn trên tài nguyên hỗ trợ tags |
+| Tags | `Project=aws-glue-etl`, `Owner=24110061-24110066` | Gắn trên tài nguyên hỗ trợ tags |
 
-Tên bucket thông thường cần khả dụng; nếu phải thêm hậu tố, cập nhật tất cả các đường dẫn và tài liệu cấu hình. Giá trị Owner sử dụng MSSV trưởng nhóm đại diện nhóm, có thể thay đổi theo quy định cụ thể của giảng viên.
+Tên bucket thực tế đã được cập nhật thành `aws-glue-etl-24110066-24110061`. Owner trong file cấu hình gồm MSSV cả hai thành viên; đối chiếu giá trị tags trên AWS. Các cấu hình Glue Job và Workflow vẫn là dự kiến.
 
 ## 5. Thiết kế và chuẩn bị dữ liệu
 
-Dữ liệu giả lập được sinh bằng Python, không sử dụng thông tin khách hàng thực. File `sales.csv` dự kiến có 10.100 dòng dữ liệu: 10.000 dòng gốc và 100 dòng trùng bổ sung, không tính header. Script sử dụng seed 42, dữ liệu ngày trong khoảng từ 01/01/2026 đến 01/12/2026.
+Dữ liệu giả lập được sinh bằng Python, không sử dụng thông tin khách hàng thực. File `sales.csv` đã được sinh thành công, Terminal báo 10.100 dòng dữ liệu: 10.000 dòng gốc và 100 dòng trùng bổ sung, không tính header. Script sử dụng seed 42, dữ liệu ngày trong khoảng từ 01/01/2026 đến 01/12/2026.
 
 | Trường đầu vào | Kiểu logic | Ý nghĩa |
 | --- | --- | --- |
@@ -150,6 +130,19 @@ Dữ liệu giả lập được sinh bằng Python, không sử dụng thông t
 Dữ liệu cố tình chứa trường thiếu, số lượng âm, khoảng trắng thừa và bản ghi trùng. Sau khi loại trùng và loại các bản ghi không hợp lệ theo quy tắc generator, số dòng hợp lệ dự kiến là 9.867. Đây là kỳ vọng lý thuyết để kiểm thử, không phải kết quả Glue Job thực tế. Đầu ra bổ sung `total_amount = quantity × unit_price`, `year` và `month`.
 
 Xem schema chi tiết, dữ liệu mẫu, quy tắc kiểm tra và cách tính số dòng dự kiến tại [thiet_ke_du_lieu.md](thiet_ke_du_lieu.md).
+
+Kết quả chạy tại máy tính:
+
+```powershell
+py tuan_1/scripts/generate_data.py
+```
+
+```text
+Created: D:\AWS-Glue-ETL-Project\tuan_1\data\sales.csv
+Total rows: 10100
+```
+
+Python Launcher báo phiên bản 3.14.10. Đây là Python trên máy tính dùng để sinh CSV, không phải phiên bản Spark/Python của Glue Job.
 
 ## 6. Quy trình triển khai nền tảng trên AWS Learner Lab
 
@@ -166,19 +159,19 @@ Tạo General purpose bucket tại `us-east-1` với các thiết lập sau:
 
 | Thuộc tính | Giá trị yêu cầu / đề xuất |
 | --- | --- |
-| Bucket name | `aws-glue-etl-24110066` hoặc tên thực tế khả dụng |
+| Bucket name | `aws-glue-etl-24110066-24110061` (đã tạo) |
 | Object Ownership | ACLs disabled (Bucket owner enforced) |
 | Block Public Access | Bật tất cả |
 | Default encryption | SSE-S3 |
 | Versioning | Disable |
 | Object Lock | Disable |
 | Project tag | `aws-glue-etl` |
-| Owner tag | `24110066` |
+| Owner tag | `24110061-24110066` (theo file cấu hình) |
 
 Tạo các prefix và upload CSV vào đúng vị trí. S3 sử dụng object key/prefix, các thư mục hiển thị trong Console là cách biểu diễn logic.
 
 ```text
-s3://aws-glue-etl-24110066/
+s3://aws-glue-etl-24110066-24110061/
 ├── raw/sales/sales.csv
 ├── curated/sales/
 ├── scripts/
@@ -190,11 +183,11 @@ Không tạo thủ công các partition năm/tháng và không đưa file Parque
 
 ### 6.3. Tạo Glue Database
 
-Mở AWS Glue → Data Catalog → Databases → Add database. Tạo `retail_etl_db` với mô tả `Retail Sales ETL Pipeline`; vị trí có thể để trống do các bảng sẽ có vị trí dữ liệu riêng. Gắn tags Project/Owner nếu được hỗ trợ và quyền Lab cho phép; ghi nhận lỗi nếu thao tác bị hạn chế. Chưa cần tạo Crawler hoặc Job trong tuần 1.
+Trong giao diện Glue đã sử dụng: Data Catalog → Catalog explorer → AWSDataCatalog → Databases → Create database. Tạo `retail_etl_db` với mô tả `Retail Sales ETL Pipeline`; vị trí có thể để trống do các bảng sẽ có vị trí dữ liệu riêng. Gắn tags Project/Owner nếu được hỗ trợ và quyền Lab cho phép; ghi nhận lỗi nếu thao tác bị hạn chế. Chưa cần tạo Crawler hoặc Job trong tuần 1.
 
 ### 6.4. Chuẩn bị Athena
 
-Mở Athena → Query editor → Settings. Nếu Workgroup cho phép kết quả do người dùng cấu hình, đặt vị trí `s3://aws-glue-etl-24110066/athena-results/`. Nếu Workgroup ghi đè hoặc dùng managed query results, tuân theo cấu hình được phép, ghi nhận khác biệt; không sửa Workgroup dùng chung khi chưa được phép.
+Mở Athena → Query editor → Settings. Nếu Workgroup cho phép kết quả do người dùng cấu hình, đặt vị trí `s3://aws-glue-etl-24110066-24110061/athena-results/`. Nếu Workgroup ghi đè hoặc dùng managed query results, tuân theo cấu hình được phép, ghi nhận khác biệt; không sửa Workgroup dùng chung khi chưa được phép.
 
 Chạy kiểm tra metadata:
 
@@ -202,11 +195,11 @@ Chạy kiểm tra metadata:
 SHOW DATABASES;
 ```
 
-Kỳ vọng nhìn thấy `retail_etl_db` khi quyền truy cập và catalog phù hợp. Không tuyên bố truy vấn dữ liệu bán hàng thành công vì bảng CSV và Parquet chưa được tạo trong tuần này.
+Kết quả thực tế trả về `default` và `retail_etl_db`, trạng thái Completed. Workgroup `primary`, Athena v3, time in queue 74 ms, runtime 438 ms. Tại thời điểm ảnh kiểm tra, giao diện hiển thị Tables (0) và Views (0). Không tuyên bố truy vấn dữ liệu bán hàng thành công vì bảng CSV và Parquet chưa được tạo trong tuần này.
 
 ### 6.5. Ghi nhận cấu hình và quản lý phiên
 
-Lưu các tên tài nguyên thực tế và thông số vào `../infra/foundation-config.json`. Đây là file ghi nhận cấu hình, không phải CloudFormation template có thể tự triển khai. Tuần 1 ưu tiên thao tác Console để hiểu cấu hình; không bắt buộc tạo stack IaC nếu chưa cần hoặc chưa được cấp quyền.
+Tên tài nguyên và thông số đã được lưu trong [foundation-config.json](../infra/foundation-config.json), kiểm tra cú pháp thành công bằng `py -m json.tool tuan_1/infra/foundation-config.json` và push ở commit `d6a8378`. Đây là file ghi nhận cấu hình, không phải CloudFormation template có thể tự triển khai. Tuần 1 ưu tiên thao tác Console để hiểu cấu hình; không bắt buộc tạo stack IaC nếu chưa cần hoặc chưa được cấp quyền.
 
 ## 7. Bảo mật và tuân thủ quy định Learner Lab
 
@@ -224,53 +217,52 @@ Lưu các tên tài nguyên thực tế và thông số vào `../infra/foundatio
 
 ## 8. Kết quả và minh chứng thực tế
 
-Bảng này cần điền sau khi thao tác trên AWS; các tên ảnh là quy ước lưu file, chưa khẳng định ảnh đã tồn tại. Mỗi minh chứng phải thể hiện Account ID, Region và thời gian theo yêu cầu giảng viên (có thể chụp kèm thông tin phiên đối với dịch vụ toàn cục). Không chụp hoặc công khai credentials. Nếu repository công khai, trao đổi với giảng viên về cách nộp minh chứng có Account ID qua kênh phù hợp.
+### 8.1. Kết quả đã xác nhận
 
-| STT | Hạng mục | File trong `../evidence/` | Trạng thái / kết quả thực tế |
-| ---: | --- | --- | --- |
-| 1 | Learner Lab và ngân sách ban đầu | `01-learner-lab.png` | Chưa cập nhật |
-| 2 | Region us-east-1 | `02-region.png` | Chưa cập nhật |
-| 3 | IAM LabRole | `03-iam-labrole.png` | Chưa cập nhật |
-| 4 | VPC hiện có | `04-vpc.png` | Chưa cập nhật |
-| 5 | S3 Bucket | `05-s3-bucket.png` | Chưa cập nhật |
-| 6 | Tags Project/Owner | `06-s3-tags.png` | Chưa cập nhật |
-| 7 | Cấu hình bảo mật S3 | `07-s3-security.png` | Chưa cập nhật |
-| 8 | Cấu trúc prefix | `08-s3-folders.png` | Chưa cập nhật |
-| 9 | Upload CSV | `09-upload-csv.png` | Chưa cập nhật |
-| 10 | Glue Database và tags (nếu được phép) | `10-glue-database.png` | Chưa cập nhật |
-| 11 | Athena – kiểm tra catalog | `11-athena.png` | Chưa cập nhật |
-| 12 | Kiểm tra chi phí cuối phiên | `12-budget.png` | Chưa cập nhật |
-| 13 | Dọn tài nguyên dự án | `13-cleanup.png` | Chưa cập nhật |
-
-### 8.1. Thông tin tài nguyên thực tế
-
-| Thông tin | Giá trị thực tế cần điền |
+| Hạng mục | Kết quả |
 | --- | --- |
-| Thời gian triển khai (kèm múi giờ) | — |
-| AWS Account ID (nộp theo yêu cầu GVHD) | — |
-| Region | — |
-| IAM LabRole / kết quả kiểm tra quyền | — |
-| VPC ID, CIDR, trạng thái (nếu có và xem được) | — |
-| S3 Bucket name | — |
-| S3 tags, mã hóa, Block Public Access | — |
-| CSV object key, kích thước và số dòng đã đối chiếu | — |
-| Glue Database, tags | — |
-| Athena Workgroup, vị trí kết quả | — |
-| Kết quả SHOW DATABASES | — |
-| Trạng thái dọn tài nguyên | — |
+| Môi trường | AWS Learner Lab, Region `us-east-1`, ngày 05/12/2026 |
+| Dữ liệu nguồn | Generator báo 10.100 bản ghi CSV; file và script đã commit |
+| S3 Bucket | `aws-glue-etl-24110066-24110061` đã tạo |
+| Glue Database | `retail_etl_db` đã tạo, mô tả Retail Sales ETL Pipeline |
+| Athena | Workgroup `primary`, Athena engine v3 |
+| Query result location | `s3://aws-glue-etl-24110066-24110061/athena-results/` |
+| Kiểm tra catalog | `SHOW DATABASES;` — Completed; trả về `default`, `retail_etl_db` |
+| Time in queue / runtime Athena | 74 ms / 438 ms |
+| Tables / Views | 0 / 0 trên màn hình Editor lúc kiểm tra |
+| GitHub | Cấu hình đã push (commit `d6a8378`); ảnh minh chứng đã push (commit `08bf448`) |
 
-### 8.2. Tiêu chí nghiệm thu tuần 1
+Runtime Athena không phải runtime hoặc DPU usage của Glue Job. Không có số liệu ETL đầu ra trong tuần 1.
 
-- [ ] Đã rà soát nghiên cứu dịch vụ và tài liệu tham khảo.
-- [ ] Đã hoàn thiện sơ đồ Draw.io và PNG.
-- [ ] Đã chạy generator, kiểm tra CSV thực tế.
-- [ ] Đã kiểm tra Region, LabRole và VPC; ghi nhận hạn chế quyền nếu có.
-- [ ] Đã tạo S3 đúng cấu hình bảo mật, tags và upload CSV.
-- [ ] Đã tạo Glue Database, kiểm tra Athena và ghi nhận tags.
-- [ ] Đã chụp minh chứng AWS và cập nhật kết quả thực tế.
-- [ ] Đã sao lưu, dọn tài nguyên theo quy định và ghi nhận chi phí.
-- [ ] Hai sinh viên đã ghi nhận tối thiểu 8 giờ thực tế/người.
-- [ ] Đã cập nhật README, báo cáo, source và cấu hình trên GitHub.
+### 8.2. Danh mục ảnh minh chứng
+
+Tên file dưới đây khớp danh sách ảnh trong VS Code. Git log xác nhận đợt push ảnh đã thành công. Nội dung chi tiết các ảnh IAM, VPC, tags, bảo mật và upload cần được nhóm đối chiếu trực tiếp, không suy ra trạng thái AWS chỉ từ tên file.
+
+| STT | Hạng mục | Minh chứng |
+| --- | --- | --- |
+| 01–04 | IAM LabRole | [01](../evidence/01-iam-labrole.png), [02](../evidence/02-iam-labrole.png), [03](../evidence/03-iam-labrole.png), [04](../evidence/04-iam-labrole.png) |
+| 05 | VPC | [05-vpc.png](../evidence/05-vpc.png) |
+| 06 | S3 Bucket | [06-s3-bucket.png](../evidence/06-s3-bucket.png) |
+| 07 | Tags | [07-s3-tags.png](../evidence/07-s3-tags.png) |
+| 08 | Bảo mật S3 | [08-s3-security.png](../evidence/08-s3-security.png) |
+| 09 | Cấu trúc prefix | [09-s3-folders.png](../evidence/09-s3-folders.png) |
+| 10 | Upload CSV | [010-upload-csv.png](../evidence/010-upload-csv.png) |
+| 11 | Glue Database | [011-glue-database.png](../evidence/011-glue-database.png) |
+| 12 | Athena settings | [012-athena-settings.png](../evidence/012-athena-settings.png) |
+| 13 | Athena SHOW TABLES | [013-athena-show-tables.png](../evidence/013-athena-show-tables.png) |
+
+Ảnh `SHOW DATABASES;` đã được quan sát trong quá trình kiểm thử; bổ sung bản lưu riêng vào repository nếu chưa có. Cần kiểm tra kết quả thực tế trong ảnh SHOW TABLES trước khi ghi nhận câu lệnh đó đã chạy thành công. Bổ sung minh chứng ngân sách và cleanup. Ảnh nộp cần có Account ID, Region và thời gian theo yêu cầu GVHD, không để lộ thông tin xác thực.
+
+### 8.3. Cấu hình cần đối chiếu minh chứng
+
+| Hạng mục | Giá trị thiết kế / ghi nhận trong cấu hình |
+| --- | --- |
+| IAM | LabRole; kiểm tra trust relationship và quyền Glue trước tuần 2 |
+| VPC | Không tạo VPC mới; đối chiếu VPC hiện có với ảnh 05 |
+| Tags | `Project=aws-glue-etl`, `Owner=24110061-24110066`; chưa xác nhận tag Glue Database |
+| S3 security | Block Public Access bật, SSE-S3, versioning tắt theo JSON |
+| CSV trên S3 | `raw/sales/sales.csv`; đối chiếu object key và dung lượng với ảnh upload |
+| Worklog, chi phí, cleanup | Chưa có số liệu xác nhận cá nhân hoặc ngân sách/cleanup |
 
 ## 9. Quản lý chi phí và dọn tài nguyên
 
@@ -310,7 +302,11 @@ Các rủi ro dự kiến gồm: LabRole không có đủ quyền cho Glue, buck
 
 | Vấn đề thực tế | Cách xử lý | Kết quả |
 | --- | --- | --- |
-| Chưa cập nhật | — | — |
+| Chưa có Learner Lab lúc chuẩn bị | Nghiên cứu, thiết kế và tạo CSV trước; triển khai khi truy cập được Lab | Đã truy cập Lab ngày 05/12/2026 |
+| Lệnh `python` không được nhận diện | Dùng `py` (Python Launcher) | Generator chạy thành công, 10.100 bản ghi |
+| Tên bucket khác thiết kế ban đầu | Cập nhật tên bucket và đường dẫn Athena trong JSON | JSON hợp lệ, đã push commit `d6a8378` |
+| Giao diện Glue mới không có Databases ở menu chính | Mở Catalog explorer, AWSDataCatalog rồi Databases | Đã tạo `retail_etl_db` |
+| Git push bị từ chối và xung đột modify/delete | Pull rebase, giữ phiên bản nghiên cứu của nhóm và hoàn tất rebase | Push thành công; trạng thái sạch ở lần kiểm tra sau khi push cấu hình |
 
 ## 12. Cấu trúc sản phẩm nộp tuần 1
 
@@ -335,7 +331,7 @@ tuan_1/
 └── README.md
 ```
 
-Cấu trúc trên là danh mục sản phẩm cần hoàn thiện, không phải danh sách xác nhận toàn bộ file đã tồn tại. Repository GitHub của nhóm sẽ tổ chức theo từng tuần; hiện chỉ tập trung vào `tuan_1`.
+Repository được tổ chức theo từng tuần. Các file YAML, parameters và PowerShell hỗ trợ đã được chuẩn bị trong repository; chưa có minh chứng triển khai CloudFormation hay chạy các script đó. Cần đối chiếu tên bucket và tags trước khi sử dụng. Worklog được hoàn thiện theo giờ thực tế của hai thành viên.
 
 ## 13. Công bố nội dung được AI hỗ trợ
 
@@ -343,7 +339,7 @@ Nhóm sử dụng ChatGPT để tham khảo kiến trúc và dịch vụ AWS, g�
 
 ## 14. Kết luận tuần 1
 
-Phương án thiết kế sử dụng kiến trúc serverless với S3, AWS Glue và Athena, tách dữ liệu nguồn và dữ liệu đầu ra, bổ sung metadata trong Data Catalog và dự kiến điều phối Crawler → Job → Crawler. Thiết kế hướng đến tuân thủ giới hạn Learner Lab và tránh tạo tài nguyên không cần thiết. Nhóm cần hoàn tất triển khai nền tảng, kiểm tra thực tế, bổ sung sơ đồ và minh chứng, xác nhận số giờ làm và cleanup để nghiệm thu tuần 1. Chỉ sau khi có các kết quả thực tế mới cập nhật trạng thái hoàn thành trong báo cáo và README.
+Phương án thiết kế sử dụng kiến trúc serverless với S3, AWS Glue và Athena, tách dữ liệu nguồn và dữ liệu đầu ra, bổ sung metadata trong Data Catalog và dự kiến điều phối Crawler → Job → Crawler. Thiết kế hướng đến tuân thủ giới hạn Learner Lab và tránh tạo tài nguyên không cần thiết. Nhóm đã chuẩn bị sơ đồ, dữ liệu nguồn và triển khai các thành phần nền tảng S3, Glue Database, Athena; truy vấn metadata thành công và mã nguồn, cấu hình, ảnh minh chứng đã được cập nhật lên GitHub. Trước khi nghiệm thu tuần 1, nhóm cần rà soát chi tiết minh chứng, xác nhận giờ thực tế của từng thành viên, ghi nhận chi phí và cleanup. Chưa ghi nhận Crawler, Glue Job, Workflow hoặc Parquet đầu ra đã chạy.
 
 ## 15. Tài liệu tham khảo
 
