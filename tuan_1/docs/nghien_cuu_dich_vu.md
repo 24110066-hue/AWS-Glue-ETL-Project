@@ -294,10 +294,10 @@ Ngày 05/12/2026, nhóm triển khai nền tảng trên AWS Learner Lab. Kết q
 | Glue Data Catalog | Database `retail_etl_db` đã tạo |
 | Athena | `SHOW DATABASES;` trả về `default` và `retail_etl_db`; Completed |
 | Thời gian Athena | Queue 74 ms, runtime 438 ms; không phải runtime Glue Job |
-| IAM/VPC/S3 security/tags/upload | Đã có danh mục ảnh minh chứng; chi tiết cần đối chiếu ảnh thực tế |
+| IAM/VPC/S3 security/tags/upload | Đã có minh chứng IAM, VPC, S3 tags, upload; CLI xác nhận Glue tags, SSE-S3, Versioning và cleanup |
 | Glue Crawler, Glue Job, Workflow, CloudWatch | Thiết kế và nghiên cứu; chưa có kết quả chạy tuần 1 |
 
-File cấu hình thống nhất: [foundation-config.json](../infra/foundation-config.json). Tags theo file cấu hình: `Project=aws-glue-etl`, `Owner=24110066-24110061`. Hai tag đã được xác nhận trên S3 qua [ảnh minh chứng](../evidence/8-s3-tags.png); tags Glue Database chưa xác nhận.
+File cấu hình thống nhất: [foundation-config.json](../infra/foundation-config.json). Tags theo file cấu hình: `Project=aws-glue-etl`, `Owner=24110066-24110061`. Hai tag đã được xác nhận trên S3 qua [ảnh minh chứng](../evidence/8-s3-tags.png); tags Glue Database đã được gắn và xác nhận qua [AWS CLI](../evidence/15-glue-tags.png).
 
 Kiểm tra Athena đã thực hiện:
 
@@ -307,11 +307,15 @@ SHOW DATABASES;
 
 Thao tác này xác nhận truy cập metadata, chưa phải truy vấn dữ liệu bán hàng. Xem [báo cáo tuần 1](bao_cao_tuan_1.md), [thiết kế dữ liệu](thiet_ke_du_lieu.md) và [minh chứng](../evidence/).
 
+Trước cleanup, [CLI kiểm kê](../evidence/16-resource-check.png) xác nhận tài nguyên nền tảng tồn tại, chưa có Glue Job, Crawler và Workflow. [SSE-S3](../evidence/17-s3-encryption.png) được xác nhận qua `AES256`; [Versioning](../evidence/18-s3-versioning.png) trả `None`.
+
+Nhóm đã xóa `retail_etl_db` và làm trống, xóa bucket `aws-glue-etl-24110066-24110061` bằng AWS CLI. Tại 14:20:51 ngày 05/12/2026 (UTC+7), [ảnh kiểm tra cleanup](../evidence/20-cleanup-check.png) xác nhận danh sách S3 bucket rỗng, Glue Database chỉ còn `default`, danh sách Glue Job/Crawler/Workflow đều rỗng trong `us-east-1`. Không xóa LabRole, LabInstanceProfile, Default VPC hay Athena Workgroup `primary`. Cấu hình và CSV cục bộ được giữ để tái triển khai tuần 2.
+
 ## 11. Kết luận nghiên cứu
 
 Phương án S3 – Glue – Athena phù hợp với mục tiêu xây dựng ETL Pipeline trên AWS Learner Lab. S3 đảm nhiệm lưu trữ, Glue thực hiện lập danh mục và xử lý dữ liệu, Athena cung cấp khả năng truy vấn SQL. PySpark và Parquet giúp triển khai quy trình làm sạch, biến đổi và tổ chức dữ liệu phục vụ phân tích.
 
-Kết quả nghiên cứu đã được áp dụng vào thiết kế kiến trúc và triển khai nền tảng S3, Glue Data Catalog và Athena trong tuần 1. Chưa có kết quả thực thi Job, Workflow, runtime hay chi phí thực tế được xác nhận trong tài liệu nghiên cứu này.
+Kết quả nghiên cứu đã được áp dụng vào thiết kế kiến trúc và triển khai nền tảng S3, Glue Data Catalog và Athena trong tuần 1. Chưa có kết quả thực thi Job, Workflow hay runtime/DPU Glue. Ngân sách hiển thị đã ghi nhận $0/$50 trước cleanup cuối, không phải số liệu thanh toán cuối kỳ. Các kết quả thực tế và minh chứng được trình bày trong báo cáo tuần 1.
 
 ## 12. Công bố sử dụng AI
 

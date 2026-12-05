@@ -56,7 +56,7 @@
 | Dựng nền tảng AWS | Hữu Vinh | Tân Tiến | Tài nguyên tạo thực tế đúng Region, đúng tags; không tạo IAM Role/User mới. |
 | Kiểm tra và tài liệu | Cả hai | Cả hai | Có minh chứng thật, nhật ký giờ làm cá nhân, cấu hình và README cập nhật. |
 
-Nhóm thống nhất sử dụng `us-east-1`, `LabRole`, tags `Project=aws-glue-etl` và `Owner=24110066-24110061` (MSSV của cả hai thành viên theo file cấu hình). Tên bucket thực tế: `aws-glue-etl-24110066-24110061`. Ảnh [S3 tags](../evidence/8-s3-tags.png) xác nhận hai tag; tags Glue Database chưa xác nhận. Nếu giảng viên yêu cầu giá trị Owner khác, cập nhật đồng bộ trên tài nguyên và tài liệu. Không thực hiện đồng thời các thao tác tạo/xóa trên cùng tài nguyên khi chưa phối hợp.
+Nhóm thống nhất sử dụng `us-east-1`, `LabRole`, tags `Project=aws-glue-etl` và `Owner=24110066-24110061` (MSSV của cả hai thành viên theo file cấu hình). Tên bucket thực tế: `aws-glue-etl-24110066-24110061`. Ảnh [S3 tags](../evidence/8-s3-tags.png) xác nhận hai tag; [Glue tags](../evidence/15-glue-tags.png) xác nhận hai tag trên database. Nếu giảng viên yêu cầu giá trị Owner khác, cập nhật đồng bộ trên tài nguyên và tài liệu. Không thực hiện đồng thời các thao tác tạo/xóa trên cùng tài nguyên khi chưa phối hợp.
 
 ## 5. Đối chiếu phân công với sản phẩm tuần 1
 
@@ -68,11 +68,13 @@ Bảng ghi nhận sản phẩm chung đã chuẩn bị hoặc triển khai, khô
 | T02 | [Thiết kế dữ liệu](thiet_ke_du_lieu.md), quy tắc làm sạch và partition dự kiến |
 | T03 | [Generator](../scripts/generate_data.py), [CSV](../data/sales.csv); Terminal báo 10.100 bản ghi |
 | V02 | [Draw.io](../diagrams/architecture.drawio), [PNG đen trắng](../diagrams/architecture.png) |
-| V03, T04 | Bucket đã tạo ở `us-east-1`; thư mục minh chứng có ảnh IAM, VPC, tags, S3 và upload CSV; cần rà soát chi tiết các ảnh |
-| V04, T04 | Glue Database `retail_etl_db`; Athena `SHOW DATABASES;` Completed, 438 ms; ngân sách hiển thị $0/$50 sau End Lab theo xác nhận thành viên; chưa xác nhận xóa tài nguyên |
+| V03, T04 | Bucket đã tạo ở `us-east-1`; có ảnh IAM, VPC, tags, S3, upload CSV; [SSE-S3](../evidence/17-s3-encryption.png) và [Versioning](../evidence/18-s3-versioning.png) đã xác nhận |
+| V04, T04 | Glue Database `retail_etl_db` đã tạo, gắn tags; Athena `SHOW DATABASES;` Completed, 438 ms; [kiểm kê](../evidence/16-resource-check.png) và [cleanup](../evidence/20-cleanup-check.png) đã xác nhận; ngân sách $0/$50 ghi nhận trước cleanup cuối |
 | T05, V05 | [Minh chứng](../evidence/), [cấu hình](../infra/foundation-config.json), [README](../README.md), [báo cáo](bao_cao_tuan_1.md); Git log xác nhận đã push cấu hình và ảnh |
 
 Số giờ trong mục 3 vẫn là kế hoạch 8 giờ/người. Nhóm bổ sung ngày thực hiện, người thực hiện, số giờ và kết quả thật vào [worklog.csv](worklog.csv); không suy ra số giờ từ số file hay số commit.
+
+Cleanup được phân công trong V04, phối hợp rà soát minh chứng ở T04/T05 và V05. Kết quả nhóm xác nhận lúc 14:20:51 ngày 05/12/2026 (UTC+7); giờ và đóng góp cá nhân do từng thành viên điền. Không tăng hoặc tự xác nhận số giờ dựa trên kết quả nhóm.
 
 ## 6. Phạm vi và nguyên tắc thực hiện
 

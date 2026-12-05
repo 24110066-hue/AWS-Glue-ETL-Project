@@ -169,7 +169,7 @@ Sau ETL, kỳ vọng không còn mã trùng, trường bắt buộc rỗng, giá
 
 ## 8. Bảo mật, quản lý và AI hỗ trợ
 
-Dữ liệu giả lập không chứa thông tin cá nhân khách hàng. [Ảnh bảo mật S3](../evidence/9-s3-security.png) xác nhận Block Public Access bật và ACLs disabled. SSE-S3 và versioning tắt là giá trị dự kiến theo JSON, cần kiểm tra Properties để xác nhận. Không ghi thông tin xác thực vào CSV, code hoặc Git. Nhóm đã chạy generator; minh chứng upload lên Learner Lab được lưu theo tên file ở mục 2.1. Ảnh upload xác nhận `sales.csv` 533.1 KB, thành công 100%, không có file lỗi.
+Dữ liệu giả lập không chứa thông tin cá nhân khách hàng. [Ảnh bảo mật S3](../evidence/9-s3-security.png) xác nhận Block Public Access bật và ACLs disabled. [CLI mã hóa](../evidence/17-s3-encryption.png) xác nhận SSE-S3 (AES256); [CLI Versioning](../evidence/18-s3-versioning.png) trả None, nghĩa là chưa bật Versioning. Cả S3 và Glue Database đã có Project/Owner tags trước cleanup ([S3](../evidence/8-s3-tags.png), [Glue](../evidence/15-glue-tags.png)). Không ghi thông tin xác thực vào CSV, code hoặc Git. Nhóm đã chạy generator; minh chứng upload lên Learner Lab được lưu theo tên file ở mục 2.1. Ảnh upload xác nhận `sales.csv` 533.1 KB, thành công 100%, không có file lỗi.
 
 ChatGPT hỗ trợ thiết kế schema, dữ liệu lỗi, logic xử lý và tiêu chí kiểm thử. Nhóm cần đối chiếu với script thực tế và giải thích được từng quy tắc.
 
@@ -184,6 +184,8 @@ ChatGPT hỗ trợ thiết kế schema, dữ liệu lỗi, logic xử lý và ti
 | Kiểm thử metadata | `SHOW DATABASES;` — Completed, runtime 438 ms |
 
 Kết quả Athena chỉ xác nhận khả năng truy cập catalog, chưa xác nhận nội dung CSV hay Parquet. Xem [cấu hình nền tảng](../infra/foundation-config.json) và [báo cáo tuần 1](bao_cao_tuan_1.md).
+
+Sau cleanup ngày 05/12/2026, bucket và database nhóm đã được xóa ([minh chứng](../evidence/20-cleanup-check.png)). Các URI ở trên là cấu hình đã sử dụng, không phải tài nguyên còn tồn tại. Giữ file CSV và generator trên Git; khi sang tuần 2, tái tạo nền tảng, upload lại CSV và kiểm tra Athena. Chưa có dữ liệu Parquet thực tế.
 
 ## 10. Tài liệu tham khảo
 
