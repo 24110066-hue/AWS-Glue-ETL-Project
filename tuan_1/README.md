@@ -203,28 +203,14 @@ Bổ sung ảnh riêng của `SHOW DATABASES;`, ngân sách Learner Lab và clea
 
 Các template và script triển khai/kiểm tra/cleanup (nếu có) cần được kiểm tra tên bucket, tags và quyền trước khi chạy. Không ghi nhận CloudFormation hay IaC đã triển khai nếu thực tế chỉ thao tác trên Console.
 
-## 9. Tiến độ và các công việc cần hoàn tất
-
-- [x] Soạn tài liệu nghiên cứu dịch vụ AWS.
-- [x] Thiết kế kiến trúc và chuẩn bị sơ đồ.
-- [x] Chạy chương trình tạo CSV (10.100 bản ghi).
-- [x] Truy cập AWS Learner Lab ở `us-east-1`.
-- [x] Tạo S3 Bucket.
-- [x] Tạo Glue Database.
-- [x] Cấu hình Athena và kiểm tra `SHOW DATABASES;` thành công.
-- [x] Cập nhật file cấu hình nền tảng và đồng bộ GitHub.
-- [ ] Rà soát ảnh IAM, VPC, tags, bảo mật S3, upload CSV và kết quả `SHOW TABLES;`.
-- [ ] Xác nhận toàn bộ ảnh minh chứng đã được push lên GitHub.
-- [ ] Cập nhật báo cáo theo kết quả triển khai thực tế và xác nhận worklog tối thiểu 8 giờ cho mỗi sinh viên.
-- [ ] Ghi nhận chi phí, thực hiện cleanup theo quy định và lưu minh chứng.
 
 Chi phí thực tế: chưa cập nhật. Không ghi chi phí bằng 0 khi chưa kiểm tra ngân sách. Sau mỗi phiên, dừng/xóa tài nguyên của nhóm theo quy định của giảng viên; không xóa LabRole, VPC mặc định hoặc tài nguyên có sẵn của lớp. Chỉ giữ tài nguyên qua phiên nếu được giảng viên cho phép.
 
-## 10. Công bố sử dụng AI
+## 9. Công bố sử dụng AI
 
 ChatGPT được sử dụng để hỗ trợ nghiên cứu và soạn tài liệu, đề xuất kiến trúc, tạo sơ đồ, sinh mã Python tạo dữ liệu, hướng dẫn cấu hình AWS, kiểm tra JSON và xử lý lỗi Git. Các thành viên chịu trách nhiệm rà soát nội dung, thực hiện thao tác thực tế, lưu minh chứng và giải thích toàn bộ cấu hình/mã nguồn khi vấn đáp. Không sử dụng kết quả AI làm thay thế cho minh chứng triển khai trên AWS Learner Lab.
 
-## 11. Tài liệu liên quan
+## 10. Tài liệu liên quan
 
 - [Báo cáo tuần 1](./docs/bao_cao_tuan_1.md)
 - [Nghiên cứu dịch vụ](./docs/nghien_cuu_dich_vu.md)
