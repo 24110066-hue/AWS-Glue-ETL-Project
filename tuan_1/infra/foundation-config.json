@@ -1,0 +1,31 @@
+
+{
+    "project": "aws-glue-etl",
+    "owner": "24110061-24110066",
+    "region": "us-east-1",
+    "iam_role": "LabRole",
+    "vpc": {
+        "create_new": false
+    },
+    "s3": {
+        "bucket": "aws-glue-etl-24110066-24110061",
+        "block_public_access": true,
+        "encryption": "SSE-S3",
+        "versioning": false,
+        "prefixes": [
+            "raw/sales/",
+            "curated/sales/",
+            "scripts/",
+            "temp/",
+            "athena-results/"
+        ]
+    },
+    "glue": {
+        "database": "retail_etl_db"
+    },
+    "athena": {
+        "workgroup": "primary",
+        "result_prefix": "athena-results/",
+        "output_location": "s3://aws-glue-etl-24110066-24110061/athena-results/"
+    }
+}
