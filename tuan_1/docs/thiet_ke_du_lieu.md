@@ -185,7 +185,7 @@ ChatGPT hỗ trợ thiết kế schema, dữ liệu lỗi, logic xử lý và ti
 
 Kết quả Athena chỉ xác nhận khả năng truy cập catalog, chưa xác nhận nội dung CSV hay Parquet. Xem [cấu hình nền tảng](../infra/foundation-config.json) và [báo cáo tuần 1](bao_cao_tuan_1.md).
 
-Sau cleanup ngày 05/12/2026, bucket và database nhóm đã được xóa ([minh chứng](../evidence/20-cleanup-check.png)). Các URI ở trên là cấu hình đã sử dụng, không phải tài nguyên còn tồn tại. Giữ file CSV và generator trên Git; khi sang tuần 2, tái tạo nền tảng, upload lại CSV và kiểm tra Athena. Chưa có dữ liệu Parquet thực tế.
+Sau cleanup ngày 05/12/2026, bucket và database nhóm đã được xóa ([minh chứng](../evidence/19-cleanup-check.png)). Các URI ở trên là cấu hình đã sử dụng, không phải tài nguyên còn tồn tại. Giữ file CSV và generator trên Git; khi sang tuần 2, tái tạo nền tảng, upload lại CSV và kiểm tra Athena. Chưa có dữ liệu Parquet thực tế.
 
 ## 10. Tài liệu tham khảo
 

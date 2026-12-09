@@ -309,7 +309,7 @@ Thao tác này xác nhận truy cập metadata, chưa phải truy vấn dữ li�
 
 Trước cleanup, [CLI kiểm kê](../evidence/16-resource-check.png) xác nhận tài nguyên nền tảng tồn tại, chưa có Glue Job, Crawler và Workflow. [SSE-S3](../evidence/17-s3-encryption.png) được xác nhận qua `AES256`; [Versioning](../evidence/18-s3-versioning.png) trả `None`.
 
-Nhóm đã xóa `retail_etl_db` và làm trống, xóa bucket `aws-glue-etl-24110066-24110061` bằng AWS CLI. Tại 14:20:51 ngày 05/12/2026 (UTC+7), [ảnh kiểm tra cleanup](../evidence/20-cleanup-check.png) xác nhận danh sách S3 bucket rỗng, Glue Database chỉ còn `default`, danh sách Glue Job/Crawler/Workflow đều rỗng trong `us-east-1`. Không xóa LabRole, LabInstanceProfile, Default VPC hay Athena Workgroup `primary`. Cấu hình và CSV cục bộ được giữ để tái triển khai tuần 2.
+Nhóm đã xóa `retail_etl_db` và làm trống, xóa bucket `aws-glue-etl-24110066-24110061` bằng AWS CLI. Tại 14:20:51 ngày 05/12/2026 (UTC+7), [ảnh kiểm tra cleanup](../evidence/19-cleanup-check.png) xác nhận danh sách S3 bucket rỗng, Glue Database chỉ còn `default`, danh sách Glue Job/Crawler/Workflow đều rỗng trong `us-east-1`. Không xóa LabRole, LabInstanceProfile, Default VPC hay Athena Workgroup `primary`. Cấu hình và CSV cục bộ được giữ để tái triển khai tuần 2.
 
 ## 11. Kết luận nghiên cứu
 

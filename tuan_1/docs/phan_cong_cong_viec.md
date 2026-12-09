@@ -69,7 +69,7 @@ Bảng ghi nhận sản phẩm chung đã chuẩn bị hoặc triển khai, khô
 | T03 | [Generator](../scripts/generate_data.py), [CSV](../data/sales.csv); Terminal báo 10.100 bản ghi |
 | V02 | [Draw.io](../diagrams/architecture.drawio), [PNG đen trắng](../diagrams/architecture.png) |
 | V03, T04 | Bucket đã tạo ở `us-east-1`; có ảnh IAM, VPC, tags, S3, upload CSV; [SSE-S3](../evidence/17-s3-encryption.png) và [Versioning](../evidence/18-s3-versioning.png) đã xác nhận |
-| V04, T04 | Glue Database `retail_etl_db` đã tạo, gắn tags; Athena `SHOW DATABASES;` Completed, 438 ms; [kiểm kê](../evidence/16-resource-check.png) và [cleanup](../evidence/20-cleanup-check.png) đã xác nhận; ngân sách $0/$50 ghi nhận trước cleanup cuối |
+| V04, T04 | Glue Database `retail_etl_db` đã tạo, gắn tags; Athena `SHOW DATABASES;` Completed, 438 ms; [kiểm kê](../evidence/16-resource-check.png) và [cleanup](../evidence/19-cleanup-check.png) đã xác nhận; ngân sách $0/$50 ghi nhận trước cleanup cuối |
 | T05, V05 | [Minh chứng](../evidence/), [cấu hình](../infra/foundation-config.json), [README](../README.md), [báo cáo](bao_cao_tuan_1.md); Git log xác nhận đã push cấu hình và ảnh |
 
 Số giờ trong mục 3 vẫn là kế hoạch 8 giờ/người. Nhóm bổ sung ngày thực hiện, người thực hiện, số giờ và kết quả thật vào [worklog.csv](worklog.csv); không suy ra số giờ từ số file hay số commit.

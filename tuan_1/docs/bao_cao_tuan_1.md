@@ -264,7 +264,7 @@ Runtime Athena không phải runtime hoặc DPU usage của Glue Job. Không có
 | 16 | Kiểm kê trước cleanup lúc 14:00:46: có bucket và database nhóm; Job/Crawler/Workflow đều rỗng | [16-resource-check.png](../evidence/16-resource-check.png) |
 | 17 | Mã hóa mặc định S3 AES256 (SSE-S3), kiểm tra bằng CLI lúc 14:02:06 | [17-s3-encryption.png](../evidence/17-s3-encryption.png) |
 | 18 | S3 Versioning trả về None lúc 14:02:54: chưa bật | [18-s3-versioning.png](../evidence/18-s3-versioning.png) |
-| 20 | Xác nhận cleanup lúc 14:20:51: danh sách bucket rỗng; Glue chỉ còn default; Job/Crawler/Workflow rỗng | [20-cleanup-check.png](../evidence/20-cleanup-check.png) |
+| 20 | Xác nhận cleanup lúc 14:20:51: danh sách bucket rỗng; Glue chỉ còn default; Job/Crawler/Workflow rỗng | [19-cleanup-check.png](../evidence/19-cleanup-check.png) |
 
 Có 19 ảnh được cung cấp (số 1–18 và 20); số 19 và 21 chưa có minh chứng nên không đưa liên kết. Ảnh 14 là `SHOW DATABASES;`, không phải `SHOW TABLES;`. Các ảnh CLI mới có Account ID, Region và thời gian UTC+7, bổ sung cho ảnh Console bị cắt. Không đưa thông tin xác thực AWS lên GitHub. Ảnh ngân sách hiện có là ảnh trước cleanup cuối.
 
@@ -307,7 +307,7 @@ Terminal trả về `remove_bucket: aws-glue-etl-24110066-24110061`. Lệnh xóa
 
 ### 9.2. Xác minh sau cleanup
 
-Nhóm đã xóa `retail_etl_db` và làm trống, xóa bucket `aws-glue-etl-24110066-24110061` bằng AWS CLI. Tại 14:20:51 ngày 05/12/2026 (UTC+7), [ảnh kiểm tra cleanup](../evidence/20-cleanup-check.png) xác nhận danh sách S3 bucket rỗng, Glue Database chỉ còn `default`, danh sách Glue Job/Crawler/Workflow đều rỗng trong `us-east-1`. Không xóa LabRole, LabInstanceProfile, Default VPC hay Athena Workgroup `primary`. Cấu hình và CSV cục bộ được giữ để tái triển khai tuần 2.
+Nhóm đã xóa `retail_etl_db` và làm trống, xóa bucket `aws-glue-etl-24110066-24110061` bằng AWS CLI. Tại 14:20:51 ngày 05/12/2026 (UTC+7), [ảnh kiểm tra cleanup](../evidence/19-cleanup-check.png) xác nhận danh sách S3 bucket rỗng, Glue Database chỉ còn `default`, danh sách Glue Job/Crawler/Workflow đều rỗng trong `us-east-1`. Không xóa LabRole, LabInstanceProfile, Default VPC hay Athena Workgroup `primary`. Cấu hình và CSV cục bộ được giữ để tái triển khai tuần 2.
 
 | Lệnh kiểm tra | Kết quả quan sát |
 | --- | --- |
