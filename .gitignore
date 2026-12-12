@@ -1,0 +1,6 @@
+.venv-week2/
+__pycache__/
+*.pyc
+spark-warehouse/
+metastore_db/
+derby.log
