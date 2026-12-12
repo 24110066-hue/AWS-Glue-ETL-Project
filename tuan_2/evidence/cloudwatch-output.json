@@ -1,0 +1,40 @@
+{
+    "events": [
+        {
+            "logStreamName": "jr_c27e6b100fc550e61e04188b138973ef35b669dc0dfcd29c15b137ae090bad22",
+            "timestamp": 1797090074838,
+            "message": "FIXTURE_TEST PASS: all five defect groups\nETL_START\n",
+            "ingestionTime": 1797090075597,
+            "eventId": "40076447857770566711229747209406460537086270346173087744"
+        },
+        {
+            "logStreamName": "jr_c27e6b100fc550e61e04188b138973ef35b669dc0dfcd29c15b137ae090bad22",
+            "timestamp": 1797090084417,
+            "message": "QUALITY_METRICS {\"after_dedup_rows\": 10000, \"conflict_rows_removed\": 0, \"duplicates_removed\": 100, \"input_rows\": 10100, \"invalid_rows_removed\": 133, \"output_rows\": 9867, \"removed_rows\": 233, \"retention_pct\": 97.69, \"trimmed_fields\": 40}\n",
+            "ingestionTime": 1797090084550,
+            "eventId": "40076448071389404967954586293000693896884062815870910464"
+        },
+        {
+            "logStreamName": "jr_c27e6b100fc550e61e04188b138973ef35b669dc0dfcd29c15b137ae090bad22",
+            "timestamp": 1797090096520,
+            "message": "PARQUET_VALIDATION PASS {\"saved_rows\": 9867, \"unique_orders\": 9867, \"invalid_amounts\": 0, \"invalid_partitions\": 0}\n",
+            "ingestionTime": 1797090096546,
+            "eventId": "40076448341295324105770718189509390634862790535413432320"
+        },
+        {
+            "logStreamName": "jr_c27e6b100fc550e61e04188b138973ef35b669dc0dfcd29c15b137ae090bad22",
+            "timestamp": 1797090096533,
+            "message": "ETL_COMPLETE\n",
+            "ingestionTime": 1797090096546,
+            "eventId": "40076448341585233793351616290349354972407219234991177729"
+        },
+        {
+            "logStreamName": "jr_c27e6b100fc550e61e04188b138973ef35b669dc0dfcd29c15b137ae090bad22",
+            "timestamp": 1797090097019,
+            "message": "Running autoDebugger shutdown hook.\n",
+            "ingestionTime": 1797090097547,
+            "eventId": "40076448352423395959837499138346384886923737156889870336"
+        }
+    ],
+    "searchedLogStreams": []
+}

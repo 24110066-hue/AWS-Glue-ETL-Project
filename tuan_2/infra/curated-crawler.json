@@ -1,0 +1,51 @@
+{
+    "Crawler": {
+        "Name": "retail-curated-crawler",
+        "Role": "LabRole",
+        "Targets": {
+            "S3Targets": [
+                {
+                    "Path": "s3://aws-glue-etl-24110066-24110061/curated/sales/",
+                    "Exclusions": []
+                }
+            ],
+            "JdbcTargets": [],
+            "MongoDBTargets": [],
+            "DynamoDBTargets": [],
+            "CatalogTargets": [],
+            "DeltaTargets": [],
+            "IcebergTargets": [],
+            "HudiTargets": [],
+            "LineageTargets": []
+        },
+        "DatabaseName": "retail_etl_db",
+        "Classifiers": [],
+        "RecrawlPolicy": {
+            "RecrawlBehavior": "CRAWL_EVERYTHING"
+        },
+        "SchemaChangePolicy": {
+            "UpdateBehavior": "UPDATE_IN_DATABASE",
+            "DeleteBehavior": "DEPRECATE_IN_DATABASE"
+        },
+        "LineageConfiguration": {
+            "CrawlerLineageSettings": "DISABLE"
+        },
+        "State": "READY",
+        "TablePrefix": "curated_",
+        "CrawlElapsedTime": 0,
+        "CreationTime": "2026-12-12T16:08:41+00:00",
+        "LastUpdated": "2026-12-12T16:08:41+00:00",
+        "LastCrawl": {
+            "Status": "SUCCEEDED",
+            "LogGroup": "/aws-glue/crawlers",
+            "LogStream": "retail-curated-crawler",
+            "MessagePrefix": "855a5536-9f05-4bbc-93b3-75155bae749a",
+            "StartTime": "2026-12-12T16:08:50+00:00"
+        },
+        "Version": 1,
+        "LakeFormationConfiguration": {
+            "UseLakeFormationCredentials": false,
+            "AccountId": ""
+        }
+    }
+}

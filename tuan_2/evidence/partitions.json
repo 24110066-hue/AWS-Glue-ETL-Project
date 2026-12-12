@@ -1,0 +1,856 @@
+{
+    "Partitions": [
+        {
+            "Values": [
+                "2026",
+                "10"
+            ],
+            "DatabaseName": "retail_etl_db",
+            "TableName": "curated_sales",
+            "CreationTime": "2026-12-12T16:10:02+00:00",
+            "LastAccessTime": "2026-12-12T16:10:01+00:00",
+            "StorageDescriptor": {
+                "Columns": [
+                    {
+                        "Name": "order_id",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "order_date",
+                        "Type": "date"
+                    },
+                    {
+                        "Name": "product",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "category",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "quantity",
+                        "Type": "int"
+                    },
+                    {
+                        "Name": "unit_price",
+                        "Type": "decimal(18,0)"
+                    },
+                    {
+                        "Name": "city",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "total_amount",
+                        "Type": "decimal(28,0)"
+                    }
+                ],
+                "Location": "s3://aws-glue-etl-24110066-24110061/curated/sales/year=2026/month=10/",
+                "InputFormat": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat",
+                "OutputFormat": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat",
+                "Compressed": false,
+                "NumberOfBuckets": -1,
+                "SerdeInfo": {
+                    "SerializationLibrary": "org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe",
+                    "Parameters": {
+                        "serialization.format": "1"
+                    }
+                },
+                "BucketColumns": [],
+                "SortColumns": [],
+                "Parameters": {
+                    "sizeKey": "33721",
+                    "objectCount": "8",
+                    "recordCount": "965",
+                    "averageRecordSize": "32",
+                    "compressionType": "none",
+                    "classification": "parquet",
+                    "typeOfData": "file"
+                },
+                "StoredAsSubDirectories": false
+            },
+            "Parameters": {},
+            "CatalogId": "895744494442"
+        },
+        {
+            "Values": [
+                "2026",
+                "4"
+            ],
+            "DatabaseName": "retail_etl_db",
+            "TableName": "curated_sales",
+            "CreationTime": "2026-12-12T16:10:02+00:00",
+            "LastAccessTime": "2026-12-12T16:10:01+00:00",
+            "StorageDescriptor": {
+                "Columns": [
+                    {
+                        "Name": "order_id",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "order_date",
+                        "Type": "date"
+                    },
+                    {
+                        "Name": "product",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "category",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "quantity",
+                        "Type": "int"
+                    },
+                    {
+                        "Name": "unit_price",
+                        "Type": "decimal(18,0)"
+                    },
+                    {
+                        "Name": "city",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "total_amount",
+                        "Type": "decimal(28,0)"
+                    }
+                ],
+                "Location": "s3://aws-glue-etl-24110066-24110061/curated/sales/year=2026/month=4/",
+                "InputFormat": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat",
+                "OutputFormat": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat",
+                "Compressed": false,
+                "NumberOfBuckets": -1,
+                "SerdeInfo": {
+                    "SerializationLibrary": "org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe",
+                    "Parameters": {
+                        "serialization.format": "1"
+                    }
+                },
+                "BucketColumns": [],
+                "SortColumns": [],
+                "Parameters": {
+                    "sizeKey": "32686",
+                    "objectCount": "8",
+                    "recordCount": "868",
+                    "averageRecordSize": "32",
+                    "compressionType": "none",
+                    "classification": "parquet",
+                    "typeOfData": "file"
+                },
+                "StoredAsSubDirectories": false
+            },
+            "Parameters": {},
+            "CatalogId": "895744494442"
+        },
+        {
+            "Values": [
+                "2026",
+                "3"
+            ],
+            "DatabaseName": "retail_etl_db",
+            "TableName": "curated_sales",
+            "CreationTime": "2026-12-12T16:10:02+00:00",
+            "LastAccessTime": "2026-12-12T16:10:01+00:00",
+            "StorageDescriptor": {
+                "Columns": [
+                    {
+                        "Name": "order_id",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "order_date",
+                        "Type": "date"
+                    },
+                    {
+                        "Name": "product",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "category",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "quantity",
+                        "Type": "int"
+                    },
+                    {
+                        "Name": "unit_price",
+                        "Type": "decimal(18,0)"
+                    },
+                    {
+                        "Name": "city",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "total_amount",
+                        "Type": "decimal(28,0)"
+                    }
+                ],
+                "Location": "s3://aws-glue-etl-24110066-24110061/curated/sales/year=2026/month=3/",
+                "InputFormat": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat",
+                "OutputFormat": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat",
+                "Compressed": false,
+                "NumberOfBuckets": -1,
+                "SerdeInfo": {
+                    "SerializationLibrary": "org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe",
+                    "Parameters": {
+                        "serialization.format": "1"
+                    }
+                },
+                "BucketColumns": [],
+                "SortColumns": [],
+                "Parameters": {
+                    "sizeKey": "33124",
+                    "objectCount": "8",
+                    "recordCount": "895",
+                    "averageRecordSize": "32",
+                    "compressionType": "none",
+                    "classification": "parquet",
+                    "typeOfData": "file"
+                },
+                "StoredAsSubDirectories": false
+            },
+            "Parameters": {},
+            "CatalogId": "895744494442"
+        },
+        {
+            "Values": [
+                "2026",
+                "9"
+            ],
+            "DatabaseName": "retail_etl_db",
+            "TableName": "curated_sales",
+            "CreationTime": "2026-12-12T16:10:02+00:00",
+            "LastAccessTime": "2026-12-12T16:10:01+00:00",
+            "StorageDescriptor": {
+                "Columns": [
+                    {
+                        "Name": "order_id",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "order_date",
+                        "Type": "date"
+                    },
+                    {
+                        "Name": "product",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "category",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "quantity",
+                        "Type": "int"
+                    },
+                    {
+                        "Name": "unit_price",
+                        "Type": "decimal(18,0)"
+                    },
+                    {
+                        "Name": "city",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "total_amount",
+                        "Type": "decimal(28,0)"
+                    }
+                ],
+                "Location": "s3://aws-glue-etl-24110066-24110061/curated/sales/year=2026/month=9/",
+                "InputFormat": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat",
+                "OutputFormat": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat",
+                "Compressed": false,
+                "NumberOfBuckets": -1,
+                "SerdeInfo": {
+                    "SerializationLibrary": "org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe",
+                    "Parameters": {
+                        "serialization.format": "1"
+                    }
+                },
+                "BucketColumns": [],
+                "SortColumns": [],
+                "Parameters": {
+                    "sizeKey": "33123",
+                    "objectCount": "8",
+                    "recordCount": "909",
+                    "averageRecordSize": "31",
+                    "compressionType": "none",
+                    "classification": "parquet",
+                    "typeOfData": "file"
+                },
+                "StoredAsSubDirectories": false
+            },
+            "Parameters": {},
+            "CatalogId": "895744494442"
+        },
+        {
+            "Values": [
+                "2026",
+                "1"
+            ],
+            "DatabaseName": "retail_etl_db",
+            "TableName": "curated_sales",
+            "CreationTime": "2026-12-12T16:10:02+00:00",
+            "LastAccessTime": "2026-12-12T16:10:01+00:00",
+            "StorageDescriptor": {
+                "Columns": [
+                    {
+                        "Name": "order_id",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "order_date",
+                        "Type": "date"
+                    },
+                    {
+                        "Name": "product",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "category",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "quantity",
+                        "Type": "int"
+                    },
+                    {
+                        "Name": "unit_price",
+                        "Type": "decimal(18,0)"
+                    },
+                    {
+                        "Name": "city",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "total_amount",
+                        "Type": "decimal(28,0)"
+                    }
+                ],
+                "Location": "s3://aws-glue-etl-24110066-24110061/curated/sales/year=2026/month=1/",
+                "InputFormat": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat",
+                "OutputFormat": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat",
+                "Compressed": false,
+                "NumberOfBuckets": -1,
+                "SerdeInfo": {
+                    "SerializationLibrary": "org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe",
+                    "Parameters": {
+                        "serialization.format": "1"
+                    }
+                },
+                "BucketColumns": [],
+                "SortColumns": [],
+                "Parameters": {
+                    "sizeKey": "32900",
+                    "objectCount": "8",
+                    "recordCount": "885",
+                    "averageRecordSize": "32",
+                    "compressionType": "none",
+                    "classification": "parquet",
+                    "typeOfData": "file"
+                },
+                "StoredAsSubDirectories": false
+            },
+            "Parameters": {},
+            "CatalogId": "895744494442"
+        },
+        {
+            "Values": [
+                "2026",
+                "2"
+            ],
+            "DatabaseName": "retail_etl_db",
+            "TableName": "curated_sales",
+            "CreationTime": "2026-12-12T16:10:02+00:00",
+            "LastAccessTime": "2026-12-12T16:10:01+00:00",
+            "StorageDescriptor": {
+                "Columns": [
+                    {
+                        "Name": "order_id",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "order_date",
+                        "Type": "date"
+                    },
+                    {
+                        "Name": "product",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "category",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "quantity",
+                        "Type": "int"
+                    },
+                    {
+                        "Name": "unit_price",
+                        "Type": "decimal(18,0)"
+                    },
+                    {
+                        "Name": "city",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "total_amount",
+                        "Type": "decimal(28,0)"
+                    }
+                ],
+                "Location": "s3://aws-glue-etl-24110066-24110061/curated/sales/year=2026/month=2/",
+                "InputFormat": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat",
+                "OutputFormat": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat",
+                "Compressed": false,
+                "NumberOfBuckets": -1,
+                "SerdeInfo": {
+                    "SerializationLibrary": "org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe",
+                    "Parameters": {
+                        "serialization.format": "1"
+                    }
+                },
+                "BucketColumns": [],
+                "SortColumns": [],
+                "Parameters": {
+                    "sizeKey": "32157",
+                    "objectCount": "8",
+                    "recordCount": "824",
+                    "averageRecordSize": "32",
+                    "compressionType": "none",
+                    "classification": "parquet",
+                    "typeOfData": "file"
+                },
+                "StoredAsSubDirectories": false
+            },
+            "Parameters": {},
+            "CatalogId": "895744494442"
+        },
+        {
+            "Values": [
+                "2026",
+                "5"
+            ],
+            "DatabaseName": "retail_etl_db",
+            "TableName": "curated_sales",
+            "CreationTime": "2026-12-12T16:10:02+00:00",
+            "LastAccessTime": "2026-12-12T16:10:01+00:00",
+            "StorageDescriptor": {
+                "Columns": [
+                    {
+                        "Name": "order_id",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "order_date",
+                        "Type": "date"
+                    },
+                    {
+                        "Name": "product",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "category",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "quantity",
+                        "Type": "int"
+                    },
+                    {
+                        "Name": "unit_price",
+                        "Type": "decimal(18,0)"
+                    },
+                    {
+                        "Name": "city",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "total_amount",
+                        "Type": "decimal(28,0)"
+                    }
+                ],
+                "Location": "s3://aws-glue-etl-24110066-24110061/curated/sales/year=2026/month=5/",
+                "InputFormat": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat",
+                "OutputFormat": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat",
+                "Compressed": false,
+                "NumberOfBuckets": -1,
+                "SerdeInfo": {
+                    "SerializationLibrary": "org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe",
+                    "Parameters": {
+                        "serialization.format": "1"
+                    }
+                },
+                "BucketColumns": [],
+                "SortColumns": [],
+                "Parameters": {
+                    "sizeKey": "33100",
+                    "objectCount": "8",
+                    "recordCount": "895",
+                    "averageRecordSize": "32",
+                    "compressionType": "none",
+                    "classification": "parquet",
+                    "typeOfData": "file"
+                },
+                "StoredAsSubDirectories": false
+            },
+            "Parameters": {},
+            "CatalogId": "895744494442"
+        },
+        {
+            "Values": [
+                "2026",
+                "7"
+            ],
+            "DatabaseName": "retail_etl_db",
+            "TableName": "curated_sales",
+            "CreationTime": "2026-12-12T16:10:02+00:00",
+            "LastAccessTime": "2026-12-12T16:10:01+00:00",
+            "StorageDescriptor": {
+                "Columns": [
+                    {
+                        "Name": "order_id",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "order_date",
+                        "Type": "date"
+                    },
+                    {
+                        "Name": "product",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "category",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "quantity",
+                        "Type": "int"
+                    },
+                    {
+                        "Name": "unit_price",
+                        "Type": "decimal(18,0)"
+                    },
+                    {
+                        "Name": "city",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "total_amount",
+                        "Type": "decimal(28,0)"
+                    }
+                ],
+                "Location": "s3://aws-glue-etl-24110066-24110061/curated/sales/year=2026/month=7/",
+                "InputFormat": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat",
+                "OutputFormat": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat",
+                "Compressed": false,
+                "NumberOfBuckets": -1,
+                "SerdeInfo": {
+                    "SerializationLibrary": "org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe",
+                    "Parameters": {
+                        "serialization.format": "1"
+                    }
+                },
+                "BucketColumns": [],
+                "SortColumns": [],
+                "Parameters": {
+                    "sizeKey": "33503",
+                    "objectCount": "8",
+                    "recordCount": "942",
+                    "averageRecordSize": "32",
+                    "compressionType": "none",
+                    "classification": "parquet",
+                    "typeOfData": "file"
+                },
+                "StoredAsSubDirectories": false
+            },
+            "Parameters": {},
+            "CatalogId": "895744494442"
+        },
+        {
+            "Values": [
+                "2026",
+                "12"
+            ],
+            "DatabaseName": "retail_etl_db",
+            "TableName": "curated_sales",
+            "CreationTime": "2026-12-12T16:10:02+00:00",
+            "LastAccessTime": "2026-12-12T16:10:01+00:00",
+            "StorageDescriptor": {
+                "Columns": [
+                    {
+                        "Name": "order_id",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "order_date",
+                        "Type": "date"
+                    },
+                    {
+                        "Name": "product",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "category",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "quantity",
+                        "Type": "int"
+                    },
+                    {
+                        "Name": "unit_price",
+                        "Type": "decimal(18,0)"
+                    },
+                    {
+                        "Name": "city",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "total_amount",
+                        "Type": "decimal(28,0)"
+                    }
+                ],
+                "Location": "s3://aws-glue-etl-24110066-24110061/curated/sales/year=2026/month=12/",
+                "InputFormat": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat",
+                "OutputFormat": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat",
+                "Compressed": false,
+                "NumberOfBuckets": -1,
+                "SerdeInfo": {
+                    "SerializationLibrary": "org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe",
+                    "Parameters": {
+                        "serialization.format": "1"
+                    }
+                },
+                "BucketColumns": [],
+                "SortColumns": [],
+                "Parameters": {
+                    "sizeKey": "20232",
+                    "objectCount": "8",
+                    "recordCount": "31",
+                    "averageRecordSize": "136",
+                    "compressionType": "none",
+                    "classification": "parquet",
+                    "typeOfData": "file"
+                },
+                "StoredAsSubDirectories": false
+            },
+            "Parameters": {},
+            "CatalogId": "895744494442"
+        },
+        {
+            "Values": [
+                "2026",
+                "11"
+            ],
+            "DatabaseName": "retail_etl_db",
+            "TableName": "curated_sales",
+            "CreationTime": "2026-12-12T16:10:02+00:00",
+            "LastAccessTime": "2026-12-12T16:10:01+00:00",
+            "StorageDescriptor": {
+                "Columns": [
+                    {
+                        "Name": "order_id",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "order_date",
+                        "Type": "date"
+                    },
+                    {
+                        "Name": "product",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "category",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "quantity",
+                        "Type": "int"
+                    },
+                    {
+                        "Name": "unit_price",
+                        "Type": "decimal(18,0)"
+                    },
+                    {
+                        "Name": "city",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "total_amount",
+                        "Type": "decimal(28,0)"
+                    }
+                ],
+                "Location": "s3://aws-glue-etl-24110066-24110061/curated/sales/year=2026/month=11/",
+                "InputFormat": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat",
+                "OutputFormat": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat",
+                "Compressed": false,
+                "NumberOfBuckets": -1,
+                "SerdeInfo": {
+                    "SerializationLibrary": "org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe",
+                    "Parameters": {
+                        "serialization.format": "1"
+                    }
+                },
+                "BucketColumns": [],
+                "SortColumns": [],
+                "Parameters": {
+                    "sizeKey": "32913",
+                    "objectCount": "8",
+                    "recordCount": "893",
+                    "averageRecordSize": "32",
+                    "compressionType": "none",
+                    "classification": "parquet",
+                    "typeOfData": "file"
+                },
+                "StoredAsSubDirectories": false
+            },
+            "Parameters": {},
+            "CatalogId": "895744494442"
+        },
+        {
+            "Values": [
+                "2026",
+                "6"
+            ],
+            "DatabaseName": "retail_etl_db",
+            "TableName": "curated_sales",
+            "CreationTime": "2026-12-12T16:10:02+00:00",
+            "LastAccessTime": "2026-12-12T16:10:01+00:00",
+            "StorageDescriptor": {
+                "Columns": [
+                    {
+                        "Name": "order_id",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "order_date",
+                        "Type": "date"
+                    },
+                    {
+                        "Name": "product",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "category",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "quantity",
+                        "Type": "int"
+                    },
+                    {
+                        "Name": "unit_price",
+                        "Type": "decimal(18,0)"
+                    },
+                    {
+                        "Name": "city",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "total_amount",
+                        "Type": "decimal(28,0)"
+                    }
+                ],
+                "Location": "s3://aws-glue-etl-24110066-24110061/curated/sales/year=2026/month=6/",
+                "InputFormat": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat",
+                "OutputFormat": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat",
+                "Compressed": false,
+                "NumberOfBuckets": -1,
+                "SerdeInfo": {
+                    "SerializationLibrary": "org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe",
+                    "Parameters": {
+                        "serialization.format": "1"
+                    }
+                },
+                "BucketColumns": [],
+                "SortColumns": [],
+                "Parameters": {
+                    "sizeKey": "32516",
+                    "objectCount": "8",
+                    "recordCount": "853",
+                    "averageRecordSize": "32",
+                    "compressionType": "none",
+                    "classification": "parquet",
+                    "typeOfData": "file"
+                },
+                "StoredAsSubDirectories": false
+            },
+            "Parameters": {},
+            "CatalogId": "895744494442"
+        },
+        {
+            "Values": [
+                "2026",
+                "8"
+            ],
+            "DatabaseName": "retail_etl_db",
+            "TableName": "curated_sales",
+            "CreationTime": "2026-12-12T16:10:02+00:00",
+            "LastAccessTime": "2026-12-12T16:10:01+00:00",
+            "StorageDescriptor": {
+                "Columns": [
+                    {
+                        "Name": "order_id",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "order_date",
+                        "Type": "date"
+                    },
+                    {
+                        "Name": "product",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "category",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "quantity",
+                        "Type": "int"
+                    },
+                    {
+                        "Name": "unit_price",
+                        "Type": "decimal(18,0)"
+                    },
+                    {
+                        "Name": "city",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "total_amount",
+                        "Type": "decimal(28,0)"
+                    }
+                ],
+                "Location": "s3://aws-glue-etl-24110066-24110061/curated/sales/year=2026/month=8/",
+                "InputFormat": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat",
+                "OutputFormat": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat",
+                "Compressed": false,
+                "NumberOfBuckets": -1,
+                "SerdeInfo": {
+                    "SerializationLibrary": "org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe",
+                    "Parameters": {
+                        "serialization.format": "1"
+                    }
+                },
+                "BucketColumns": [],
+                "SortColumns": [],
+                "Parameters": {
+                    "sizeKey": "33163",
+                    "objectCount": "8",
+                    "recordCount": "907",
+                    "averageRecordSize": "32",
+                    "compressionType": "none",
+                    "classification": "parquet",
+                    "typeOfData": "file"
+                },
+                "StoredAsSubDirectories": false
+            },
+            "Parameters": {},
+            "CatalogId": "895744494442"
+        }
+    ]
+}

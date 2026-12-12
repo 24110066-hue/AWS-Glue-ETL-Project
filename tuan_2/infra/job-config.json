@@ -1,0 +1,31 @@
+{
+    "Name": "retail-csv-to-parquet",
+    "JobMode": "SCRIPT",
+    "JobRunQueuingEnabled": false,
+    "Role": "arn:aws:iam::895744494442:role/LabRole",
+    "CreatedOn": "2026-12-12T15:29:17.887000+00:00",
+    "LastModifiedOn": "2026-12-12T15:29:17.887000+00:00",
+    "ExecutionProperty": {
+        "MaxConcurrentRuns": 1
+    },
+    "Command": {
+        "Name": "glueetl",
+        "ScriptLocation": "s3://aws-glue-etl-24110066-24110061/scripts/glue_etl.py",
+        "PythonVersion": "3"
+    },
+    "DefaultArguments": {
+        "--OUTPUT_PATH": "s3://aws-glue-etl-24110066-24110061/curated/sales/",
+        "--job-bookmark-option": "job-bookmark-disable",
+        "--TempDir": "s3://aws-glue-etl-24110066-24110061/temp/",
+        "--INPUT_PATH": "s3://aws-glue-etl-24110066-24110061/raw/sales/sales.csv",
+        "--enable-auto-scaling": "false"
+    },
+    "MaxRetries": 0,
+    "AllocatedCapacity": 2,
+    "Timeout": 15,
+    "MaxCapacity": 2.0,
+    "WorkerType": "G.1X",
+    "NumberOfWorkers": 2,
+    "GlueVersion": "5.0",
+    "ExecutionClass": "STANDARD"
+}

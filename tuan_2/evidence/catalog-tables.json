@@ -1,0 +1,205 @@
+{
+    "TableList": [
+        {
+            "Name": "curated_sales",
+            "DatabaseName": "retail_etl_db",
+            "Owner": "owner",
+            "CreateTime": "2026-12-12T16:10:01+00:00",
+            "UpdateTime": "2026-12-12T16:10:01+00:00",
+            "LastAccessTime": "2026-12-12T16:10:01+00:00",
+            "Retention": 0,
+            "StorageDescriptor": {
+                "Columns": [
+                    {
+                        "Name": "order_id",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "order_date",
+                        "Type": "date"
+                    },
+                    {
+                        "Name": "product",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "category",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "quantity",
+                        "Type": "int"
+                    },
+                    {
+                        "Name": "unit_price",
+                        "Type": "decimal(18,0)"
+                    },
+                    {
+                        "Name": "city",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "total_amount",
+                        "Type": "decimal(28,0)"
+                    }
+                ],
+                "Location": "s3://aws-glue-etl-24110066-24110061/curated/sales/",
+                "InputFormat": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat",
+                "OutputFormat": "org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat",
+                "Compressed": false,
+                "NumberOfBuckets": -1,
+                "SerdeInfo": {
+                    "SerializationLibrary": "org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe",
+                    "Parameters": {
+                        "serialization.format": "1"
+                    }
+                },
+                "BucketColumns": [],
+                "SortColumns": [],
+                "Parameters": {
+                    "sizeKey": "383138",
+                    "objectCount": "96",
+                    "UPDATED_BY_CRAWLER": "retail-curated-crawler",
+                    "CRAWL_RUN_ID": "855a5536-9f05-4bbc-93b3-75155bae749a",
+                    "recordCount": "9867",
+                    "CrawlerSchemaSerializerVersion": "1.0",
+                    "averageRecordSize": "31",
+                    "partition_filtering.enabled": "true",
+                    "compressionType": "none",
+                    "CrawlerSchemaDeserializerVersion": "1.0",
+                    "classification": "parquet",
+                    "typeOfData": "file"
+                },
+                "StoredAsSubDirectories": false
+            },
+            "PartitionKeys": [
+                {
+                    "Name": "year",
+                    "Type": "string"
+                },
+                {
+                    "Name": "month",
+                    "Type": "string"
+                }
+            ],
+            "TableType": "EXTERNAL_TABLE",
+            "Parameters": {
+                "sizeKey": "383138",
+                "objectCount": "96",
+                "UPDATED_BY_CRAWLER": "retail-curated-crawler",
+                "CRAWL_RUN_ID": "855a5536-9f05-4bbc-93b3-75155bae749a",
+                "recordCount": "9867",
+                "CrawlerSchemaSerializerVersion": "1.0",
+                "averageRecordSize": "31",
+                "partition_filtering.enabled": "true",
+                "compressionType": "none",
+                "CrawlerSchemaDeserializerVersion": "1.0",
+                "classification": "parquet",
+                "typeOfData": "file"
+            },
+            "CreatedBy": "arn:aws:sts::895744494442:assumed-role/LabRole/AWS-Crawler",
+            "IsRegisteredWithLakeFormation": false,
+            "CatalogId": "895744494442",
+            "VersionId": "1",
+            "IsMultiDialectView": false,
+            "IsMaterializedView": false
+        },
+        {
+            "Name": "raw_sales",
+            "DatabaseName": "retail_etl_db",
+            "Owner": "owner",
+            "CreateTime": "2026-12-12T15:23:56+00:00",
+            "UpdateTime": "2026-12-12T15:23:56+00:00",
+            "LastAccessTime": "2026-12-12T15:23:56+00:00",
+            "Retention": 0,
+            "StorageDescriptor": {
+                "Columns": [
+                    {
+                        "Name": "order_id",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "order_date",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "product",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "category",
+                        "Type": "string"
+                    },
+                    {
+                        "Name": "quantity",
+                        "Type": "bigint"
+                    },
+                    {
+                        "Name": "unit_price",
+                        "Type": "bigint"
+                    },
+                    {
+                        "Name": "city",
+                        "Type": "string"
+                    }
+                ],
+                "Location": "s3://aws-glue-etl-24110066-24110061/raw/sales/",
+                "InputFormat": "org.apache.hadoop.mapred.TextInputFormat",
+                "OutputFormat": "org.apache.hadoop.hive.ql.io.HiveIgnoreKeyTextOutputFormat",
+                "Compressed": false,
+                "NumberOfBuckets": -1,
+                "SerdeInfo": {
+                    "SerializationLibrary": "org.apache.hadoop.hive.serde2.lazy.LazySimpleSerDe",
+                    "Parameters": {
+                        "field.delim": ","
+                    }
+                },
+                "BucketColumns": [],
+                "SortColumns": [],
+                "Parameters": {
+                    "skip.header.line.count": "1",
+                    "sizeKey": "545887",
+                    "objectCount": "1",
+                    "UPDATED_BY_CRAWLER": "retail-raw-crawler",
+                    "recordCount": "10109",
+                    "CrawlerSchemaSerializerVersion": "1.0",
+                    "averageRecordSize": "54",
+                    "compressionType": "none",
+                    "CrawlerSchemaDeserializerVersion": "1.0",
+                    "classification": "csv",
+                    "columnsOrdered": "true",
+                    "delimiter": ",",
+                    "areColumnsQuoted": "false",
+                    "CRAWL_RUN_ID": "cfde7520-ed52-4633-a898-548c63026fad",
+                    "typeOfData": "file"
+                },
+                "StoredAsSubDirectories": false
+            },
+            "PartitionKeys": [],
+            "TableType": "EXTERNAL_TABLE",
+            "Parameters": {
+                "skip.header.line.count": "1",
+                "sizeKey": "545887",
+                "objectCount": "1",
+                "UPDATED_BY_CRAWLER": "retail-raw-crawler",
+                "recordCount": "10109",
+                "CrawlerSchemaSerializerVersion": "1.0",
+                "averageRecordSize": "54",
+                "compressionType": "none",
+                "CrawlerSchemaDeserializerVersion": "1.0",
+                "classification": "csv",
+                "columnsOrdered": "true",
+                "delimiter": ",",
+                "areColumnsQuoted": "false",
+                "CRAWL_RUN_ID": "cfde7520-ed52-4633-a898-548c63026fad",
+                "typeOfData": "file"
+            },
+            "CreatedBy": "arn:aws:sts::895744494442:assumed-role/LabRole/AWS-Crawler",
+            "IsRegisteredWithLakeFormation": false,
+            "CatalogId": "895744494442",
+            "VersionId": "0",
+            "IsMultiDialectView": false,
+            "IsMaterializedView": false
+        }
+    ]
+}
