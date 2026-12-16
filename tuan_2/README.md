@@ -145,6 +145,7 @@ Tổng số bản ghi theo 12 tháng: 9867. Chi tiết trong [báo cáo test](do
 - [Job config](infra/job-config.json) · [Raw crawler config](infra/raw-crawler.json) · [Curated crawler config](infra/curated-crawler.json)
 - [Báo cáo tổng hợp](docs/bao_cao_tuan_2.md) · [Phân công](docs/phan_cong_cong_viec.md) · [Worklog](docs/worklog.csv)
 - [Mã nguồn đối chiếu Data Quality](tests/compare_quality_metrics.py)
+- [Đối chiếu Data Quality tự động](tests/compare_quality_metrics.py)
 
 ## 7. Minh chứng
 
@@ -165,6 +166,7 @@ Tổng số bản ghi theo 12 tháng: 9867. Chi tiết trong [báo cáo test](do
 - [Runtime/DPU](evidence/12-runtime-dpu.png)
 - [Cleanup S3/Glue](evidence/13-cleanup.png)
 - [End Lab và ngân sách](evidence/14-end-lab-budget.png)
+- [Minh chứng cleanup CloudWatch Logs](evidence/21-cloudwatch-cleanup.png)
 
 ### Tiến
 
@@ -206,9 +208,42 @@ Tổng số bản ghi theo 12 tháng: 9867. Chi tiết trong [báo cáo test](do
 - [Lịch sử commit cuối cùng của hai thành viên](evidence/20-final-git-commits.png)
 ## 9. Cleanup và chi phí
 
-Ngày 13/12/2026 lúc 03:40:36 (UTC+7), CLI xác nhận danh sách S3 bucket, Glue Job, Crawler, Workflow và Trigger rỗng; Glue Database chỉ còn `default`. Giữ nguyên LabRole, VPC mặc định và Athena Workgroup `primary`. Ảnh End Lab cho thấy chấm AWS đỏ, bộ đếm 00:00 và `Used $0 of $50`. Đây là ngân sách hiển thị tại thời điểm chụp, không phải hóa đơn cuối cùng. Trạng thái xóa log stream CloudWatch chưa có minh chứng; không kết luận đã xóa toàn bộ CloudWatch.
+## 9. Cleanup và chi phí
 
-[Minh chứng Cleanup](evidence/13-cleanup.png) · [Minh chứng End Lab](evidence/14-end-lab-budget.png).
+Ngày 13/12/2026 lúc 03:40:36 (UTC+7), nhóm đã thực hiện
+cleanup và xác minh các tài nguyên S3 và AWS Glue.
+
+| Tài nguyên | Kết quả |
+|---|---|
+| S3 Bucket | Đã xóa |
+| Glue Job | Đã xóa |
+| Raw Crawler | Đã xóa |
+| Curated Crawler | Đã xóa |
+| Glue Database | Đã xóa database dự án, giữ default |
+| Glue Workflow | Không có |
+| Glue Trigger | Không có |
+| CloudWatch Log Streams | Đã xóa 5 log stream thuộc dự án |
+
+Nhóm đã kiểm tra bổ sung và xóa các log stream thuộc dự án
+trong ba log group:
+
+- `/aws-glue/crawlers`
+- `/aws-glue/jobs/error`
+- `/aws-glue/jobs/output`
+
+Kết quả kiểm tra sau cleanup xác nhận cả ba danh sách log
+stream đều rỗng. Các log group dùng chung được giữ nguyên.
+
+Nhóm giữ nguyên LabRole, VPC mặc định và Athena Workgroup primary.
+
+Ngân sách Learner Lab tại thời điểm chụp minh chứng End Lab
+hiển thị Used $0 of $50. Đây không phải hóa đơn cuối kỳ.
+
+### Minh chứng
+
+- [Cleanup S3 và Glue](evidence/13-cleanup.png)
+- [End Lab và ngân sách](evidence/14-end-lab-budget.png)
+- [Cleanup CloudWatch](evidence/21-cloudwatch-cleanup.png)
 
 ## 10. Hướng dẫn kiểm thử lại
 
@@ -234,4 +269,13 @@ ChatGPT hỗ trợ đề xuất mã nguồn, test, SQL, lệnh CLI, xử lý l�
 
 ## 12. Kết luận và kế hoạch tuần 3
 
-Các yêu cầu kỹ thuật chính đã đạt. Cần xác nhận worklog và rà soát báo cáo trước khi nộp; trạng thái xóa log CloudWatch chưa được chứng minh. Tuần 3 triển khai Workflow/Trigger/Schedule, giám sát, bảo mật, tối ưu và IaC theo giới hạn Lab.
+Nhóm đã hoàn thành các yêu cầu kỹ thuật của tuần 2,
+bao gồm triển khai Glue ETL trên AWS Learner Lab, kiểm thử
+dữ liệu, đối chiếu Data Quality và ghi nhận đóng góp
+GitHub của cả hai thành viên.
+
+Cleanup S3, Glue và các CloudWatch Log Stream thuộc dự án
+đã được thực hiện và lưu minh chứng.
+
+Tuần 3 tập trung triển khai Glue Workflow, Trigger, Schedule,
+tích hợp bảo mật, giám sát CloudWatch và tự động hóa.

@@ -43,6 +43,11 @@
 - [CloudWatch output](../evidence/cloudwatch-output.json)
 - [End Lab và Budget](../evidence/14-end-lab-budget.png)
 
+Đã xác minh cleanup toàn bộ 5 CloudWatch Log Stream
+thuộc dự án.
+
+Minh chứng: [CloudWatch Cleanup](../evidence/21-cloudwatch-cleanup.png).
+
 ## 5. Nhận xét
 
 Job chạy một lần thành công với 2 worker G.1X và cấu hình concurrency 1, dưới giới hạn 10 workers. Thời gian xử lý 119 giây, đầu ra 9867 dòng. Ngân sách Lab hiển thị $0/$50 sau End Lab; chi phí cuối cùng chưa được xác minh. Tuần 3 sẽ sử dụng lần chạy này làm baseline khi đánh giá tối ưu hiệu năng và DPU, không coi một lần chạy là benchmark tổng quát.

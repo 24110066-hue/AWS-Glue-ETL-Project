@@ -118,6 +118,27 @@ Ngày 13/12/2026 lúc 03:40:36 (UTC+7), CLI xác nhận danh sách S3 bucket, Gl
 
 ChatGPT hỗ trợ đề xuất mã nguồn, test, SQL, lệnh CLI, xử lý lỗi và biên tập tài liệu. Thành viên trực tiếp thực thi, đối chiếu kết quả, lưu minh chứng, rà soát nội dung và chịu trách nhiệm giải thích. Giờ thực tế do từng thành viên xác nhận.
 
+### Cleanup CloudWatch Logs
+
+Sau khi hoàn thành ETL, kiểm thử Athena và lưu toàn bộ
+minh chứng cần thiết, nhóm thực hiện xóa các CloudWatch
+Log Stream thuộc dự án.
+
+| Log Group | Trước cleanup | Sau cleanup |
+|---|---:|---:|
+| /aws-glue/crawlers | 2 | 0 |
+| /aws-glue/jobs/error | 2 | 0 |
+| /aws-glue/jobs/output | 1 | 0 |
+| Tổng cộng | 5 | 0 |
+
+Nhóm chỉ xóa các log stream thuộc dự án, không xóa
+các log group dùng chung.
+
+Kết quả kiểm tra sau cleanup xác nhận cả ba danh sách
+log stream đều rỗng.
+
+Minh chứng: [CloudWatch Cleanup](../evidence/21-cloudwatch-cleanup.png).
+
 ## 10. Kết luận
 
 Glue Job đã chạy thành công, xử lý đủ năm nhóm lỗi và tạo 9867 bản ghi Parquet từ 10100 bản ghi nguồn. Catalog nhận diện đủ 12 partition; log xác nhận kiểm thử fixture và kiểm tra Parquet đạt. Kết quả Athena của Tiến khớp với số liệu ETL. S3 và Glue đã được dọn sau khi sao lưu. Workflow, Trigger và Schedule chưa triển khai trong tuần 2, dành cho tuần 3.

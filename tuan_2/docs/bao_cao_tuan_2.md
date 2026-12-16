@@ -168,6 +168,34 @@ Ngày 13/12/2026 lúc 03:40:36 (UTC+7), CLI xác nhận danh sách S3 bucket, Gl
 
 - [Cleanup](../evidence/13-cleanup.png) · [End Lab](../evidence/14-end-lab-budget.png).
 
+### Kết quả cleanup tài nguyên AWS
+
+Nhóm đã hoàn thành cleanup các tài nguyên được triển khai
+trong tuần 2 trên AWS Academy Learner Lab, region us-east-1.
+
+| Tài nguyên | Trạng thái |
+|---|---|
+| S3 Bucket | Đã xóa |
+| Glue Job | Đã xóa |
+| Raw Crawler | Đã xóa |
+| Curated Crawler | Đã xóa |
+| Glue Database | Đã xóa database dự án |
+| Glue Workflow | Không có |
+| Glue Trigger | Không có |
+| CloudWatch Log Streams | Đã xóa 5 log stream thuộc dự án |
+
+Sau khi thực hiện cleanup CloudWatch, nhóm đã kiểm tra
+lại ba log group và xác nhận không còn log stream.
+
+Giữ nguyên LabRole, VPC mặc định, Athena Workgroup primary
+và các log group dùng chung của AWS Glue.
+
+Minh chứng:
+
+- [Cleanup S3 và Glue](../evidence/13-cleanup.png)
+- [End Lab và ngân sách](../evidence/14-end-lab-budget.png)
+- [Cleanup CloudWatch](../evidence/21-cloudwatch-cleanup.png)
+
 ## 10. Minh chứng và hạn chế
 
 - [Danh mục minh chứng đầy đủ](../README.md)
