@@ -145,7 +145,6 @@ Tổng số bản ghi theo 12 tháng: 9867. Chi tiết trong [báo cáo test](do
 - [Job config](infra/job-config.json) · [Raw crawler config](infra/raw-crawler.json) · [Curated crawler config](infra/curated-crawler.json)
 - [Báo cáo tổng hợp](docs/bao_cao_tuan_2.md) · [Phân công](docs/phan_cong_cong_viec.md) · [Worklog](docs/worklog.csv)
 - [Mã nguồn đối chiếu Data Quality](tests/compare_quality_metrics.py)
-- [Đối chiếu Data Quality tự động](tests/compare_quality_metrics.py)
 
 ## 7. Minh chứng
 
@@ -206,7 +205,7 @@ Tổng số bản ghi theo 12 tháng: 9867. Chi tiết trong [báo cáo test](do
 
 [Ảnh lịch sử commit](evidence/11-git-commits.png).
 - [Lịch sử commit cuối cùng của hai thành viên](evidence/20-final-git-commits.png)
-## 9. Cleanup và chi phí
+
 
 ## 9. Cleanup và chi phí
 
@@ -263,7 +262,7 @@ Athena cần tài nguyên AWS đã triển khai; tài nguyên tuần 2 đã clea
 
 ## 11. Worklog, giới hạn và khai báo AI
 
-Giờ dự kiến 8 giờ/người. [Worklog](docs/worklog.csv) chưa có giờ làm thực tế được xác nhận; mỗi người tự điền và kiểm tra tổng tối thiểu 8 giờ. Một số ảnh Athena không thể hiện đủ Account ID, Region hoặc thời gian. Bối cảnh kiểm thử được ghi trong báo cáo và đối chiếu với minh chứng AWS/CSV đã lưu; không khẳng định ảnh có metadata không hiển thị. Không cần chạy lại pipeline chỉ để bổ sung hình thức, trừ khi giảng viên yêu cầu.
+Giờ dự kiến 8,5 giờ/người. Giờ làm thực tế do từng thành viên xác nhận. [Worklog](docs/worklog.csv) chưa có giờ làm thực tế được xác nhận; mỗi người tự điền và kiểm tra tổng tối thiểu 8 giờ. Một số ảnh Athena không thể hiện đủ Account ID, Region hoặc thời gian. Bối cảnh kiểm thử được ghi trong báo cáo và đối chiếu với minh chứng AWS/CSV đã lưu; không khẳng định ảnh có metadata không hiển thị. Không cần chạy lại pipeline chỉ để bổ sung hình thức, trừ khi giảng viên yêu cầu.
 
 ChatGPT hỗ trợ đề xuất mã nguồn, test, SQL, lệnh CLI, xử lý lỗi và biên tập tài liệu. Thành viên trực tiếp thực thi, đối chiếu kết quả, lưu minh chứng, rà soát nội dung và chịu trách nhiệm giải thích. Giờ thực tế do từng thành viên xác nhận.
 
