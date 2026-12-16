@@ -144,6 +144,7 @@ Tổng số bản ghi theo 12 tháng: 9867. Chi tiết trong [báo cáo test](do
 - [Glue ETL](scripts/glue_etl.py) · [Test CSV](tests/test_source_quality.py) · [Test PySpark](tests/test_glue_etl.py) · [SQL](sql/quality_checks.sql)
 - [Job config](infra/job-config.json) · [Raw crawler config](infra/raw-crawler.json) · [Curated crawler config](infra/curated-crawler.json)
 - [Báo cáo tổng hợp](docs/bao_cao_tuan_2.md) · [Phân công](docs/phan_cong_cong_viec.md) · [Worklog](docs/worklog.csv)
+- [Mã nguồn đối chiếu Data Quality](tests/compare_quality_metrics.py)
 
 ## 7. Minh chứng
 
@@ -177,7 +178,7 @@ Tổng số bản ghi theo 12 tháng: 9867. Chi tiết trong [báo cáo test](do
 - [Đối chiếu 7 metrics](evidence/16-data-quality-metrics.png)
 - [Doanh thu theo category](evidence/08b-athena-business-query.png)
 - [Doanh thu theo tháng](evidence/08b-athena-business-query-02.png)
-
+- [Kiểm thử đối chiếu tự động 7/7 PASS](evidence/19-compare-quality-metrics.png)
 ### Kết quả Athena CSV
 
 - [08-athena-quality.csv](evidence/08-athena-quality.csv)
@@ -202,7 +203,7 @@ Tổng số bản ghi theo 12 tháng: 9867. Chi tiết trong [báo cáo test](do
 | [cfe4f05](https://github.com/24110066-hue/AWS-Glue-ETL-Project/commit/cfe4f05) | Trần Nguyễn Tân Tiến | Complete Athena validation and data quality report |
 
 [Ảnh lịch sử commit](evidence/11-git-commits.png).
-
+- [Lịch sử commit cuối cùng của hai thành viên](evidence/20-final-git-commits.png)
 ## 9. Cleanup và chi phí
 
 Ngày 13/12/2026 lúc 03:40:36 (UTC+7), CLI xác nhận danh sách S3 bucket, Glue Job, Crawler, Workflow và Trigger rỗng; Glue Database chỉ còn `default`. Giữ nguyên LabRole, VPC mặc định và Athena Workgroup `primary`. Ảnh End Lab cho thấy chấm AWS đỏ, bộ đếm 00:00 và `Used $0 of $50`. Đây là ngân sách hiển thị tại thời điểm chụp, không phải hóa đơn cuối cùng. Trạng thái xóa log stream CloudWatch chưa có minh chứng; không kết luận đã xóa toàn bộ CloudWatch.
