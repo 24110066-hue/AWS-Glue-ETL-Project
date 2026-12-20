@@ -1,0 +1,93 @@
+AWSTemplateFormatVersion: '2010-09-09'
+
+Description: >
+  Week 3 Infrastructure as Code for Retail ETL Pipeline.
+  AWS Glue Workflow with scheduled and conditional triggers.
+
+Parameters:
+  WorkflowName:
+    Type: String
+    Default: retail-etl-workflow
+
+  RawCrawlerName:
+    Type: String
+    Default: retail-raw-crawler
+
+  GlueJobName:
+    Type: String
+    Default: retail-csv-to-parquet
+
+  CuratedCrawlerName:
+    Type: String
+    Default: retail-curated-crawler
+
+  ScheduleExpression:
+    Type: String
+    Default: cron(30 17 21 12 ? 2026)
+
+Resources:
+  RetailETLWorkflow:
+    Type: AWS::Glue::Workflow
+    Properties:
+      Name: !Ref WorkflowName
+      Description: Retail ETL pipeline automation
+      MaxConcurrentRuns: 1
+      Tags:
+        Project: aws-glue-etl
+        Owner: 24110066-24110061
+
+  RetailScheduledTrigger:
+    Type: AWS::Glue::Trigger
+    Properties:
+      Name: retail-scheduled-trigger
+      Type: SCHEDULED
+      WorkflowName: !Ref RetailETLWorkflow
+      StartOnCreation: true
+      Schedule: !Ref ScheduleExpression
+      Actions:
+        - CrawlerName: !Ref RawCrawlerName
+
+  RetailETLTrigger:
+    Type: AWS::Glue::Trigger
+    Properties:
+      Name: retail-etl-trigger
+      Type: CONDITIONAL
+      WorkflowName: !Ref RetailETLWorkflow
+      StartOnCreation: true
+      Predicate:
+        Logical: AND
+        Conditions:
+          - LogicalOperator: EQUALS
+            CrawlerName: !Ref RawCrawlerName
+            CrawlState: SUCCEEDED
+      Actions:
+        - JobName: !Ref GlueJobName
+
+  RetailCuratedTrigger:
+    Type: AWS::Glue::Trigger
+    Properties:
+      Name: retail-curated-trigger
+      Type: CONDITIONAL
+      WorkflowName: !Ref RetailETLWorkflow
+      StartOnCreation: true
+      Predicate:
+        Logical: AND
+        Conditions:
+          - LogicalOperator: EQUALS
+            JobName: !Ref GlueJobName
+            State: SUCCEEDED
+      Actions:
+        - CrawlerName: !Ref CuratedCrawlerName
+
+Outputs:
+  WorkflowName:
+    Value: !Ref RetailETLWorkflow
+
+  ScheduledTriggerName:
+    Value: !Ref RetailScheduledTrigger
+
+  ETLTriggerName:
+    Value: !Ref RetailETLTrigger
+
+  CuratedTriggerName:
+    Value: !Ref RetailCuratedTrigger
