@@ -1,39 +1,143 @@
-﻿# Tuần 3 – Tích hợp và tự động hóa Workflow
+﻿# TUẦN 3 – TÍCH HỢP VÀ TỰ ĐỘNG HÓA WORKFLOW
 
 **Người thực hiện:** Nguyễn Hữu Vinh – 24110066
 
 ## 1. Mục tiêu
-Khôi phục môi trường tuần 2 và tích hợp các thành phần ETL thành một quy trình tự động trên AWS Glue tại us-east-1.
 
-## 2. Triển khai
-- Khôi phục bucket `aws-glue-etl-24110066-24110061`, database `retail_etl_db`, dữ liệu CSV và script ETL.
-- Tạo `retail-raw-crawler`, job `retail-csv-to-parquet` và `retail-curated-crawler`.
-- Job sử dụng Glue 5.0, 2 worker G.1X, STANDARD, concurrency 1, timeout 15 phút, LabRole.
-- Tạo workflow `retail-etl-workflow` với ba trigger:
+Tích hợp các thành phần ETL của tuần 2 thành một quy trình tự động trên AWS Glue tại Region us-east-1.
 
-| Trigger | Loại | Điều kiện / tác vụ |
+## 2. Khôi phục môi trường
+
+Các tài nguyên được sử dụng:
+
+| Tài nguyên | Tên |
+|---|---|
+| S3 Bucket | aws-glue-etl-24110066-24110061 |
+| Glue Database | retail_etl_db |
+| Raw Crawler | retail-raw-crawler |
+| Glue Job | retail-csv-to-parquet |
+| Curated Crawler | retail-curated-crawler |
+| Workflow | retail-etl-workflow |
+
+## 3. Cấu hình Glue Job
+
+| Thông số | Giá trị |
+|---|---|
+| Glue Version | 5.0 |
+| Worker Type | G.1X |
+| Workers | 2 |
+| Execution Class | STANDARD |
+| Max Concurrent Runs | 1 |
+| Timeout | 15 phút |
+| IAM Role | LabRole |
+
+## 4. Cấu hình Trigger
+
+| Trigger | Loại | Điều kiện và tác vụ |
 |---|---|---|
-| retail-scheduled-trigger | Scheduled | Khởi động raw crawler theo lịch |
-| retail-etl-trigger | Conditional | Raw crawler SUCCEEDED → Glue Job |
-| retail-curated-trigger | Conditional | Glue Job SUCCEEDED → curated crawler |
+| retail-scheduled-trigger | SCHEDULED | Kích hoạt Raw Crawler theo lịch |
+| retail-etl-trigger | CONDITIONAL | Raw Crawler SUCCEEDED → Glue Job |
+| retail-curated-trigger | CONDITIONAL | Glue Job SUCCEEDED → Curated Crawler |
 
-```mermaid
-flowchart TD
- A[Scheduled Trigger] --> B[Raw Crawler]
- B -->|SUCCEEDED| C[ETL Trigger]
- C --> D[Glue Job PySpark]
- D -->|SUCCEEDED| E[Curated Trigger]
- E --> F[Curated Crawler]
- F --> G[Glue Data Catalog]
-```
+## 5. Sơ đồ tích hợp
 
-Luồng dữ liệu: S3 raw CSV → Glue Job → S3 curated Parquet; crawler đọc metadata và cập nhật Data Catalog, không trực tiếp chuyển đổi dữ liệu.
+![Kiến trúc Workflow](../diagrams/week3-architecture.png)
 
-## 3. Kiểm thử
-Hai lần chạy workflow thủ công đã COMPLETED. Lần kiểm thử tích hợp sau có 3/3 thành phần thành công, run ID `wr_1a3b1ef4af54ce0379a08936fd4d9d2e633f6e5f4cfab35ecc53a103fb3d4e60`. Job tương ứng chạy 204 giây, tiêu thụ 409 DPU-seconds. Đầu ra có 9.867 dòng hợp lệ và 12 partition tháng.
+Luồng điều phối:
 
-## 4. Lịch chạy
-Cron `cron(30 17 21 12 ? 2026)` tương ứng 17:30 UTC ngày 21/12/2026, tức 00:30 ngày 22/12/2026 giờ Việt Nam. Trigger đã ACTIVATED; chưa xác nhận workflow thực sự chạy theo lịch. Cần kiểm tra run history và bổ sung minh chứng 44 sau thời điểm trên nếu có kết quả.
+Scheduled Trigger → Raw Crawler → ETL Trigger → Glue Job → Curated Trigger → Curated Crawler.
 
-## 5. Minh chứng
-Thư mục `../evidence/vinh/`: nhóm ảnh 00–23 (khôi phục và tích hợp), 24–29 (lịch và giám sát), 39–43 (xác minh cấu hình), 45–54 (kiểm thử). Ảnh 44 chưa có.
+Luồng dữ liệu:
+
+S3 CSV → Glue Job PySpark → S3 Parquet.
+
+## 6. Kiểm thử Workflow thủ công
+
+Hai lần kiểm thử thủ công đều có trạng thái COMPLETED.
+
+| Lần chạy | Bắt đầu UTC | Kết thúc UTC | Thành công |
+|---|---|---|---|
+| 1 | 20/12/2026 16:44:34 | 20/12/2026 16:48:21 | 3/3 |
+| 2 | 20/12/2026 18:38:46 | 20/12/2026 18:45:56 | 3/3 |
+
+Run ID lần thứ nhất:
+
+wr_6e277b52b876f22d3f45aca0c6174b5d630e72921a6779635289d2772aeae36d
+
+Run ID lần thứ hai:
+
+wr_1a3b1ef4af54ce0379a08936fd4d9d2e633f6e5f4cfab35ecc53a103fb3d4e60
+
+Glue Job trong lần kiểm thử thứ hai có runtime 204 giây và tiêu thụ 409 DPU-seconds.
+
+## 7. Kiểm thử Scheduled Workflow
+
+Biểu thức lịch:
+
+cron(30 17 21 12 ? 2026)
+
+Lịch dự kiến:
+
+- UTC: 17:30 ngày 21/12/2026.
+- Việt Nam: 00:30 ngày 22/12/2026.
+
+Kết quả thực tế:
+
+| Thông số | Kết quả |
+|---|---|
+| Bắt đầu UTC | 21/12/2026 17:30:09.137 |
+| Kết thúc UTC | 21/12/2026 17:34:39.703 |
+| Bắt đầu Việt Nam | 22/12/2026 00:30:09.137 |
+| Kết thúc Việt Nam | 22/12/2026 00:34:39.703 |
+| Runtime | 270,566 giây |
+| Status | COMPLETED |
+| TotalActions | 3 |
+| SucceededActions | 3 |
+| FailedActions | 0 |
+| TimeoutActions | 0 |
+| StoppedActions | 0 |
+| ErroredActions | 0 |
+| RunningActions | 0 |
+| WaitingActions | 0 |
+| Kết quả | PASS |
+
+Run ID:
+
+wr_08d780d6b7a8bb907275b08fe65cfb74dd695cb58d7967125db8b99fe105efe3
+
+Workflow bắt đầu sau thời điểm dự kiến khoảng 9 giây và hoàn thành cả ba tác vụ.
+
+## 8. Kiểm tra dữ liệu
+
+Kết quả kiểm thử Pipeline:
+
+- Dữ liệu đầu vào: 10100 bản ghi.
+- Loại bỏ 100 bản ghi trùng lặp.
+- Loại bỏ 133 bản ghi không hợp lệ.
+- Dữ liệu đầu ra: 9867 bản ghi.
+- Số phân vùng: 12.
+- Tỷ lệ giữ lại: 97,69%.
+
+## 9. Minh chứng
+
+Thư mục: ../evidence/vinh/.
+
+- Ảnh 00–23: Khôi phục và tích hợp hệ thống.
+- Ảnh 24–29: Cấu hình lịch và giám sát.
+- Ảnh 34–43: Kiểm tra cấu hình Workflow và Trigger.
+- Ảnh 44: Kết quả Scheduled Workflow.
+- Ảnh 45–54: Kiểm thử tích hợp và chất lượng dữ liệu.
+
+![Scheduled Workflow](../evidence/vinh/44-scheduled-workflow-execution.png)
+
+## 10. Kết luận
+
+Workflow đã hoàn thành ba lần thực thi, gồm hai lần kiểm thử thủ công và một lần chạy theo lịch.
+
+Cả Raw Crawler, Glue Job và Curated Crawler đều thực thi thành công trong lần chạy theo lịch.
+
+Biểu thức cron được sử dụng cho một thời điểm kiểm thử cụ thể, không phải lịch định kỳ hằng ngày.
+
+## 11. Công cụ hỗ trợ
+
+ChatGPT hỗ trợ hướng dẫn AWS CLI, cấu hình Workflow, phân tích kết quả và trình bày báo cáo.

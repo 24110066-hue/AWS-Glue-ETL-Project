@@ -1,146 +1,215 @@
 # TUẦN 3 – KIẾN TRÚC HỆ THỐNG ETL
 
-## 1. Tổng quan dự án
+**Người thực hiện:** Nguyễn Hữu Vinh – 24110066
 
-**Tên đề tài:** Xây dựng quy trình ETL sử dụng AWS Glue Job (PySpark) để chuyển đổi dữ liệu CSV sang Parquet.
+## 1. Tổng quan
 
-**Khu vực AWS:** us-east-1
+Hệ thống xây dựng quy trình ETL trên AWS Glue sử dụng PySpark để chuyển đổi dữ liệu bán hàng từ CSV sang Parquet.
 
-**Thành viên nhóm:**
-- 24110066 – Nguyễn Hữu Vinh (Trưởng nhóm).
-- 24110061 – Trần Nguyễn Tân Tiến.
+Môi trường triển khai:
 
-### Mục tiêu dự án
+- AWS Academy Learner Lab.
+- Region: us-east-1.
+- Glue Version: 5.0.
+- Worker Type: G.1X.
+- Number of Workers: 2.
+- IAM Role: LabRole.
 
-- Xây dựng quy trình ETL sử dụng dịch vụ AWS Glue.
-- Chuyển đổi dữ liệu bán hàng từ định dạng CSV sang Parquet.
-- Làm sạch và kiểm tra chất lượng dữ liệu.
-- Loại bỏ dữ liệu trùng lặp và dữ liệu không hợp lệ.
-- Phân vùng dữ liệu đầu ra nhằm tối ưu khả năng truy vấn.
-- Tự động hóa quy trình ETL bằng AWS Glue Workflow.
-- Theo dõi hoạt động và hiệu suất bằng Amazon CloudWatch.
+## 2. Sơ đồ kiến trúc
 
-## 2. Các dịch vụ AWS sử dụng
+![Kiến trúc hệ thống AWS ETL](../diagrams/week3-architecture.png)
+
+File thiết kế: [week3-architecture.drawio](../diagrams/week3-architecture.drawio).
+
+## 3. Các dịch vụ sử dụng
 
 | Dịch vụ | Chức năng |
 |---|---|
-| Amazon S3 | Lưu trữ dữ liệu đầu vào và đầu ra |
-| AWS Glue Crawler | Phát hiện cấu trúc và kiểu dữ liệu |
-| AWS Glue Data Catalog | Quản lý metadata và bảng dữ liệu |
-| AWS Glue Job | Thực thi chương trình ETL bằng PySpark |
-| AWS Glue Workflow | Điều phối quy trình ETL |
-| AWS Glue Trigger | Kích hoạt các tác vụ tự động |
-| Amazon CloudWatch | Theo dõi log và hiệu suất |
-| AWS CloudFormation | Quản lý hạ tầng bằng mã |
-| Amazon Athena | Truy vấn dữ liệu Parquet |
+| Amazon S3 | Lưu trữ dữ liệu và mã nguồn |
+| AWS Glue Crawler | Phát hiện cấu trúc dữ liệu |
+| AWS Glue Data Catalog | Quản lý metadata |
+| AWS Glue Job | Xử lý ETL bằng PySpark |
+| AWS Glue Workflow | Điều phối các thành phần ETL |
+| AWS Glue Trigger | Kích hoạt tác vụ theo lịch và điều kiện |
+| Amazon Athena | Truy vấn dữ liệu bằng SQL |
+| Amazon CloudWatch | Giám sát log và hoạt động |
+| AWS IAM | Cung cấp quyền truy cập tài nguyên |
+| AWS CloudFormation | Mô tả cấu hình hạ tầng bằng mã |
 
-## 3. Kiến trúc dữ liệu
+## 4. Kiến trúc lưu trữ
 
-### 3.1. Dữ liệu đầu vào
+Tên bucket:
 
-Đường dẫn dữ liệu:
+aws-glue-etl-24110066-24110061
 
-`s3://aws-glue-etl-24110066-24110061/raw/sales/sales.csv`
+| Thư mục | Chức năng |
+|---|---|
+| raw/sales/ | Lưu CSV đầu vào |
+| curated/sales/ | Lưu Parquet đầu ra chính |
+| scripts/ | Lưu script PySpark |
+| temp/ | Lưu dữ liệu tạm |
+| athena-results/ | Lưu kết quả truy vấn |
+| experimental/curated/sales/ | Lưu kết quả tối ưu thử nghiệm |
 
-- Định dạng: CSV.
-- Tổng số bản ghi đầu vào: 10.100.
-- Dữ liệu thuộc lĩnh vực bán hàng bán lẻ.
+Dữ liệu đầu vào:
 
-### 3.2. Quy trình xử lý ETL
+s3://aws-glue-etl-24110066-24110061/raw/sales/sales.csv
 
-AWS Glue Job sử dụng PySpark để thực hiện các công việc:
+Dữ liệu đầu ra:
 
-1. Đọc dữ liệu CSV từ Amazon S3.
-2. Chuẩn hóa và loại bỏ khoảng trắng không cần thiết.
-3. Kiểm tra các trường dữ liệu bắt buộc.
-4. Loại bỏ các bản ghi không hợp lệ.
-5. Phát hiện và loại bỏ bản ghi trùng lặp.
-6. Phân vùng dữ liệu theo năm và tháng.
-7. Chuyển đổi dữ liệu sang định dạng Parquet.
-8. Kiểm tra tính hợp lệ của dữ liệu đầu ra.
+s3://aws-glue-etl-24110066-24110061/curated/sales/
 
-### 3.3. Dữ liệu đầu ra
+## 5. Quy trình ETL
 
-Đường dẫn:
+### 5.1. Extract
 
-`s3://aws-glue-etl-24110066-24110061/curated/sales/`
+Glue Job đọc dữ liệu CSV từ Amazon S3.
 
-- Định dạng: Parquet.
-- Phương thức nén: Snappy.
-- Tổng số bản ghi đầu ra: 9.867.
-- Số lượng phân vùng: 12.
+Raw Crawler quét cấu trúc dữ liệu và cập nhật bảng raw_sales trong Glue Data Catalog.
 
-### 3.4. Kết quả kiểm tra chất lượng dữ liệu
+### 5.2. Transform
+
+PySpark thực hiện:
+
+1. Chuẩn hóa dữ liệu và khoảng trắng.
+2. Kiểm tra các trường bắt buộc.
+3. Phát hiện và loại bỏ bản ghi trùng lặp.
+4. Loại bỏ bản ghi không hợp lệ.
+5. Tính total_amount từ quantity và unit_price.
+6. Tạo cột phân vùng year và month.
+7. Kiểm tra chất lượng dữ liệu.
+
+### 5.3. Load
+
+Dữ liệu hợp lệ được ghi vào Amazon S3 dưới định dạng Parquet, sử dụng Snappy Compression và phân vùng theo năm, tháng.
+
+Curated Crawler quét dữ liệu đầu ra và cập nhật bảng curated_sales.
+
+Crawler chỉ quản lý metadata, không trực tiếp chuyển đổi CSV thành Parquet.
+
+## 6. Kiến trúc Workflow
+
+Workflow: retail-etl-workflow.
+
+| Thành phần | Chức năng |
+|---|---|
+| retail-scheduled-trigger | Kích hoạt Raw Crawler theo lịch |
+| retail-raw-crawler | Quét dữ liệu CSV |
+| retail-etl-trigger | Kích hoạt Job khi Raw Crawler thành công |
+| retail-csv-to-parquet | Xử lý ETL |
+| retail-curated-trigger | Kích hoạt Curated Crawler khi Job thành công |
+| retail-curated-crawler | Cập nhật metadata Parquet |
+
+Luồng điều phối:
+
+Scheduled Trigger → Raw Crawler → ETL Trigger → Glue Job → Curated Trigger → Curated Crawler.
+
+Workflow giới hạn một lần thực thi đồng thời.
+
+## 7. Glue Data Catalog và Athena
+
+Database: retail_etl_db.
+
+Các bảng chính:
+
+- raw_sales: metadata dữ liệu CSV.
+- curated_sales: metadata dữ liệu Parquet.
+
+Bảng thử nghiệm:
+
+- curated_sales_optimized: phục vụ kiểm thử nhánh tối ưu.
+
+Athena được sử dụng để đối chiếu số bản ghi, dữ liệu trùng lặp, tổng doanh thu, phân vùng và tính tương đương dữ liệu.
+
+## 8. Kết quả chất lượng dữ liệu
 
 | Chỉ tiêu | Kết quả |
 |---|---:|
-| Tổng bản ghi đầu vào | 10.100 |
-| Bản ghi sau khi loại trùng | 10.000 |
-| Bản ghi trùng lặp đã loại bỏ | 100 |
-| Bản ghi không hợp lệ đã loại bỏ | 133 |
-| Tổng bản ghi đầu ra | 9.867 |
-| Tỷ lệ dữ liệu được giữ lại | 97,69% |
+| Input records | 10100 |
+| Duplicates removed | 100 |
+| Records after deduplication | 10000 |
+| Invalid records removed | 133 |
+| Output records | 9867 |
+| Unique orders | 9867 |
+| Retention rate | 97,69% |
+| Partitions | 12 |
 
-## 4. Kiến trúc AWS Glue Workflow
+## 9. Kiến trúc bảo mật
 
-Tên Workflow: `retail-etl-workflow`
+- S3 Block Public Access được bật.
+- Mã hóa SSE-S3 sử dụng AES256.
+- Object Ownership: Bucket owner enforced.
+- Sử dụng LabRole có sẵn của Learner Lab.
+- Không tạo IAM user hoặc role mới.
+- Quản lý tài nguyên bằng thẻ Project và Owner.
+- Không lưu thông tin xác thực AWS trong repository.
 
-Quy trình hoạt động:
+Việc sử dụng LabRole không đồng nghĩa với việc đã chứng minh nguyên tắc quyền tối thiểu.
 
-1. Scheduled Trigger kích hoạt quy trình theo lịch đã cấu hình.
-2. Raw Crawler quét dữ liệu CSV trong thư mục raw/sales.
-3. AWS Glue Data Catalog đăng ký bảng raw_sales.
-4. Conditional Trigger kiểm tra trạng thái Raw Crawler. Nếu thành công, Glue Job được kích hoạt.
-5. Glue Job retail-csv-to-parquet thực hiện xử lý và chuyển đổi dữ liệu.
-6. Khi Glue Job hoàn thành thành công, Curated Trigger kích hoạt Curated Crawler.
-7. Curated Crawler quét dữ liệu Parquet và cập nhật bảng curated_sales trong Glue Data Catalog.
+## 10. Giám sát hệ thống
 
-## 5. AWS Glue Data Catalog
+CloudWatch được sử dụng để kiểm tra log thực thi Glue Job và các chỉ số chất lượng dữ liệu.
 
-Tên Database: `retail_etl_db`
+Các mốc log:
 
-Các bảng dữ liệu:
+- FIXTURE_TEST.
+- ETL_START.
+- QUALITY_METRICS.
+- PARQUET_VALIDATION.
+- ETL_COMPLETE.
 
-- `raw_sales`: Lưu metadata của dữ liệu CSV đầu vào.
-- `curated_sales`: Lưu metadata của dữ liệu Parquet sau xử lý.
+Runtime và DPU Consumption được sử dụng để đánh giá hiệu suất và ước tính chi phí.
 
-Kết quả:
-- Có 2 bảng dữ liệu.
-- Bảng curated_sales có 12 phân vùng.
-- Dữ liệu đầu ra được đăng ký trong Glue Data Catalog.
-- Có thể sử dụng Amazon Athena để truy vấn dữ liệu.
+## 11. Kiểm thử tự động hóa
 
-## 6. Kiến trúc bảo mật
+Scheduled Trigger sử dụng biểu thức:
 
-### 6.1. Bảo mật Amazon S3
+cron(30 17 21 12 ? 2026)
 
-- Bật Block Public Access để ngăn truy cập công khai.
-- Sử dụng mã hóa phía máy chủ SSE-S3 với thuật toán AES256.
-- Gắn thẻ Project và Owner để quản lý tài nguyên.
-- Tách riêng thư mục dữ liệu đầu vào, đầu ra, mã nguồn và dữ liệu tạm thời.
+Kết quả thực tế theo giờ Việt Nam:
 
-### 6.2. Quản lý quyền IAM
+| Thông số | Kết quả |
+|---|---|
+| Lịch dự kiến | 00:30 ngày 22/12/2026 |
+| Bắt đầu | 00:30:09.137 |
+| Kết thúc | 00:34:39.703 |
+| Runtime | 270,566 giây |
+| Status | COMPLETED |
+| SucceededActions | 3/3 |
+| FailedActions | 0 |
+| Kết quả | PASS |
 
-Các tài nguyên sử dụng IAM Role:
+![Scheduled Workflow](../evidence/vinh/44-scheduled-workflow-execution.png)
 
-- Glue Job: LabRole.
-- Raw Crawler: LabRole.
-- Curated Crawler: LabRole.
+## 12. Kiến trúc thử nghiệm tối ưu
 
-IAM Role cung cấp quyền cần thiết để các dịch vụ AWS Glue truy cập và xử lý dữ liệu trên Amazon S3.
+Job thử nghiệm: retail-csv-to-parquet-optimized.
 
-## 7. Giám sát và hiệu suất
+Phương pháp: sử dụng coalesce(1) trước khi ghi Parquet.
 
-Amazon CloudWatch được sử dụng để lưu trữ và theo dõi log thực thi AWS Glue.
-
-### Kết quả hiệu suất
-
-| Chỉ tiêu | Lần chạy 1 | Lần chạy 2 |
+| Chỉ tiêu | Bản gốc | Bản tối ưu |
 |---|---:|---:|
-| Trạng thái | SUCCEEDED | SUCCEEDED |
-| Thời gian chạy | 120 giây | 123 giây |
-| DPUSeconds | 240 | 246 |
-| Worker Type | G.1X | G.1X |
-| Số lượng Worker | 2 | 2 |
+| File Parquet | 96 | 12 |
+| Storage (byte) | 383138 | 136181 |
+| Records | 9867 | 9867 |
+| Partitions | 12 | 12 |
 
-Các thông tin trên được sử dụng để đánh giá hiệu suất xử lý và tài nguyên
+Nhánh thử nghiệm lưu dữ liệu riêng, không ghi đè đầu ra của Workflow chính.
+
+## 13. Infrastructure as Code
+
+Template: [glue-workflow.yaml](../infra/glue-workflow.yaml).
+
+Template mô tả Workflow và ba Trigger, tham chiếu các crawler và job đã tồn tại.
+
+- cfn-lint: PASS.
+- CloudFormation validate-template: PASS.
+- CloudFormation stack: Chưa triển khai.
+
+## 14. Kết luận
+
+Kiến trúc đã tích hợp các thành phần lưu trữ, xử lý dữ liệu, quản lý metadata, truy vấn, bảo mật, giám sát và điều phối tự động.
+
+Workflow đã được kiểm thử thành công theo lịch. Nhánh tối ưu Parquet giảm số lượng file và dung lượng lưu trữ trên tập dữ liệu thử nghiệm.
+
+Khả năng mở rộng và hiệu suất trên dữ liệu lớn cần được đánh giá thêm.
