@@ -1,4 +1,4 @@
-# Tuần 3 – Infrastructure as Code
+﻿# Tuần 3 – Infrastructure as Code
 
 **Người thực hiện:** Nguyễn Hữu Vinh – 24110066
 
@@ -25,4 +25,4 @@ aws cloudformation validate-template --template-body file://tuan_3/infra/glue-wo
 Chưa triển khai CloudFormation stack thực tế. Workflow đang chạy được tạo trực tiếp trên AWS; kết quả validation không chứng minh stack có thể deploy thành công. Không triển khai chồng lên tài nguyên cùng tên đang tồn tại. Khi triển khai sau này cần kiểm tra quyền Learner Lab, tên tài nguyên, tham số lịch và kế hoạch cleanup.
 
 ## 5. Minh chứng
-Nhóm ảnh 40–43 trong `../evidence/` ghi nhận quá trình kiểm tra cấu hình/IaC và trạng thái trigger trước khi chạy theo lịch.
+Nhóm ảnh 40–43 trong `../evidence/vinh/` ghi nhận quá trình kiểm tra cấu hình/IaC và trạng thái trigger trước khi chạy theo lịch.

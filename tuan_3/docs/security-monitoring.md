@@ -1,4 +1,4 @@
-# Tuần 3 – Bảo mật và giám sát
+﻿# Tuần 3 – Bảo mật và giám sát
 
 **Người thực hiện:** Nguyễn Hữu Vinh – 24110066
 
@@ -33,4 +33,4 @@ FIXTURE_TEST và PARQUET_VALIDATION đều PASS trong lần chạy tối ưu. Kh
 Ba lần chạy gốc: 120, 123, 204 giây; 240, 246, 409 DPU-seconds. Lần tối ưu: 122 giây, 244 DPU-seconds. Tổng 1139 DPU-seconds ≈ 0,3164 DPU-hours, ước tính 0,1392 USD với giả định 0,44 USD/DPU-hour. Đây chỉ là ước tính Glue Job, không phải hóa đơn thực tế, chưa bao gồm crawler, S3, Athena hoặc CloudWatch.
 
 ## 4. Minh chứng
-`../evidence/`: ảnh 27–28, 30–33, 55–60, 61–69 và kết quả tối ưu 70–71. Chưa cleanup vì còn công việc nhóm và kiểm thử lịch.
+`../evidence/vinh/`: ảnh 27–28, 30–33, 55–60, 61–69 và kết quả tối ưu 70–71. Chưa cleanup vì còn công việc nhóm và kiểm thử lịch.

@@ -1,4 +1,4 @@
-# Tuần 3 – Tích hợp và tự động hóa Workflow
+﻿# Tuần 3 – Tích hợp và tự động hóa Workflow
 
 **Người thực hiện:** Nguyễn Hữu Vinh – 24110066
 
@@ -36,4 +36,4 @@ Hai lần chạy workflow thủ công đã COMPLETED. Lần kiểm thử tích h
 Cron `cron(30 17 21 12 ? 2026)` tương ứng 17:30 UTC ngày 21/12/2026, tức 00:30 ngày 22/12/2026 giờ Việt Nam. Trigger đã ACTIVATED; chưa xác nhận workflow thực sự chạy theo lịch. Cần kiểm tra run history và bổ sung minh chứng 44 sau thời điểm trên nếu có kết quả.
 
 ## 5. Minh chứng
-Thư mục `../evidence/`: nhóm ảnh 00–23 (khôi phục và tích hợp), 24–29 (lịch và giám sát), 39–43 (xác minh cấu hình), 45–54 (kiểm thử). Ảnh 44 chưa có.
+Thư mục `../evidence/vinh/`: nhóm ảnh 00–23 (khôi phục và tích hợp), 24–29 (lịch và giám sát), 39–43 (xác minh cấu hình), 45–54 (kiểm thử). Ảnh 44 chưa có.
