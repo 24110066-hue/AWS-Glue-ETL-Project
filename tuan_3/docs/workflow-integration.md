@@ -70,6 +70,8 @@ wr_1a3b1ef4af54ce0379a08936fd4d9d2e633f6e5f4cfab35ecc53a103fb3d4e60
 
 Glue Job trong lần kiểm thử thứ hai có runtime 204 giây và tiêu thụ 409 DPU-seconds.
 
+
+
 ## 7. Kiểm thử Scheduled Workflow
 
 Biểu thức lịch:
@@ -118,7 +120,22 @@ Kết quả kiểm thử Pipeline:
 - Số phân vùng: 12.
 - Tỷ lệ giữ lại: 97,69%.
 
-## 9. Minh chứng
+## 9. Cleanup tài nguyên
+
+Sau khi xác minh Scheduled Workflow thực thi thành công với 3/3 actions, nhóm tiến hành xóa các tài nguyên Glue không còn sử dụng.
+
+Đã xóa:
+- Workflow và 3 Triggers.
+- Raw Crawler và Curated Crawler.
+- Glue Job gốc và Glue Job tối ưu.
+
+Kết quả kiểm tra AWS CLI xác nhận Jobs, Crawlers, Workflows và Triggers đều không còn tài nguyên.
+
+S3 Bucket và dữ liệu dự án được giữ lại.
+
+Minh chứng: `../evidence/vinh/72-aws-glue-cleanup-completed.webp`.
+
+## 10. Minh chứng
 
 Thư mục: ../evidence/vinh/.
 
@@ -130,7 +147,7 @@ Thư mục: ../evidence/vinh/.
 
 ![Scheduled Workflow](../evidence/vinh/44-scheduled-workflow-execution.png)
 
-## 10. Kết luận
+## 11. Kết luận
 
 Workflow đã hoàn thành ba lần thực thi, gồm hai lần kiểm thử thủ công và một lần chạy theo lịch.
 
@@ -138,6 +155,6 @@ Cả Raw Crawler, Glue Job và Curated Crawler đều thực thi thành công tr
 
 Biểu thức cron được sử dụng cho một thời điểm kiểm thử cụ thể, không phải lịch định kỳ hằng ngày.
 
-## 11. Công cụ hỗ trợ
+## 12. Công cụ hỗ trợ
 
 ChatGPT hỗ trợ hướng dẫn AWS CLI, cấu hình Workflow, phân tích kết quả và trình bày báo cáo.

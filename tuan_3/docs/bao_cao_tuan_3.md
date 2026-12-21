@@ -293,3 +293,30 @@ Nhóm cũng đã xây dựng CloudFormation template, kiểm tra cấu hình và
 Các minh chứng và báo cáo được tổ chức riêng theo từng thành viên nhằm thuận tiện cho việc kiểm tra, đối chiếu và nghiệm thu.
 
 Những công việc còn lại tập trung vào xác nhận Worklog, kiểm tra repository lần cuối và cleanup tài nguyên AWS theo quy định phòng Lab.
+
+
+## AWS Cleanup và quản lý tài nguyên sau kiểm thử
+
+Sau khi hoàn thành kiểm thử tích hợp và xác minh Scheduled Workflow, nhóm tiến hành cleanup các tài nguyên AWS Glue để tránh phát sinh chi phí không cần thiết.
+
+Các tài nguyên đã xóa:
+
+- 03 Glue Triggers.
+- 01 Glue Workflow.
+- 02 Glue Crawlers.
+- 02 Glue Jobs (bản gốc và bản tối ưu).
+
+Kết quả xác minh sau cleanup:
+
+| Tài nguyên | Kết quả |
+|---|---|
+| Glue Jobs | Không còn |
+| Glue Crawlers | Không còn |
+| Glue Workflows | Không còn |
+| Glue Triggers | Không còn |
+
+Nhóm giữ lại S3 Bucket chứa dữ liệu CSV, Parquet và các tài liệu cần thiết. CloudWatch Logs được giữ lại để phục vụ đối chiếu kết quả kiểm thử.
+
+Minh chứng cleanup: `evidence/vinh/72-aws-glue-cleanup-completed.webp`.
+
+Việc cleanup được thực hiện sau khi toàn bộ kết quả kiểm thử cần thiết đã được ghi nhận.
