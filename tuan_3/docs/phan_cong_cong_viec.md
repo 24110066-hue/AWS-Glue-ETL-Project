@@ -1,4 +1,4 @@
-# PHÂN CÔNG CÔNG VIỆC TUẦN 3
+﻿# PHÂN CÔNG CÔNG VIỆC TUẦN 3
 
 **Đề tài:** ETL Pipeline with an AWS Glue Job (PySpark) Converting CSV to Parquet  
 **GVHD:** Huỳnh Xuân Phụng  
@@ -21,7 +21,7 @@ Tích hợp Raw Crawler → ETL Job → Curated Crawler; cấu hình Trigger/Sch
 |---|---|---|
 | V01 | Rà soát Git, môi trường và cấu hình tuần 2 | Nhật ký thao tác, cấu hình đối chiếu |
 | V02 | Khôi phục S3, Glue Database, upload CSV/script, tạo crawler, job và workflow | Minh chứng 00–23, kết quả chạy workflow |
-| V03 | Cấu hình lịch chạy, trigger, CloudWatch, kiến trúc và CloudFormation | architecture.md, week3-architecture.md, glue-workflow.yaml, minh chứng 24–43 |
+| V03 | Cấu hình lịch chạy, trigger, CloudWatch, kiến trúc và CloudFormation | architecture.md, week3-architecture.drawio, week3-architecture.png, glue-workflow.yaml, minh chứng 24–43 |
 | V04 | Kiểm thử tích hợp, tính toàn vẹn dữ liệu, bảo mật S3 và IAM | Minh chứng 45–60 |
 | V05 | Đánh giá runtime, DPU, chi phí và thử nghiệm tối ưu Parquet | glue_etl_optimized.py, performance-optimization.md, minh chứng 61–71 |
 
