@@ -59,11 +59,13 @@ của dữ liệu sau quá trình Transform.
 
 ## 7. Minh chứng
 
-- evidence/tien/T02-01-local-environment.png
-- evidence/tien/T02-02-source-quality-tests.png
-- evidence/tien/T02-03-baseline-pyspark-tests.png
-- evidence/tien/T02-04-optimized-pyspark-tests.png
-- evidence/tien/T02-05-full-data-equivalence.png
+- evidence/tien/01-local-environment-a.png
+- evidence/tien/01-local-environment-b.png
+- evidence/tien/02-source-quality-tests.png
+- evidence/tien/03-baseline-pyspark-tests.png
+- evidence/tien/04-optimized-pyspark-tests.png
+- evidence/tien/05-full-data-equivalence-a.png
+- evidence/tien/05-full-data-equivalence-b.png
 - evidence/tien/T02-source-quality-results.txt
 - evidence/tien/T02-baseline-pyspark-results.txt
 - evidence/tien/T02-optimized-pyspark-results.txt
@@ -89,3 +91,4 @@ hiệu suất thực tế của AWS Glue.
 AI hỗ trợ xây dựng mã kiểm thử, hướng dẫn thao tác
 và tổng hợp báo cáo. Sinh viên trực tiếp thực hiện
 kiểm thử và xác minh kết quả.
+

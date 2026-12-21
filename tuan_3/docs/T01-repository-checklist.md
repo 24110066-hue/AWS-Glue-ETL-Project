@@ -24,3 +24,4 @@ Cần bổ sung báo cáo tổng hợp và minh chứng chạy theo lịch.
 Các kiểm thử độc lập được thực hiện trong T02-T06.
 
 AI hỗ trợ hướng dẫn thao tác và soạn checklist.
+
