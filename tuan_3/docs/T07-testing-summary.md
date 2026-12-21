@@ -1,179 +1,187 @@
-﻿# T07 - Báo cáo tổng hợp kiểm thử tuần 3
+﻿# TUẦN 3 – BÁO CÁO TỔNG HỢP KIỂM THỬ HỆ THỐNG
 
-## 1. Thông tin sinh viên
+**Người thực hiện:** Trần Nguyễn Tân Tiến – 24110061
 
-- Họ và tên: Trần Nguyễn Tân Tiến
-- MSSV: 24110061
-- Vai trò: Kiểm thử và xác minh hệ thống
-- Đề tài: ETL Pipeline with AWS Glue (PySpark)
-- Nhóm: Data & Analytics
-- Region: us-east-1
+**Mã nhiệm vụ:** T07
 
-## 2. Mục tiêu kiểm thử
+## 1. Thông tin đề tài
 
-Xác minh tính chính xác, toàn vẹn, khả năng tích hợp,
-bảo mật, giám sát và hiệu quả tối ưu của hệ thống ETL.
+- Đề tài: ETL Pipeline with an AWS Glue Job (PySpark) Converting CSV to Parquet.
+- Giảng viên hướng dẫn: Huỳnh Xuân Phụng.
+- Nhóm: Data & Analytics.
+- Học kỳ: HK1 2026–2027.
+- AWS Region: us-east-1.
 
-Thực hiện kiểm thử độc lập đối với các thành phần
-do trưởng nhóm triển khai trên AWS Learner Lab.
+## 2. Thành viên
 
-## 3. Phạm vi kiểm thử
+| MSSV | Họ tên | Vai trò |
+|---|---|---|
+| 24110066 | Nguyễn Hữu Vinh | Trưởng nhóm, triển khai AWS |
+| 24110061 | Trần Nguyễn Tân Tiến | Kiểm thử và xác minh hệ thống |
 
-- Kiểm tra mã nguồn và repository.
-- Kiểm thử dữ liệu CSV đầu vào.
-- Kiểm thử PySpark phiên bản gốc.
-- Kiểm thử PySpark phiên bản tối ưu.
-- Kiểm tra tính tương đương của hai phiên bản.
-- Kiểm thử dữ liệu thực tế bằng AWS Athena.
+## 3. Mục tiêu kiểm thử
+
+- Kiểm tra chất lượng dữ liệu nguồn.
+- Kiểm thử logic ETL bằng PySpark.
+- Đối chiếu dữ liệu bằng Athena.
+- Kiểm thử tính tương đương trước và sau tối ưu.
 - Kiểm thử Workflow và Trigger.
-- Kiểm tra cấu hình bảo mật Amazon S3.
-- Kiểm tra IAM Role của Glue Job và Crawler.
-- Kiểm tra CloudWatch.
-- Kiểm tra CloudFormation Template.
+- Rà soát bảo mật, giám sát và IaC.
+- Tổng hợp kết quả và minh chứng.
 
-## 4. Kết quả kiểm thử PySpark
+## 4. Kiến trúc hệ thống
+
+![AWS ETL Architecture](../diagrams/week3-architecture.png)
+
+Hệ thống sử dụng Amazon S3, AWS Glue, Athena, CloudWatch, IAM và CloudFormation.
+
+## 5. Tổng hợp kết quả theo nhiệm vụ
+
+| Mã | Nội dung | Kết quả |
+|---|---|---|
+| T01 | Rà soát repository | Đã thực hiện |
+| T02 | Kiểm thử PySpark | 43/43 test PASS |
+| T03 | Kiểm thử Athena | PASS |
+| T04 | Kiểm thử dữ liệu tối ưu | PASS |
+| T05 | Workflow và Scheduled Trigger | PASS |
+| T06 | Security, Monitoring và IaC | Đã rà soát, có giới hạn |
+| T07 | Tổng hợp kết quả kiểm thử | Đã lập báo cáo |
+| T08 | Worklog và bàn giao | Đối chiếu theo Worklog thực tế |
+
+## 6. Kết quả kiểm thử tự động
 
 | Nhóm kiểm thử | Số test | PASS | FAIL |
 |---|---:|---:|---:|
-| Source quality | 9 | 9 | 0 |
+| Source Quality | 9 | 9 | 0 |
 | Baseline PySpark | 11 | 11 | 0 |
 | Optimized PySpark | 11 | 11 | 0 |
-| Full data equivalence | 12 | 12 | 0 |
-| Tổng cộng | 43 | 43 | 0 |
+| Data Equivalence | 12 | 12 | 0 |
+| Tổng | 43 | 43 | 0 |
 
-Tỷ lệ kiểm thử thành công: 100%.
+Tỷ lệ test thành công: 100%.
 
-## 5. Kết quả kiểm thử chất lượng dữ liệu
+Tổng thời gian chạy các nhóm test local: 52,515 giây.
 
-| Chỉ số | Kết quả |
+## 7. Kết quả chất lượng dữ liệu
+
+| Chỉ tiêu | Kết quả |
 |---|---:|
-| Input rows | 10100 |
-| Duplicate rows removed | 100 |
-| Invalid rows removed | 133 |
-| Total removed rows | 233 |
-| Output rows | 9867 |
+| Input records | 10100 |
+| Duplicates removed | 100 |
+| Invalid records removed | 133 |
+| Output records | 9867 |
 | Unique orders | 9867 |
-| Invalid output rows | 0 |
-| Duplicate output rows | 0 |
-| Invalid total amounts | 0 |
-| Monthly partitions | 12 |
-| Retention rate | 97.69% |
+| Retention rate | 97,69% |
+| Invalid amounts | 0 |
+| Invalid partitions | 0 |
+| Partitions | 12 |
 
-Kết quả kiểm thử Athena phù hợp với kết quả
-kiểm thử PySpark cục bộ.
+Kết quả kiểm thử PySpark, Athena và CloudWatch nhất quán.
 
-## 6. Kết quả kiểm thử tối ưu
+## 8. Kết quả kiểm thử tối ưu
 
-| Chỉ số | Trước tối ưu | Sau tối ưu |
+| Chỉ tiêu | Bản gốc | Bản tối ưu |
 |---|---:|---:|
-| Số bản ghi | 9867 | 9867 |
-| Số partition | 12 | 12 |
 | Số file Parquet | 96 | 12 |
-| Dung lượng bytes | 383138 | 136181 |
+| Dung lượng (byte) | 383138 | 136181 |
+| Số bản ghi | 9867 | 9867 |
+| Số phân vùng | 12 | 12 |
 
-- Giảm số lượng file: 87.50%.
-- Giảm dung lượng lưu trữ: 64.46%.
-- Số bản ghi khác biệt: 0.
-- Tổng doanh thu: không thay đổi.
-- Doanh thu từng tháng: 12/12 PASS.
+- Giảm số file: 87,50%.
+- Giảm dung lượng: 64,46%.
+- Dữ liệu khác biệt theo EXCEPT ALL: 0.
+- Đối chiếu doanh thu: PASS.
+- Đối chiếu dữ liệu theo tháng: PASS.
 
-Hai phiên bản dữ liệu tương đương theo các
-truy vấn kiểm thử đã thực hiện.
+## 9. Kết quả Workflow
 
-## 7. Kiểm thử tích hợp Workflow
-
-Workflow: retail-etl-workflow
-
-Luồng xử lý:
-
-Scheduled Trigger
--> Raw Crawler
--> ETL Conditional Trigger
--> Glue ETL Job
--> Curated Conditional Trigger
--> Curated Crawler
--> Glue Data Catalog.
-
-Đã xác minh hai lần thực thi Workflow thành công.
-
-Mỗi lần có 3/3 thành phần thực thi thành công,
-không có thành phần thất bại.
-
-Phát hiện ba Trigger từng ở trạng thái DEACTIVATED.
-
-Đã kích hoạt lại và xác nhận cả ba Trigger
-ở trạng thái ACTIVATED.
+| Nội dung | Kết quả |
+|---|---|
+| Workflow thủ công lần 1 | COMPLETED |
+| Workflow thủ công lần 2 | COMPLETED |
+| Scheduled Workflow | COMPLETED |
+| SucceededActions của lần chạy theo lịch | 3/3 |
+| FailedActions | 0 |
 
 Scheduled Workflow:
-PENDING - Chờ xác minh lần chạy tự động theo lịch.
 
-## 8. Kiểm thử Security và Monitoring
+- Lịch dự kiến: 00:30 ngày 22/12/2026.
+- Bắt đầu thực tế: 00:30:09.137.
+- Kết thúc: 00:34:39.703.
+- Runtime: 270,566 giây.
 
-| Tiêu chí | Trạng thái |
+Run ID:
+
+wr_08d780d6b7a8bb907275b08fe65cfb74dd695cb58d7967125db8b99fe105efe3
+
+![Scheduled Workflow](../evidence/tien/034-scheduled-workflow-execution.png)
+
+## 10. Kết quả bảo mật và giám sát
+
+| Nội dung | Kết quả |
 |---|---|
-| S3 Block Public Access | PASS |
-| S3 Encryption SSE-S3 | PASS |
-| S3 Project và Owner Tags | PASS |
-| Glue Job LabRole | PASS |
-| Crawler LabRole | PASS |
-| Giới hạn Worker | PASS |
-| Giới hạn Concurrency | PASS |
-| CloudWatch Log Groups | PASS |
-| CloudWatch Quality Metrics | PASS |
-| CloudFormation Template | PASS |
-| cfn-lint | PASS |
+| S3 Block Public Access | Đã xác minh |
+| S3 SSE-S3 AES256 | Đã xác minh |
+| IAM LabRole | Đã xác minh |
+| Project và Owner Tags | Đã kiểm tra theo minh chứng |
+| CloudWatch Logs | Đã xác minh |
+| Data Quality Metrics | PASS |
+| Tag của Job tối ưu | Cần xác minh bổ sung |
 
-CloudFormation chỉ được kiểm tra cấu hình
-và cú pháp, chưa triển khai Stack mới.
+## 11. Kết quả Infrastructure as Code
 
-## 9. Danh sách báo cáo chi tiết
+- CloudFormation YAML đã được rà soát.
+- cfn-lint: PASS theo kết quả kiểm tra của nhóm.
+- CloudFormation validate-template: PASS.
+- CloudFormation stack: Chưa triển khai.
 
-- T01-repository-checklist.md
-- T02-pyspark-testing.md
-- T03-athena-validation.md
-- T04-optimized-validation.md
-- T05-workflow-trigger-validation.md (PENDING)
-- T06-security-monitoring-iac.md
+Workflow được kiểm thử thành công trên AWS thực tế nhưng không được tạo bằng CloudFormation stack trong phạm vi thử nghiệm này.
 
-## 10. Thống kê minh chứng hiện tại
+## 12. Tổng hợp minh chứng
 
-| Loại file | Số lượng |
+Thư mục: ../evidence/tien/.
+
+| Loại minh chứng | Số lượng dự kiến sau bàn giao |
 |---|---:|
-| PNG | 46 |
+| PNG | 51 |
 | CSV | 9 |
-| TXT | 4 |
-| Tổng cộng | 59 |
+| TXT | 5 |
+| Tổng cộng | 65 |
 
-Thư mục minh chứng: ../evidence/tien/
+Số lượng cuối cùng được kiểm tra lại bằng PowerShell trước khi commit.
 
-Số lượng sẽ được cập nhật sau khi hoàn thành T05.
+## 13. Danh sách báo cáo
 
-## 11. Đánh giá tổng thể
+- [T01 - Repository Checklist](T01-repository-checklist.md)
+- [T02 - PySpark Testing](T02-pyspark-testing.md)
+- [T03 - Athena Validation](T03-athena-validation.md)
+- [T04 - Optimized Validation](T04-optimized-validation.md)
+- [T05 - Workflow Validation](T05-workflow-trigger-validation.md)
+- [T06 - Security, Monitoring và IaC](T06-security-monitoring-iac.md)
+- [Worklog](worklog.csv)
 
-Các kiểm thử dữ liệu, tối ưu lưu trữ, bảo mật,
-giám sát và cú pháp IaC đã đạt các tiêu chí
-được xác minh trong phạm vi kiểm thử.
+## 14. Giới hạn và công việc còn lại
 
-Cần hoàn tất kiểm thử Scheduled Workflow trước
-khi kết luận toàn bộ hệ thống đạt yêu cầu.
+- Chưa triển khai CloudFormation stack.
+- Chưa kiểm thử hiệu suất trên tập dữ liệu lớn.
+- Chưa đủ số lần chạy để kết luận cải thiện runtime ổn định.
+- Cần xác minh tag của Glue Job tối ưu.
+- Cần tổng hợp chi phí AWS đầy đủ.
+- Cần xác nhận thời gian làm việc thực tế.
+- Cleanup được thực hiện sau khi nhóm hoàn tất bàn giao.
 
-## 12. Hạn chế
+## 15. Kết luận
 
-- Bộ dữ liệu thử nghiệm có quy mô nhỏ.
-- Chưa kiểm thử khả năng mở rộng với dữ liệu lớn.
-- coalesce(1) có thể tạo điểm nghẽn khi dữ liệu lớn.
-- Chưa triển khai CloudFormation Stack thực tế.
-- Scheduled Workflow đang chờ xác minh.
+Các kiểm thử chức năng và chất lượng dữ liệu chính đều đạt kết quả PASS.
 
-## 13. Sử dụng AI
+Phiên bản ETL tối ưu giữ nguyên dữ liệu đầu ra, đồng thời giảm số lượng file và dung lượng lưu trữ.
 
-AI hỗ trợ xây dựng test case, câu lệnh SQL,
-câu lệnh AWS CLI và tổng hợp báo cáo.
+Workflow đã chạy thành công theo lịch với ba tác vụ hoàn thành và không có tác vụ thất bại.
 
-Sinh viên trực tiếp thực hiện kiểm thử,
-đối chiếu kết quả và thu thập minh chứng.
+Hệ thống đáp ứng các mục tiêu kiểm thử kỹ thuật chính của tuần 3 trong phạm vi đã thực hiện.
 
-## 14. Trạng thái
+## 16. Công cụ AI hỗ trợ
 
-Báo cáo tạm thời, chờ hoàn thành T05
-và cập nhật kết quả Scheduled Workflow.
+ChatGPT hỗ trợ xây dựng mã kiểm thử, câu lệnh SQL, AWS CLI, phân tích kết quả và trình bày tài liệu.
+
+Các kết quả kiểm thử được thu thập từ môi trường thực tế của nhóm.

@@ -1,106 +1,172 @@
-﻿# T04 - Kiểm thử dữ liệu Parquet trước và sau tối ưu
+﻿# TUẦN 3 – KIỂM THỬ DỮ LIỆU TRƯỚC VÀ SAU TỐI ƯU
 
-## 1. Thông tin thực hiện
+**Người thực hiện:** Trần Nguyễn Tân Tiến – 24110061
 
-- Sinh viên: Trần Nguyễn Tân Tiến
-- MSSV: 24110061
-- Region: us-east-1
-- Database: retail_etl_db
-- Công cụ: AWS Athena, Amazon S3, AWS CloudShell, Boto3
+**Mã nhiệm vụ:** T04
 
-## 2. Mục tiêu
+## 1. Mục tiêu
 
-Kiểm thử độc lập hiệu quả tối ưu dữ liệu Parquet,
-đồng thời xác minh tính toàn vẹn và tương đương
-của dữ liệu trước và sau tối ưu.
+Đánh giá tính chính xác và tính toàn vẹn của dữ liệu sau khi áp dụng phương pháp coalesce(1) để giảm số lượng file Parquet.
 
-## 3. Phương pháp thực hiện
+## 2. Phạm vi kiểm thử
 
-- Kiểm tra dữ liệu Parquet thực tế trên Amazon S3.
-- Kiểm tra cấu trúc bảng Parquet gốc.
-- Tạo bảng curated_sales_optimized trong Athena.
-- Đăng ký và kiểm tra các partition.
-- So sánh số lượng bản ghi và mã đơn hàng duy nhất.
-- So sánh tổng số lượng sản phẩm và doanh thu.
-- So sánh số đơn hàng và doanh thu từng tháng.
-- Đối chiếu toàn bộ dữ liệu bằng EXCEPT ALL hai chiều.
-- Sử dụng Boto3 để thống kê số file và dung lượng.
+| Thành phần | Bản gốc | Bản tối ưu |
+|---|---|---|
+| Glue Job | retail-csv-to-parquet | retail-csv-to-parquet-optimized |
+| Athena Table | curated_sales | curated_sales_optimized |
+| Format | Parquet | Parquet |
+| Compression | Snappy | Snappy |
+| Partition | year, month | year, month |
 
-Mã nguồn SQL: ../sql/T04-optimized-validation.sql
+Dữ liệu tối ưu được lưu tại:
 
-## 4. Kết quả kiểm thử
+s3://aws-glue-etl-24110066-24110061/experimental/curated/sales/
 
-| Tiêu chí | Trước tối ưu | Sau tối ưu | Trạng thái |
-|---|---:|---:|---|
-| Số bản ghi | 9867 | 9867 | PASS |
-| Mã đơn hàng duy nhất | 9867 | 9867 | PASS |
-| Số partition | 12 | 12 | PASS |
-| Tổng số lượng sản phẩm | Bằng nhau | Bằng nhau | PASS |
-| Tổng doanh thu | Bằng nhau | Bằng nhau | PASS |
-| Doanh thu từng tháng | 12 tháng | 12 tháng | PASS |
-| Số bản ghi khác biệt | 0 | 0 | PASS |
-| Số file Parquet | 96 | 12 | PASS |
-| Dung lượng (bytes) | 383138 | 136181 | PASS |
+Không ghi đè dữ liệu đầu ra của Workflow chính.
 
-## 5. Hiệu quả tối ưu
+## 3. Phương pháp kiểm thử
 
-- Số file giảm: 84 file.
-- Tỷ lệ giảm số file: 87.50%.
-- Dung lượng tiết kiệm: 246957 bytes.
-- Tỷ lệ giảm dung lượng: 64.46%.
-- Tỷ lệ giữ nguyên nội dung dữ liệu: 100%.
+- Kiểm tra dữ liệu tối ưu trên Amazon S3.
+- Tạo bảng Athena phục vụ đối chiếu.
+- Đăng ký các partition bằng MSCK REPAIR TABLE.
+- So sánh số bản ghi.
+- So sánh số lượng đơn hàng duy nhất.
+- So sánh tổng số lượng sản phẩm.
+- So sánh tổng doanh thu.
+- So sánh dữ liệu theo từng tháng.
+- Kiểm tra toàn bộ bản ghi bằng EXCEPT ALL.
+- Đối chiếu số file và dung lượng lưu trữ.
 
-Phương pháp coalesce(1) giúp giảm số lượng file nhỏ
-trong bộ dữ liệu thử nghiệm.
+File SQL:
 
-Kết quả cho thấy phương pháp phù hợp với quy mô
-dữ liệu hiện tại. Tuy nhiên, coalesce(1) có thể
-trở thành điểm nghẽn khi xử lý dữ liệu lớn.
+[T04-optimized-validation.sql](../sql/T04-optimized-validation.sql)
 
-## 6. Minh chứng
+## 4. Kiểm tra phân vùng
 
-### Kiểm tra dữ liệu và cấu trúc bảng
+Bảng curated_sales_optimized được tạo dưới dạng bảng external sử dụng dữ liệu Parquet.
 
-- 013-optimized-s3-verification.png
-- 014-original-table-definition.png
-- 015-optimized-table-created.png
-- 016-optimized-partition-repair.png
-- 017-optimized-partition-verification.png
+Sau khi đăng ký partition, kết quả ghi nhận 12 phân vùng theo tháng.
 
-### Kiểm thử số lượng và nội dung dữ liệu
+Kết quả: PASS.
 
-- 018-optimized-row-count.png
-- 018-optimized-row-count.csv
-- 019-revenue-comparison.png
-- 019-revenue-comparison.csv
-- 020-monthly-revenue-comparison.png
-- 020-monthly-revenue-comparison.csv
-- 021-full-parquet-equivalence.png
-- 021-full-parquet-equivalence.csv
+## 5. Kiểm tra số lượng bản ghi
 
-### Kiểm tra hiệu quả lưu trữ
+| Chỉ tiêu | Bản gốc | Bản tối ưu |
+|---|---:|---:|
+| Tổng số bản ghi | 9867 | 9867 |
+| Order ID duy nhất | 9867 | 9867 |
+| Bản ghi trùng lặp | 0 | 0 |
+| Số phân vùng | 12 | 12 |
 
-- 022-original-storage-analysis.png
-- 023-optimized-storage-analysis.png
-- 024-storage-optimization-comparison.png
+Kết quả: PASS.
 
-Thư mục minh chứng: ../evidence/tien/
+## 6. Kiểm tra doanh thu
 
-## 7. Kết luận
+Sử dụng Athena để đối chiếu:
 
-Dữ liệu Parquet trước và sau tối ưu hoàn toàn
-tương đương theo các truy vấn kiểm thử đã thực hiện.
+- SUM(quantity).
+- SUM(total_amount).
+- Số lượng bản ghi theo từng tháng.
+- Tổng doanh thu theo từng tháng.
 
-Phương pháp tối ưu giảm 87.50% số lượng file
-và 64.46% dung lượng lưu trữ mà không làm
-thay đổi nội dung dữ liệu đầu ra.
+Kết quả hai phiên bản tương đương.
 
-Nhiệm vụ T04 đạt yêu cầu kiểm thử.
+Toàn bộ 12 nhóm tháng đều đạt PASS trong kiểm tra đối chiếu.
 
-## 8. Sử dụng AI
+## 7. Kiểm tra toàn bộ dữ liệu
 
-AI hỗ trợ xây dựng câu lệnh SQL, mã Python,
-hướng dẫn thao tác và tổng hợp báo cáo.
+Sử dụng EXCEPT ALL theo hai chiều:
 
-Sinh viên trực tiếp thực hiện kiểm thử trên AWS,
-đối chiếu kết quả và thu thập minh chứng.
+- Bản gốc EXCEPT ALL bản tối ưu.
+- Bản tối ưu EXCEPT ALL bản gốc.
+
+| Nội dung | Số bản ghi khác biệt |
+|---|---:|
+| Bản gốc so với bản tối ưu | 0 |
+| Bản tối ưu so với bản gốc | 0 |
+
+Kết quả: PASS.
+
+Việc giảm số lượng file không làm thay đổi nội dung dữ liệu trong phép kiểm thử này.
+
+## 8. Kiểm tra dung lượng lưu trữ
+
+| Chỉ tiêu | Bản gốc | Bản tối ưu |
+|---|---:|---:|
+| Số file Parquet | 96 | 12 |
+| Dung lượng (byte) | 383138 | 136181 |
+| Số bản ghi | 9867 | 9867 |
+| Số phân vùng | 12 | 12 |
+
+Chỉ thống kê các object có phần mở rộng .parquet trong phép so sánh dung lượng.
+
+## 9. Mức cải thiện
+
+Số file giảm:
+
+96 - 12 = 84 file.
+
+Tỷ lệ giảm số file:
+
+84 / 96 × 100 = 87,50%.
+
+Dung lượng tiết kiệm:
+
+383138 - 136181 = 246957 byte.
+
+Tỷ lệ giảm dung lượng:
+
+246957 / 383138 × 100 ≈ 64,46%.
+
+## 10. Đánh giá hiệu suất
+
+Theo kết quả thực thi AWS của nhóm:
+
+| Chỉ tiêu | Bản gốc lần 3 | Bản tối ưu |
+|---|---:|---:|
+| Runtime (giây) | 204 | 122 |
+| DPUSeconds | 409 | 244 |
+
+Bản tối ưu có runtime thấp hơn lần chạy gốc thứ ba.
+
+Tuy nhiên, một lần chạy gốc khác chỉ mất 120 giây. Do đó, chưa đủ dữ liệu để kết luận coalesce(1) luôn cải thiện runtime.
+
+## 11. Minh chứng
+
+Nhóm ảnh 013–024 trong thư mục ../evidence/tien/.
+
+![Optimized Row Count](../evidence/tien/018-optimized-row-count.png)
+
+![Revenue Comparison](../evidence/tien/019-revenue-comparison.png)
+
+![Monthly Revenue](../evidence/tien/020-monthly-revenue-comparison.png)
+
+![Full Data Equivalence](../evidence/tien/021-full-parquet-equivalence.png)
+
+![Storage Optimization](../evidence/tien/024-storage-optimization-comparison.png)
+
+Các file CSV:
+
+- [Row Count](../evidence/tien/018-optimized-row-count.csv)
+- [Revenue Comparison](../evidence/tien/019-revenue-comparison.csv)
+- [Monthly Revenue](../evidence/tien/020-monthly-revenue-comparison.csv)
+- [Full Data Equivalence](../evidence/tien/021-full-parquet-equivalence.csv)
+
+## 12. Giới hạn
+
+- Tập dữ liệu thử nghiệm có kích thước nhỏ.
+- Chưa đánh giá khả năng mở rộng trên dữ liệu lớn.
+- coalesce(1) có thể tạo nút thắt xử lý.
+- Chưa thực hiện đủ số lần chạy để kết luận cải thiện runtime ổn định.
+
+## 13. Kết luận
+
+Bản tối ưu giảm 87,50% số file và 64,46% dung lượng lưu trữ.
+
+Dữ liệu đầu ra giữ nguyên 9867 bản ghi và 12 phân vùng.
+
+Các kiểm tra đối chiếu doanh thu và toàn bộ nội dung bản ghi đều PASS.
+
+## 14. Công cụ hỗ trợ
+
+ChatGPT hỗ trợ xây dựng SQL đối chiếu, phân tích số liệu và trình bày báo cáo.

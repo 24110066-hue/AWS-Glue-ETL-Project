@@ -1,27 +1,68 @@
-﻿# T01 - Checklist tiếp nhận repository tuần 3
+﻿# TUẦN 3 – RÀ SOÁT REPOSITORY VÀ TIẾP NHẬN HỆ THỐNG
 
-- Sinh viên: Trần Nguyễn Tân Tiến
-- MSSV: 24110061
-- Ngày thực hiện: 21/12/2026
-- Commit tiếp nhận: 72ad524
+**Người thực hiện:** Trần Nguyễn Tân Tiến – 24110061
 
-## Kết quả kiểm tra
+**Mã nhiệm vụ:** T01
 
-- [x] Đồng bộ repository từ GitHub.
-- [x] Kiểm tra thông tin Git của thành viên.
-- [x] Kiểm tra tài liệu kiến trúc và phân công.
-- [x] Kiểm tra mã nguồn ETL tối ưu.
-- [x] Kiểm tra cấu hình CloudFormation.
-- [x] Kiểm tra danh sách minh chứng của Vinh.
-- [x] Tạo thư mục kiểm thử và minh chứng riêng.
-- [ ] Xác nhận Scheduled Trigger thực tế.
-- [ ] Kiểm thử độc lập chất lượng dữ liệu.
+## 1. Mục tiêu
 
-## Ghi chú
+Tiếp nhận mã nguồn, tài liệu và cấu hình ETL Pipeline từ trưởng nhóm để chuẩn bị thực hiện các nhiệm vụ kiểm thử tuần 3.
 
-Worklog hiện nằm trong thư mục docs.
-Cần bổ sung báo cáo tổng hợp và minh chứng chạy theo lịch.
-Các kiểm thử độc lập được thực hiện trong T02-T06.
+## 2. Môi trường làm việc
 
-AI hỗ trợ hướng dẫn thao tác và soạn checklist.
+- Hệ điều hành: Windows.
+- Công cụ quản lý mã nguồn: Git.
+- Repository: AWS-Glue-ETL-Project.
+- Branch: main.
+- Công cụ kiểm thử: Python, PySpark, AWS CLI và Amazon Athena.
+- AWS Region: us-east-1.
 
+## 3. Kiểm tra cấu trúc repository
+
+| Thành phần | Nội dung |
+|---|---|
+| tuan_1/data/ | Dữ liệu CSV đầu vào |
+| tuan_1/scripts/ | Mã nguồn tạo dữ liệu |
+| tuan_2/ | Mã nguồn và kết quả triển khai ETL |
+| tuan_3/scripts/ | Script ETL tối ưu |
+| tuan_3/infra/ | CloudFormation template |
+| tuan_3/docs/ | Tài liệu triển khai và kiểm thử |
+| tuan_3/diagrams/ | Sơ đồ kiến trúc |
+| tuan_3/evidence/vinh/ | Minh chứng triển khai |
+| tuan_3/evidence/tien/ | Minh chứng kiểm thử |
+
+## 4. Thông tin hệ thống tiếp nhận
+
+| Tài nguyên | Tên |
+|---|---|
+| S3 Bucket | aws-glue-etl-24110066-24110061 |
+| Glue Database | retail_etl_db |
+| Raw Crawler | retail-raw-crawler |
+| Glue Job | retail-csv-to-parquet |
+| Curated Crawler | retail-curated-crawler |
+| Workflow | retail-etl-workflow |
+| Optimized Job | retail-csv-to-parquet-optimized |
+
+## 5. Kế hoạch kiểm thử
+
+- Kiểm thử dữ liệu CSV đầu vào.
+- Kiểm thử logic xử lý PySpark.
+- Đối chiếu dữ liệu CSV và Parquet bằng Athena.
+- Kiểm thử tính tương đương trước và sau tối ưu.
+- Kiểm tra Workflow và Trigger.
+- Rà soát bảo mật, giám sát và IaC.
+- Tổng hợp kết quả kiểm thử và minh chứng.
+
+## 6. Kết quả
+
+Repository đã được tiếp nhận để phục vụ quá trình kiểm thử.
+
+Việc kiểm tra sự tồn tại của mã nguồn và tài liệu không thay thế cho kiểm thử chức năng thực tế. Các kết quả kiểm thử chi tiết được trình bày trong T02–T07.
+
+## 7. Minh chứng
+
+![Repository Verification](../evidence/tien/01-repository-verification.png)
+
+## 8. Công cụ hỗ trợ
+
+ChatGPT hỗ trợ hướng dẫn Git, xây dựng checklist và trình bày tài liệu.

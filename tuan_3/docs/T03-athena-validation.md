@@ -1,114 +1,136 @@
-﻿# T03 - Kiểm thử dữ liệu bằng AWS Athena
+﻿# TUẦN 3 – KIỂM THỬ DỮ LIỆU BẰNG AMAZON ATHENA
 
-## 1. Thông tin thực hiện
+**Người thực hiện:** Trần Nguyễn Tân Tiến – 24110061
 
-- Sinh viên: Trần Nguyễn Tân Tiến
-- MSSV: 24110061
-- Ngày thực hiện: 21/12/2026
-- Region: us-east-1
-- Database: retail_etl_db
-- Engine: Athena v3
+**Mã nhiệm vụ:** T03
 
-## 2. Mục tiêu
+## 1. Mục tiêu
 
-Kiểm thử độc lập dữ liệu CSV đầu vào và dữ liệu
-Parquet đầu ra được lưu trữ thực tế trên Amazon S3.
+Sử dụng Amazon Athena để kiểm tra dữ liệu thực tế được lưu trữ trên Amazon S3 và đăng ký trong AWS Glue Data Catalog.
 
-Xác minh tính chính xác, toàn vẹn và chất lượng dữ liệu
-sau khi thực hiện quy trình ETL bằng AWS Glue.
+Đối chiếu dữ liệu CSV đầu vào với dữ liệu Parquet sau xử lý ETL.
 
-## 3. Phương pháp kiểm thử
+## 2. Môi trường kiểm thử
 
-Sử dụng AWS Athena để truy vấn dữ liệu thông qua
-AWS Glue Data Catalog.
+- AWS Region: us-east-1.
+- Database: retail_etl_db.
+- Bảng đầu vào: raw_sales.
+- Bảng đầu ra: curated_sales.
+- Công cụ truy vấn: Amazon Athena.
 
-Thực hiện 7 truy vấn SQL để kiểm tra cấu trúc bảng,
-số lượng bản ghi, dữ liệu trùng lặp, dữ liệu không
-hợp lệ, doanh thu, partition và tỷ lệ giữ lại dữ liệu.
+File SQL:
 
-Mã nguồn SQL: ../sql/T03-athena-validation.sql
+[T03-athena-validation.sql](../sql/T03-athena-validation.sql)
 
-## 4. Kết quả kiểm thử
+## 3. Kiểm tra Data Catalog
 
-| Nội dung | Kết quả | Trạng thái |
-|---|---:|---|
-| Data Catalog | 2 bảng | PASS |
-| Raw CSV | 10100 bản ghi | PASS |
-| Curated Parquet | 9867 bản ghi | PASS |
-| Unique orders | 9867 | PASS |
-| Duplicate rows | 0 | PASS |
-| Invalid rows | 0 | PASS |
-| Invalid amounts | 0 | PASS |
-| Monthly partitions | 12 | PASS |
-| Removed rows | 233 | PASS |
-| Retention rate | 97.69% | PASS |
+Hai bảng dữ liệu chính được sử dụng:
 
-## 5. Minh chứng thực hiện
+| Bảng | Định dạng | Chức năng |
+|---|---|---|
+| raw_sales | CSV | Dữ liệu đầu vào |
+| curated_sales | Parquet | Dữ liệu sau ETL |
 
-### 5.1. Kiểm tra Data Catalog
+## 4. Kiểm tra số lượng bản ghi
 
-- 06-athena-catalog-verification.png
+| Chỉ tiêu | Kết quả |
+|---|---:|
+| Raw records | 10100 |
+| Curated records | 9867 |
+| Removed records | 233 |
 
-### 5.2. Đối chiếu số lượng bản ghi
+Số bản ghi bị loại bỏ phù hợp với kết quả xử lý ETL:
 
-- 07-raw-curated-row-count.png
-- 07-raw-curated-row-count.csv
+100 bản ghi trùng lặp + 133 bản ghi không hợp lệ = 233 bản ghi.
 
-### 5.3. Kiểm tra dữ liệu trùng lặp
+## 5. Kiểm tra dữ liệu trùng lặp
 
-- 08-duplicate-validation.png
-- 08-duplicate-validation.csv
+| Chỉ tiêu | Kết quả |
+|---|---:|
+| Tổng số bản ghi | 9867 |
+| Số order_id duy nhất | 9867 |
+| Số bản ghi trùng lặp | 0 |
 
-### 5.4. Kiểm tra dữ liệu không hợp lệ
+Kết quả: PASS.
 
-- 09-invalid-data-validation.png
-- 09-invalid-data-validation.csv
+## 6. Kiểm tra dữ liệu không hợp lệ
 
-### 5.5. Kiểm tra tính chính xác của doanh thu
+Các trường hợp được kiểm tra:
 
-- 010-total-amount-validation.png
+- order_id bị thiếu.
+- order_date bị thiếu.
+- product bị thiếu hoặc rỗng.
+- category bị thiếu.
+- city bị thiếu.
+- quantity không hợp lệ.
+- unit_price không hợp lệ.
 
-### 5.6. Kiểm tra partition theo tháng
+Số bản ghi không hợp lệ sau ETL: 0.
 
-- 011-monthly-partition-validation.png
-- 011-monthly-partition-validation.csv
+Kết quả: PASS.
 
-### 5.7. Kiểm tra tỷ lệ giữ lại dữ liệu
+## 7. Kiểm tra total_amount
 
-- 012-data-retention-validation.png
-- 012-data-retention-validation.csv
+Điều kiện:
 
-Toàn bộ minh chứng được lưu tại: ../evidence/tien/
+total_amount = quantity × unit_price.
 
-## 6. Đánh giá kết quả
+Số bản ghi có total_amount không hợp lệ: 0.
 
-Kết quả truy vấn Athena phù hợp với kết quả kiểm thử
-PySpark cục bộ trong nhiệm vụ T02.
+Kết quả: PASS.
 
-Từ 10100 bản ghi đầu vào, hệ thống giữ lại 9867
-bản ghi hợp lệ và loại bỏ 233 bản ghi.
+## 8. Kiểm tra phân vùng
 
-Dữ liệu Parquet không chứa bản ghi trùng lặp,
-dữ liệu không hợp lệ hoặc sai lệch doanh thu
-theo các điều kiện đã kiểm thử.
+Dữ liệu Parquet được phân vùng theo year và month.
 
-Dữ liệu được phân chia thành 12 nhóm partition
-theo năm và tháng, hỗ trợ truy vấn phân tích
-bằng AWS Athena.
+Kết quả truy vấn ghi nhận 12 nhóm dữ liệu theo tháng trong năm 2026.
 
-## 7. Kết luận
+Kết quả: PASS.
 
-Dữ liệu Parquet gốc đáp ứng các tiêu chí kiểm thử
-về số lượng, tính duy nhất và chất lượng dữ liệu.
+## 9. Tỷ lệ giữ lại dữ liệu
 
-Nhiệm vụ T04 sẽ tiếp tục đối chiếu dữ liệu Parquet
-gốc với dữ liệu Parquet sau tối ưu để xác minh
-tính tương đương của hai phiên bản ETL.
+Retention rate = 9867 / 10100 × 100.
 
-## 8. Sử dụng AI
+Kết quả: 97,69%.
 
-AI hỗ trợ xây dựng câu lệnh SQL, hướng dẫn thao tác
-và tổng hợp báo cáo.
+Tỷ lệ này phù hợp với thống kê QUALITY_METRICS trong CloudWatch.
 
-Sinh viên trực tiếp thực hiện truy vấn, kiểm tra
-kết quả và lưu minh chứng trên AWS thực tế.
+## 10. Tổng hợp kết quả
+
+| Nội dung kiểm thử | Kết quả |
+|---|---|
+| Data Catalog | PASS |
+| Raw và Curated row count | PASS |
+| Duplicate validation | PASS |
+| Invalid data validation | PASS |
+| Total amount validation | PASS |
+| Monthly partition validation | PASS |
+| Data retention validation | PASS |
+
+## 11. Minh chứng
+
+![Row Count](../evidence/tien/07-raw-curated-row-count.png)
+
+![Duplicate Validation](../evidence/tien/08-duplicate-validation.png)
+
+![Invalid Data](../evidence/tien/09-invalid-data-validation.png)
+
+![Monthly Partition](../evidence/tien/011-monthly-partition-validation.png)
+
+Các file CSV kết quả:
+
+- [Row Count](../evidence/tien/07-raw-curated-row-count.csv)
+- [Duplicate Validation](../evidence/tien/08-duplicate-validation.csv)
+- [Invalid Data](../evidence/tien/09-invalid-data-validation.csv)
+- [Monthly Partition](../evidence/tien/011-monthly-partition-validation.csv)
+- [Data Retention](../evidence/tien/012-data-retention-validation.csv)
+
+## 12. Kết luận
+
+Dữ liệu Parquet sau ETL có 9867 bản ghi hợp lệ, không còn order_id trùng lặp và không phát hiện sai lệch total_amount trong các kiểm tra đã thực hiện.
+
+Kết quả Athena nhất quán với kết quả kiểm thử PySpark và CloudWatch.
+
+## 13. Công cụ hỗ trợ
+
+ChatGPT hỗ trợ xây dựng câu lệnh SQL, hướng dẫn kiểm thử và trình bày báo cáo.

@@ -1,94 +1,134 @@
-﻿# T02 - Kiểm thử PySpark và chất lượng dữ liệu
+﻿# TUẦN 3 – KIỂM THỬ PYSPARK VÀ CHẤT LƯỢNG DỮ LIỆU
 
-## 1. Thông tin thực hiện
+**Người thực hiện:** Trần Nguyễn Tân Tiến – 24110061
 
-- Sinh viên: Trần Nguyễn Tân Tiến
-- MSSV: 24110061
-- Ngày thực hiện: 21/12/2026
-- Python: 3.11.9
-- Java: OpenJDK 17
-- PySpark: 3.5.4
-- Môi trường: Local Windows
+**Mã nhiệm vụ:** T02
 
-## 2. Mục tiêu
+## 1. Mục tiêu
 
-Kiểm thử độc lập mã nguồn ETL gốc và mã nguồn tối ưu
-nhằm xác nhận tính chính xác, toàn vẹn và tương đương
-của dữ liệu sau quá trình Transform.
+Kiểm thử dữ liệu đầu vào, logic xử lý ETL của phiên bản gốc và phiên bản tối ưu.
+
+Đảm bảo việc tối ưu số lượng file Parquet không làm thay đổi kết quả xử lý dữ liệu.
+
+## 2. Dữ liệu kiểm thử
+
+Nguồn dữ liệu: tuan_1/data/sales.csv.
+
+Dữ liệu gồm 10100 bản ghi bán hàng, bao gồm các trường hợp dữ liệu lỗi được tạo có chủ đích.
+
+Các trường dữ liệu:
+
+- order_id.
+- order_date.
+- product.
+- category.
+- quantity.
+- unit_price.
+- city.
 
 ## 3. Phương pháp kiểm thử
 
-- Kiểm tra chất lượng dữ liệu CSV đầu vào.
-- Chạy lại bộ kiểm thử PySpark tuần 2.
-- Kiểm thử hồi quy trên mã nguồn ETL tối ưu.
-- Đối chiếu toàn bộ dữ liệu bằng exceptAll hai chiều.
-- Kiểm tra schema, doanh thu, mã đơn hàng và partition.
+Sử dụng Python và PySpark trên môi trường local.
 
-## 4. Kết quả kiểm thử
+Các nhóm kiểm thử:
 
-| Bộ kiểm thử | Số test PASS | Thời gian |
-|---|---:|---:|
-| Source Quality | 9/9 | 0.040s |
-| PySpark gốc | 11/11 | 26.964s |
-| PySpark tối ưu | 11/11 | 14.417s |
-| Data Equivalence | 12/12 | 11.094s |
-| Tổng cộng | 43/43 | 52.515s |
+1. Kiểm tra chất lượng dữ liệu nguồn.
+2. Kiểm thử ETL phiên bản gốc.
+3. Kiểm thử ETL phiên bản tối ưu.
+4. Kiểm thử tính tương đương giữa hai phiên bản.
 
-## 5. Đối chiếu chất lượng dữ liệu
+## 4. Kết quả kiểm thử tự động
 
-| Chỉ số | ETL gốc | ETL tối ưu |
+| Nhóm kiểm thử | Số test | Thời gian (giây) | Kết quả |
+|---|---:|---:|---|
+| Source Quality | 9 | 0,040 | PASS |
+| Baseline PySpark | 11 | 26,964 | PASS |
+| Optimized PySpark | 11 | 14,417 | PASS |
+| Data Equivalence | 12 | 11,094 | PASS |
+| Tổng cộng | 43 | 52,515 | PASS |
+
+Toàn bộ 43 test đã thực thi thành công.
+
+Thời gian trên là tổng thời gian được ghi nhận từ các nhóm kiểm thử local, không phải runtime của AWS Glue Job.
+
+## 5. Các trường hợp dữ liệu được kiểm tra
+
+- Dữ liệu trùng lặp.
+- Trường dữ liệu bắt buộc bị thiếu.
+- Tên sản phẩm không hợp lệ.
+- Số lượng âm hoặc không hợp lệ.
+- Đơn giá bị thiếu hoặc không hợp lệ.
+- Khoảng trắng thừa.
+- Tính toán total_amount.
+- Phân vùng theo năm và tháng.
+- Tính duy nhất của order_id.
+- Tính tương đương của dữ liệu đầu ra.
+
+## 6. Kết quả chất lượng dữ liệu
+
+| Chỉ tiêu | Bản gốc | Bản tối ưu |
 |---|---:|---:|
 | Input rows | 10100 | 10100 |
 | Duplicates removed | 100 | 100 |
-| After dedup rows | 10000 | 10000 |
+| After deduplication | 10000 | 10000 |
 | Conflict rows removed | 0 | 0 |
 | Invalid rows removed | 133 | 133 |
 | Trimmed fields | 40 | 40 |
 | Output rows | 9867 | 9867 |
 | Removed rows | 233 | 233 |
-| Retention rate | 97.69% | 97.69% |
+| Retention rate | 97,69% | 97,69% |
 
-## 6. Kết quả kiểm tra tính toàn vẹn
+## 7. Kiểm thử tính tương đương
 
-- Mã đơn hàng duy nhất: 9867.
-- Doanh thu không hợp lệ: 0.
-- Partition không hợp lệ: 0.
-- Số partition logic: 12.
-- Schema giữa hai phiên bản: giống nhau.
-- Số bản ghi khác biệt hai chiều: 0.
+Các nội dung đối chiếu:
 
-## 7. Minh chứng
+- Schema dữ liệu.
+- Tổng số bản ghi.
+- Số lượng order_id duy nhất.
+- Tổng số lượng sản phẩm.
+- Tổng doanh thu.
+- Phân vùng dữ liệu.
+- So sánh bản ghi theo cả hai chiều.
 
-- evidence/tien/01-local-environment-a.png
-- evidence/tien/01-local-environment-b.png
-- evidence/tien/02-source-quality-tests.png
-- evidence/tien/03-baseline-pyspark-tests.png
-- evidence/tien/04-optimized-pyspark-tests.png
-- evidence/tien/05-full-data-equivalence-a.png
-- evidence/tien/05-full-data-equivalence-b.png
-- evidence/tien/T02-source-quality-results.txt
-- evidence/tien/T02-baseline-pyspark-results.txt
-- evidence/tien/T02-optimized-pyspark-results.txt
-- evidence/tien/T02-equivalence-results.txt
+Kết quả: PASS.
 
-## 8. Kết luận
+Logic Transform của hai phiên bản tạo ra dữ liệu tương đương.
 
-Toàn bộ 43 bài kiểm thử đều thành công.
-Hai phiên bản ETL cho kết quả Transform tương đương.
+## 8. Giới hạn kiểm thử
 
-Các cảnh báo Hadoop và socket trên Windows không
-làm thất bại bài kiểm thử.
+Kiểm thử PySpark local tập trung vào logic xử lý dữ liệu.
 
-Kết quả chưa xác nhận trực tiếp dữ liệu Parquet trên S3.
-Việc kiểm thử dữ liệu lưu trữ thực tế được thực hiện
-trong T03 và T04 bằng AWS Athena.
+Việc xác nhận số lượng file Parquet, dung lượng lưu trữ và dữ liệu thực tế trên Amazon S3 được thực hiện riêng trong nhiệm vụ T04.
 
-Thời gian chạy test cục bộ không đại diện cho
-hiệu suất thực tế của AWS Glue.
+Không sử dụng runtime của unit test để kết luận hiệu suất AWS Glue.
 
-## 9. Sử dụng AI
+## 9. Minh chứng
 
-AI hỗ trợ xây dựng mã kiểm thử, hướng dẫn thao tác
-và tổng hợp báo cáo. Sinh viên trực tiếp thực hiện
-kiểm thử và xác minh kết quả.
+- 01-local-environment-a.png.
+- 01-local-environment-b.png.
+- 02-source-quality-tests.png.
+- 03-baseline-pyspark-tests.png.
+- 04-optimized-pyspark-tests.png.
+- 05-full-data-equivalence-a.png.
+- 05-full-data-equivalence-b.png.
 
+![Baseline PySpark](../evidence/tien/03-baseline-pyspark-tests.png)
+
+![Optimized PySpark](../evidence/tien/04-optimized-pyspark-tests.png)
+
+Các file kết quả:
+
+- [Source Quality](../evidence/tien/T02-source-quality-results.txt)
+- [Baseline PySpark](../evidence/tien/T02-baseline-pyspark-results.txt)
+- [Optimized PySpark](../evidence/tien/T02-optimized-pyspark-results.txt)
+- [Data Equivalence](../evidence/tien/T02-equivalence-results.txt)
+
+## 10. Kết luận
+
+Toàn bộ 43 test đều PASS.
+
+Phiên bản ETL tối ưu giữ nguyên logic xử lý và chất lượng dữ liệu so với phiên bản gốc.
+
+## 11. Công cụ hỗ trợ
+
+ChatGPT hỗ trợ xây dựng mã kiểm thử, phân tích kết quả và trình bày báo cáo.
