@@ -1,4 +1,4 @@
-# BÁO CÁO TUẦN 4
+﻿# BÁO CÁO TUẦN 4
 # KIỂM THỬ, TỐI ƯU VÀ HOÀN THIỆN ETL PIPELINE WITH AWS GLUE
 
 ## 1. Thông tin đề tài
@@ -208,3 +208,123 @@ Các báo cáo, dữ liệu kiểm thử và ảnh minh chứng đã được l�
 Nguyễn Hữu Vinh – 24110066
 
 Trần Nguyễn Tân Tiến – 24110061
+
+
+## 8. Tổng hợp SHA commit từng nhiệm vụ
+
+### Nguyễn Hữu Vinh – 24110066
+
+| Mã | Nội dung | Commit SHA |
+|---|---|---|
+| V01 | Kiểm tra môi trường AWS | [b245170](https://github.com/24110066-hue/AWS-Glue-ETL-Project/commit/b2451705133d3e2b8ab80ea0631d44c00118d14a) |
+| V02 | Khôi phục Glue Jobs, Crawlers và Tags | [d18ad73](https://github.com/24110066-hue/AWS-Glue-ETL-Project/commit/d18ad734d70c4aa7ced052e214b46aa9d2287622) |
+| V03 | Triển khai CloudFormation và Workflow | [a1fff50](https://github.com/24110066-hue/AWS-Glue-ETL-Project/commit/a1fff502d8132073b6f16548cb5dc68c8b4758fc) |
+| V04 | Kiểm thử tổng thể và tối ưu chi phí | [efdbb09](https://github.com/24110066-hue/AWS-Glue-ETL-Project/commit/efdbb09ac170997302d015cec2b789db9c4f8aac) |
+| V05 | Sao lưu và Cleanup AWS | [7ccf90b](https://github.com/24110066-hue/AWS-Glue-ETL-Project/commit/7ccf90b008c3c72a85685be4dae885e57cf6ea04) |
+
+### Trần Nguyễn Tân Tiến – 24110061
+
+| Mã | Nội dung | Commit SHA |
+|---|---|---|
+| T01 | Kiểm tra repository và môi trường | [c76dd41](https://github.com/24110066-hue/AWS-Glue-ETL-Project/commit/c76dd41d526813ae4c6acb94af406235ad80d71e) |
+| T02 | Kiểm thử PySpark | [ff65895](https://github.com/24110066-hue/AWS-Glue-ETL-Project/commit/ff65895eb8f87d5b1c919b1c1f5acb70af2e3378) |
+| T03 | Kiểm thử Athena | [352730a](https://github.com/24110066-hue/AWS-Glue-ETL-Project/commit/352730aacd61c3eb8819a749c674047cf9855bc8) |
+| T04 | Kiểm thử tối ưu ETL | [1cffba1](https://github.com/24110066-hue/AWS-Glue-ETL-Project/commit/1cffba10295e8b37285b4ce18605668dc6da005c) |
+| T05 | Xác minh Workflow và CloudFormation | [6f2af9b](https://github.com/24110066-hue/AWS-Glue-ETL-Project/commit/6f2af9b3af6e9d5684ea89b37da6e593c0dbfddf) |
+| T06 | Kiểm tra bảo mật và giám sát | [c4c7e78](https://github.com/24110066-hue/AWS-Glue-ETL-Project/commit/c4c7e7807da860e7365a7a95a4a91e9c5d2d927a) |
+| T07 | CloudFormation Cleanup | [79948e7](https://github.com/24110066-hue/AWS-Glue-ETL-Project/commit/79948e784d9bf7b2477adf08cae0895746f373be) |
+| T08 | Tổng hợp kiểm thử và bàn giao | [dbee5d5](https://github.com/24110066-hue/AWS-Glue-ETL-Project/commit/dbee5d5a962849c2ccf2e8f513adfea637d9b944) |
+
+## 9. Tổng hợp kết quả chất lượng dữ liệu
+
+| Chỉ tiêu | Kết quả |
+|---|---:|
+| Tổng bản ghi đầu vào | 10100 |
+| Bản ghi trùng lặp đã loại bỏ | 100 |
+| Bản ghi không hợp lệ đã loại bỏ | 133 |
+| Tổng bản ghi bị loại bỏ | 233 |
+| Số trường được chuẩn hóa khoảng trắng | 40 |
+| Bản ghi đầu ra | 9867 |
+| Mã đơn hàng duy nhất | 9867 |
+| Tỷ lệ giữ lại dữ liệu | 97,69% |
+| Partition | 12 |
+| Kiểm thử PySpark | 43/43 PASS |
+
+Hai phiên bản Baseline và Optimized có kết quả dữ liệu tương đương khi đối chiếu toàn bộ bản ghi bằng Amazon Athena.
+
+## 10. Tối ưu hiệu suất và chi phí
+
+| Chỉ tiêu | Baseline | Optimized | Mức giảm |
+|---|---:|---:|---:|
+| Runtime (giây) | 99 | 88 | 11,11% |
+| DPU-seconds | 199 | 177 | 11,06% |
+| Số file Parquet | 96 | 12 | 87,50% |
+| Dung lượng (bytes) | 383138 | 136181 | 64,46% |
+| Chi phí ETL ước tính (USD) | 0,024322 | 0,021633 | 11,06% |
+
+Kỹ thuật coalesce(1) giúp giảm số lượng file Parquet nhỏ trong bộ dữ liệu thử nghiệm. Kết quả Runtime và DPU được ghi nhận từ hai lần chạy thực tế, không đại diện cho mọi khối lượng dữ liệu.
+
+### Ngân sách AWS Learner Lab
+
+- Ngân sách được cấp: 50 USD.
+- Ngân sách đã sử dụng tại thời điểm V04: 0,60 USD.
+- Ngân sách còn lại tại thời điểm V04: 49,40 USD.
+- Tỷ lệ sử dụng: 1,20%.
+
+AWS Cost Explorer bị giới hạn quyền truy cập. Chi phí ETL được ước tính theo DPU-seconds và đơn giá tham chiếu 0,44 USD/DPU-hour.
+
+Số liệu 0,60 USD là ngân sách đã sử dụng tại thời điểm kiểm tra, không phải chi phí cuối cùng đã xác nhận sau End Lab.
+
+Minh chứng:
+
+- [Ngân sách Learner Lab](../evidence/vinh/31-learner-lab-budget-verification.png)
+- [Cost Explorer Access Denied](../evidence/vinh/32-cost-explorer-access-denied.png)
+- [Báo cáo tối ưu](performance-cost-optimization.md)
+
+## 11. CloudFormation và Cleanup
+
+CloudFormation Stack retail-etl-week4-stack đã được triển khai thành công trên AWS Learner Lab tại Region us-east-1.
+
+Workflow tự động chạy theo lịch và hoàn thành 3/3 tác vụ.
+
+Sau khi hoàn thành kiểm thử, nhóm đã xóa CloudFormation Stack, Workflow, Trigger, Glue Jobs, Crawlers, Glue Database và S3 Bucket thuộc dự án.
+
+Dữ liệu đã được sao lưu trước khi xóa tài nguyên.
+
+Minh chứng:
+
+- [CloudFormation Template](../infra/glue-workflow.yaml)
+- [Stack CREATE_COMPLETE](../evidence/vinh/09-cloudformation-stack-create-complete.png)
+- [Scheduled Workflow Execution](../evidence/vinh/13-cloudformation-scheduled-workflow-run.png)
+- [CloudFormation Cleanup](../evidence/tien/39-cloudformation-stack-cleanup.png)
+- [Final AWS Cleanup](../evidence/vinh/38-final-aws-resource-cleanup.png)
+- [Backup dữ liệu](../results/vinh/V05/)
+
+Trạng thái CloudWatch Logs sau Cleanup cuối kỳ cần được xác minh riêng.
+
+## 12. Khai báo sử dụng công cụ AI
+
+Công cụ sử dụng: ChatGPT.
+
+AI được sử dụng để hỗ trợ:
+
+- Tham khảo và thiết kế kiến trúc AWS Glue ETL.
+- Xây dựng, kiểm tra và xử lý lỗi mã nguồn PySpark.
+- Xây dựng truy vấn SQL kiểm thử.
+- Hướng dẫn thao tác AWS CLI.
+- Hỗ trợ xây dựng CloudFormation Template.
+- Phân tích hiệu suất, Runtime và DPU.
+- Tổng hợp báo cáo và Worklog.
+
+Hai sinh viên trực tiếp triển khai tài nguyên, chạy Glue Jobs, Crawlers, Workflow, thực hiện kiểm thử, xác minh kết quả, chụp minh chứng, sao lưu và Cleanup trên AWS Learner Lab.
+
+Các thành viên chịu trách nhiệm kiểm chứng và giải thích các đoạn mã nguồn, cấu hình và kết quả thực nghiệm.
+
+## 13. Kết luận
+
+Tuần 4 đã hoàn thành các mục tiêu kỹ thuật về kiểm thử tổng thể, tối ưu ETL, triển khai Infrastructure as Code, tự động hóa Workflow, kiểm tra bảo mật và Cleanup các tài nguyên chính của dự án.
+
+Các nhiệm vụ đều có commit SHA, báo cáo và minh chứng tương ứng trên GitHub.
+
+Báo cáo tổng kết dự án: [Báo cáo cuối kỳ](bao_cao_cuoi_ky.md).
+

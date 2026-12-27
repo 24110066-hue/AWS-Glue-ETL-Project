@@ -1,4 +1,4 @@
-
+﻿
 # WEEK 4 – V04: OVERALL TESTING AND COST OPTIMIZATION
 
 ## 1. Thông tin thực hiện
@@ -489,7 +489,7 @@ Commit Baseline V03:
 
 a1fff502d8132073b6f16548cb5dc68c8b4758fc
 
-Commit V04 sẽ được xác nhận sau khi hoàn thành commit và push, sau đó ghi vào báo cáo tổng hợp tuần 4 và worklog.
+Commit V04: efdbb09ac170997302d015cec2b789db9c4f8aac
 
 Thời gian thực hiện thực tế sẽ được tổng hợp từ nhật ký START, PAUSE, RESUME và END của nhiệm vụ V04.
 
@@ -531,3 +531,4 @@ Hạn chế: Cost Explorer bị giới hạn quyền truy cập nên chưa xác 
 Kết quả cho thấy phương án tối ưu phù hợp với quy mô dữ liệu hiện tại và bảo toàn tính toàn vẹn dữ liệu.
 
 Trạng thái kỹ thuật V04: COMPLETED WITH BILLING ACCESS LIMITATION.
+
