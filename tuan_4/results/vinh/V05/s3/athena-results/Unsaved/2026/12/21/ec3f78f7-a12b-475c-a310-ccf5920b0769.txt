@@ -1,0 +1,13 @@
+Partitions not in metastore:	curated_sales_optimized:year=2026/month=1	curated_sales_optimized:year=2026/month=10	curated_sales_optimized:year=2026/month=11	curated_sales_optimized:year=2026/month=12	curated_sales_optimized:year=2026/month=2	curated_sales_optimized:year=2026/month=3	curated_sales_optimized:year=2026/month=4	curated_sales_optimized:year=2026/month=5	curated_sales_optimized:year=2026/month=6	curated_sales_optimized:year=2026/month=7	curated_sales_optimized:year=2026/month=8	curated_sales_optimized:year=2026/month=9
+Repair: Added partition to metastore curated_sales_optimized:year=2026/month=1
+Repair: Added partition to metastore curated_sales_optimized:year=2026/month=10
+Repair: Added partition to metastore curated_sales_optimized:year=2026/month=11
+Repair: Added partition to metastore curated_sales_optimized:year=2026/month=12
+Repair: Added partition to metastore curated_sales_optimized:year=2026/month=2
+Repair: Added partition to metastore curated_sales_optimized:year=2026/month=3
+Repair: Added partition to metastore curated_sales_optimized:year=2026/month=4
+Repair: Added partition to metastore curated_sales_optimized:year=2026/month=5
+Repair: Added partition to metastore curated_sales_optimized:year=2026/month=6
+Repair: Added partition to metastore curated_sales_optimized:year=2026/month=7
+Repair: Added partition to metastore curated_sales_optimized:year=2026/month=8
+Repair: Added partition to metastore curated_sales_optimized:year=2026/month=9

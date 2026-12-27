@@ -1,0 +1,33 @@
+CREATE EXTERNAL TABLE `retail_etl_db.curated_sales`(
+  `order_id` string, 
+  `order_date` date, 
+  `product` string, 
+  `category` string, 
+  `quantity` int, 
+  `unit_price` decimal(18,0), 
+  `city` string, 
+  `total_amount` decimal(28,0))
+PARTITIONED BY ( 
+  `year` string, 
+  `month` string)
+ROW FORMAT SERDE 
+  'org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe' 
+STORED AS INPUTFORMAT 
+  'org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat' 
+OUTPUTFORMAT 
+  'org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat'
+LOCATION
+  's3://aws-glue-etl-24110066-24110061/curated/sales/'
+TBLPROPERTIES (
+  'CRAWL_RUN_ID'='3cae7dac-7ebb-4264-b81a-7eb7248d70d0', 
+  'CrawlerSchemaDeserializerVersion'='1.0', 
+  'CrawlerSchemaSerializerVersion'='1.0', 
+  'UPDATED_BY_CRAWLER'='retail-curated-crawler', 
+  'averageRecordSize'='31', 
+  'classification'='parquet', 
+  'compressionType'='none', 
+  'objectCount'='96', 
+  'partition_filtering.enabled'='true', 
+  'recordCount'='9867', 
+  'sizeKey'='383138', 
+  'typeOfData'='file')

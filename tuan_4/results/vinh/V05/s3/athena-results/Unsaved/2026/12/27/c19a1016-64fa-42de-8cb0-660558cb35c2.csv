@@ -1,0 +1,4 @@
+"dataset","total_rows"
+"Raw CSV","10100"
+"Optimized Parquet","9867"
+"Baseline Parquet","9867"

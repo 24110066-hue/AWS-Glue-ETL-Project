@@ -1,0 +1,2 @@
+curated_sales
+raw_sales

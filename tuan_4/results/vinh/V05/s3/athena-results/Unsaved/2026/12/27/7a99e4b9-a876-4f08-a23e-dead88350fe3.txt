@@ -1,0 +1,3 @@
+curated_sales
+curated_sales_optimized
+raw_sales
