@@ -110,6 +110,24 @@ Nguyễn Hữu Vinh phụ trách chính phần AWS Infrastructure và Cleanup. T
 
 Hai thành viên phối hợp kiểm tra kết quả, lưu trữ minh chứng và hoàn thiện tài liệu để đảm bảo dự án có đầy đủ hồ sơ phục vụ đánh giá.
 
+
+## 7. Tổng kết đóng góp của các thành viên
+
+**Nguyễn Hữu Vinh – 24110066**
+
+Phụ trách chính việc kiểm tra và quản lý hạ tầng AWS, khôi phục tài nguyên, triển khai CloudFormation, kiểm tra Workflow, sao lưu dữ liệu và thực hiện Cleanup.
+
+**Trần Nguyễn Tân Tiến – 24110061**
+
+Phụ trách chính việc kiểm thử PySpark, xác thực dữ liệu bằng Athena, so sánh hiệu suất ETL, kiểm tra bảo mật, giám sát và tổng hợp kết quả.
+
+**Kết quả phối hợp:**
+
+Hai thành viên đã hoàn thành các nhiệm vụ được phân công, phối hợp đối chiếu dữ liệu, lưu trữ minh chứng và tổng hợp tài liệu bàn giao dự án.
+
+Nhật ký thời gian chi tiết được lưu tại `worklog.csv`.
+
+
 ---
 
 **XÁC NHẬN THÀNH VIÊN**

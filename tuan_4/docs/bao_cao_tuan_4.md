@@ -177,7 +177,21 @@ Các tài liệu Markdown chứa nội dung báo cáo, ảnh minh chứng lưu t
 - Xuất dữ liệu JSON, TXT và lưu ảnh minh chứng.
 - Kiểm tra lại tài nguyên sau khi dọn dẹp.
 
-## 7. Kết luận
+## 7. Tổng hợp thời gian làm việc
+
+Thời gian làm việc được tổng hợp từ nhật ký START, END và PAUSE/RESUME của từng thành viên.
+
+| Thành viên | MSSV | Số công việc | Thời gian thực tế |
+|---|---|---:|---:|
+| Nguyễn Hữu Vinh | 24110066 | 5 | 02:04:33 |
+| Trần Nguyễn Tân Tiến | 24110061 | 8 | 02:23:53 |
+| **Tổng cộng** | | **13** | **04:28:26** |
+
+Thời gian được tính dựa trên các phiên làm việc đã ghi nhận, không bao gồm thời gian tạm dừng.
+
+Chi tiết từng công việc được lưu trong file `worklog.csv`.
+
+Lưu ý: Thời gian trên là thời gian được ghi nhận trong nhật ký hiện có, không đại diện cho toàn bộ thời gian nghiên cứu và làm dự án nếu có những phiên chưa được ghi nhận.
 
 Tuần 4 đã hoàn thành các nội dung kiểm thử, xác thực dữ liệu, tối ưu hóa ETL, triển khai tự động hóa, kiểm tra bảo mật và dọn dẹp tài nguyên AWS.
 
