@@ -1,4 +1,4 @@
-﻿# BÁO CÁO TUẦN 4
+# BÁO CÁO TUẦN 4
 # KIỂM THỬ, TỐI ƯU VÀ HOÀN THIỆN ETL PIPELINE WITH AWS GLUE
 
 ## 1. Thông tin đề tài
@@ -201,28 +201,19 @@ Các báo cáo, dữ liệu kiểm thử và ảnh minh chứng đã được l�
 
 **Lưu ý:** Worklog chi tiết của hai thành viên được tổng hợp trong tài liệu phân công và nhật ký làm việc riêng.
 
----
+## 8. Tổng hợp SHA commit theo từng nhiệm vụ
 
-**ĐẠI DIỆN NHÓM**
-
-Nguyễn Hữu Vinh – 24110066
-
-Trần Nguyễn Tân Tiến – 24110061
-
-
-## 8. Tổng hợp SHA commit từng nhiệm vụ
-
-### Nguyễn Hữu Vinh – 24110066
+### 8.1. Nguyễn Hữu Vinh – 24110066
 
 | Mã | Nội dung | Commit SHA |
 |---|---|---|
 | V01 | Kiểm tra môi trường AWS | [b245170](https://github.com/24110066-hue/AWS-Glue-ETL-Project/commit/b2451705133d3e2b8ab80ea0631d44c00118d14a) |
-| V02 | Khôi phục Glue Jobs, Crawlers và Tags | [d18ad73](https://github.com/24110066-hue/AWS-Glue-ETL-Project/commit/d18ad734d70c4aa7ced052e214b46aa9d2287622) |
-| V03 | Triển khai CloudFormation và Workflow | [a1fff50](https://github.com/24110066-hue/AWS-Glue-ETL-Project/commit/a1fff502d8132073b6f16548cb5dc68c8b4758fc) |
+| V02 | Khôi phục Glue Jobs, Crawlers và Resource Tags | [d18ad73](https://github.com/24110066-hue/AWS-Glue-ETL-Project/commit/d18ad734d70c4aa7ced052e214b46aa9d2287622) |
+| V03 | Triển khai CloudFormation Stack và Workflow | [a1fff50](https://github.com/24110066-hue/AWS-Glue-ETL-Project/commit/a1fff502d8132073b6f16548cb5dc68c8b4758fc) |
 | V04 | Kiểm thử tổng thể và tối ưu chi phí | [efdbb09](https://github.com/24110066-hue/AWS-Glue-ETL-Project/commit/efdbb09ac170997302d015cec2b789db9c4f8aac) |
-| V05 | Sao lưu và Cleanup AWS | [7ccf90b](https://github.com/24110066-hue/AWS-Glue-ETL-Project/commit/7ccf90b008c3c72a85685be4dae885e57cf6ea04) |
+| V05 | Sao lưu và dọn dẹp tài nguyên AWS | [7ccf90b](https://github.com/24110066-hue/AWS-Glue-ETL-Project/commit/7ccf90b008c3c72a85685be4dae885e57cf6ea04) |
 
-### Trần Nguyễn Tân Tiến – 24110061
+### 8.2. Trần Nguyễn Tân Tiến – 24110061
 
 | Mã | Nội dung | Commit SHA |
 |---|---|---|
@@ -239,20 +230,20 @@ Trần Nguyễn Tân Tiến – 24110061
 
 | Chỉ tiêu | Kết quả |
 |---|---:|
-| Tổng bản ghi đầu vào | 10100 |
+| Tổng bản ghi đầu vào | 10.100 |
 | Bản ghi trùng lặp đã loại bỏ | 100 |
 | Bản ghi không hợp lệ đã loại bỏ | 133 |
 | Tổng bản ghi bị loại bỏ | 233 |
 | Số trường được chuẩn hóa khoảng trắng | 40 |
-| Bản ghi đầu ra | 9867 |
-| Mã đơn hàng duy nhất | 9867 |
-| Tỷ lệ giữ lại dữ liệu | 97,69% |
-| Partition | 12 |
+| Bản ghi đầu ra hợp lệ | 9.867 |
+| Số mã đơn hàng duy nhất | 9.867 |
+| Tỷ lệ dữ liệu giữ lại | 97,69% |
+| Số phân vùng | 12 |
 | Kiểm thử PySpark | 43/43 PASS |
 
-Hai phiên bản Baseline và Optimized có kết quả dữ liệu tương đương khi đối chiếu toàn bộ bản ghi bằng Amazon Athena.
+Hai phiên bản Baseline và Optimized có kết quả dữ liệu tương đương khi đối chiếu toàn bộ bản ghi bằng Athena.
 
-## 10. Tối ưu hiệu suất và chi phí
+## 10. Đánh giá tối ưu hiệu suất và chi phí
 
 | Chỉ tiêu | Baseline | Optimized | Mức giảm |
 |---|---:|---:|---:|
@@ -262,70 +253,44 @@ Hai phiên bản Baseline và Optimized có kết quả dữ liệu tương đư
 | Dung lượng (bytes) | 383138 | 136181 | 64,46% |
 | Chi phí ETL ước tính (USD) | 0,024322 | 0,021633 | 11,06% |
 
-Kỹ thuật coalesce(1) giúp giảm số lượng file Parquet nhỏ trong bộ dữ liệu thử nghiệm. Kết quả Runtime và DPU được ghi nhận từ hai lần chạy thực tế, không đại diện cho mọi khối lượng dữ liệu.
+Việc sử dụng coalesce(1) trước khi ghi dữ liệu giúp giảm số lượng file Parquet nhỏ trong bộ dữ liệu thử nghiệm.
 
-### Ngân sách AWS Learner Lab
-
-- Ngân sách được cấp: 50 USD.
-- Ngân sách đã sử dụng tại thời điểm V04: 0,60 USD.
-- Ngân sách còn lại tại thời điểm V04: 49,40 USD.
-- Tỷ lệ sử dụng: 1,20%.
-
-AWS Cost Explorer bị giới hạn quyền truy cập. Chi phí ETL được ước tính theo DPU-seconds và đơn giá tham chiếu 0,44 USD/DPU-hour.
-
-Số liệu 0,60 USD là ngân sách đã sử dụng tại thời điểm kiểm tra, không phải chi phí cuối cùng đã xác nhận sau End Lab.
-
-Minh chứng:
-
-- [Ngân sách Learner Lab](../evidence/vinh/31-learner-lab-budget-verification.png)
-- [Cost Explorer Access Denied](../evidence/vinh/32-cost-explorer-access-denied.png)
-- [Báo cáo tối ưu](performance-cost-optimization.md)
+Mức cải thiện Runtime và DPU được ghi nhận từ hai lần chạy thực tế trong tuần 4, chưa đại diện cho mọi khối lượng dữ liệu hoặc mọi lần thực thigit add 
 
 ## 11. CloudFormation và Cleanup
 
-CloudFormation Stack retail-etl-week4-stack đã được triển khai thành công trên AWS Learner Lab tại Region us-east-1.
+Sau khi hoàn thành quá trình kiểm thử và triển khai Workflow, nhóm thực hiện Cleanup theo hai giai đoạn nhằm đảm bảo dữ liệu được bảo toàn và hạn chế chi phí AWS phát sinh.
 
-Workflow tự động chạy theo lịch và hoàn thành 3/3 tác vụ.
+Giai đoạn 1 – T07: CloudFormation Cleanup
 
-Sau khi hoàn thành kiểm thử, nhóm đã xóa CloudFormation Stack, Workflow, Trigger, Glue Jobs, Crawlers, Glue Database và S3 Bucket thuộc dự án.
+Xóa CloudFormation Stack retail-etl-week4-stack.
 
-Dữ liệu đã được sao lưu trước khi xóa tài nguyên.
+Xóa Glue Workflow retail-etl-workflow và ba Trigger liên quan.
 
-Minh chứng:
+Giữ lại hai Glue Jobs, hai Glue Crawlers, Glue Database retail_etl_db và S3 Bucket.
 
-- [CloudFormation Template](../infra/glue-workflow.yaml)
-- [Stack CREATE_COMPLETE](../evidence/vinh/09-cloudformation-stack-create-complete.png)
-- [Scheduled Workflow Execution](../evidence/vinh/13-cloudformation-scheduled-workflow-run.png)
-- [CloudFormation Cleanup](../evidence/tien/39-cloudformation-stack-cleanup.png)
-- [Final AWS Cleanup](../evidence/vinh/38-final-aws-resource-cleanup.png)
-- [Backup dữ liệu](../results/vinh/V05/)
+Kiểm tra và xác nhận dữ liệu nguồn CSV cùng dữ liệu Parquet vẫn được bảo toàn.
 
-Trạng thái CloudWatch Logs sau Cleanup cuối kỳ cần được xác minh riêng.
+Giai đoạn 2 – V05: Final AWS Resource Cleanup
 
-## 12. Khai báo sử dụng công cụ AI
+Sao lưu dữ liệu S3 và các kết quả ETL trước khi xóa tài nguyên.
 
-Công cụ sử dụng: ChatGPT.
+Xóa hai Glue Jobs và hai Glue Crawlers.
 
-AI được sử dụng để hỗ trợ:
+Xóa Glue Database và các bảng dữ liệu.
 
-- Tham khảo và thiết kế kiến trúc AWS Glue ETL.
-- Xây dựng, kiểm tra và xử lý lỗi mã nguồn PySpark.
-- Xây dựng truy vấn SQL kiểm thử.
-- Hướng dẫn thao tác AWS CLI.
-- Hỗ trợ xây dựng CloudFormation Template.
-- Phân tích hiệu suất, Runtime và DPU.
-- Tổng hợp báo cáo và Worklog.
+Xóa S3 Bucket của dự án.
 
-Hai sinh viên trực tiếp triển khai tài nguyên, chạy Glue Jobs, Crawlers, Workflow, thực hiện kiểm thử, xác minh kết quả, chụp minh chứng, sao lưu và Cleanup trên AWS Learner Lab.
+Kiểm tra trạng thái tài nguyên sau khi hoàn tất Cleanup.
 
-Các thành viên chịu trách nhiệm kiểm chứng và giải thích các đoạn mã nguồn, cấu hình và kết quả thực nghiệm.
+Bản sao lưu được lưu tại tuan_4/results/vinh/V05/ để phục vụ đối chiếu, kiểm tra và bàn giao.
 
-## 13. Kết luận
+Như vậy, T07 phụ trách dọn dẹp hạ tầng tự động hóa, còn V05 phụ trách sao lưu và dọn dẹp các tài nguyên AWS còn lại của dự án.
 
-Tuần 4 đã hoàn thành các mục tiêu kỹ thuật về kiểm thử tổng thể, tối ưu ETL, triển khai Infrastructure as Code, tự động hóa Workflow, kiểm tra bảo mật và Cleanup các tài nguyên chính của dự án.
+---
 
-Các nhiệm vụ đều có commit SHA, báo cáo và minh chứng tương ứng trên GitHub.
+**ĐẠI DIỆN NHÓM**
 
-Báo cáo tổng kết dự án: [Báo cáo cuối kỳ](bao_cao_cuoi_ky.md).
+Nguyễn Hữu Vinh – 24110066
 
-
+Trần Nguyễn Tân Tiến – 24110061
