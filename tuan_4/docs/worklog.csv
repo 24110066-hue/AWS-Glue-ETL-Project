@@ -1,0 +1,14 @@
+﻿MSSV,Ho_ten,Ma_cong_viec,Noi_dung,Bat_dau,Ket_thuc,Thoi_gian_tam_dung_giay,Thoi_gian_thuc_te_giay,Thoi_gian_thuc_te
+24110066,Nguyễn Hữu Vinh,V01,Kiểm tra môi trường AWS và tài nguyên hiện có,2026-12-27 16:58:53 +07:00,2026-12-27 17:01:46 +07:00,0,173,00:02:53
+24110066,Nguyễn Hữu Vinh,V02,"Khôi phục Glue Jobs, Crawlers và Resource Tags",2026-12-27 17:10:36 +07:00,2026-12-27 17:30:44 +07:00,0,1208,00:20:08
+24110066,Nguyễn Hữu Vinh,V03,Triển khai CloudFormation và kiểm tra Workflow,2026-12-27 17:42:16 +07:00,2026-12-27 18:29:20 +07:00,755,2069,00:34:29
+24110066,Nguyễn Hữu Vinh,V04,"Kiểm thử tổng thể, xác thực dữ liệu và tối ưu",2026-12-27 22:02:45 +07:00,2026-12-27 22:52:19 +07:00,0,2974,00:49:34
+24110066,Nguyễn Hữu Vinh,V05,Sao lưu dữ liệu và dọn dẹp tài nguyên AWS,2026-12-28 01:49:02 +07:00,2026-12-28 02:06:31 +07:00,0,1049,00:17:29
+24110061,Trần Nguyễn Tân Tiến,T01,Kiểm tra repository và môi trường kiểm thử,2026-12-27 23:03:58 +07:00,2026-12-27 23:26:52 +07:00,0,1374,00:22:54
+24110061,Trần Nguyễn Tân Tiến,T02,Kiểm thử PySpark và tính tương đương ETL,2026-12-27 23:28:17 +07:00,2026-12-27 23:51:32 +07:00,0,1395,00:23:15
+24110061,Trần Nguyễn Tân Tiến,T03,Xác thực dữ liệu bằng Amazon Athena,2026-12-27 23:51:52 +07:00,2026-12-28 00:08:02 +07:00,0,970,00:16:10
+24110061,Trần Nguyễn Tân Tiến,T04,Kiểm tra tối ưu hiệu suất và chi phí,2026-12-28 00:08:42 +07:00,2026-12-28 00:24:19 +07:00,0,937,00:15:37
+24110061,Trần Nguyễn Tân Tiến,T05,Kiểm tra CloudFormation và Glue Workflow,2026-12-28 00:25:49 +07:00,2026-12-28 00:45:59 +07:00,0,1210,00:20:10
+24110061,Trần Nguyễn Tân Tiến,T06,"Kiểm tra bảo mật, giám sát và tài nguyên",2026-12-28 00:47:03 +07:00,2026-12-28 01:14:35 +07:00,0,1652,00:27:32
+24110061,Trần Nguyễn Tân Tiến,T07,Kiểm tra Cleanup và bảo toàn tài nguyên,2026-12-28 01:27:29 +07:00,2026-12-28 01:39:59 +07:00,0,750,00:12:30
+24110061,Trần Nguyễn Tân Tiến,T08,Tổng hợp kết quả kiểm thử và bàn giao,2026-12-28 01:39:59 +07:00,2026-12-28 01:45:44 +07:00,0,345,00:05:45

@@ -1,0 +1,196 @@
+# BÁO CÁO TUẦN 4
+# KIỂM THỬ, TỐI ƯU VÀ HOÀN THIỆN ETL PIPELINE WITH AWS GLUE
+
+## 1. Thông tin đề tài
+
+- **Tên đề tài:** ETL Pipeline with an AWS Glue Job (PySpark) Converting CSV to Parquet
+- **Nhóm:** Data & Analytics
+- **Môn học:** Cloud Computing
+- **Giảng viên hướng dẫn:** Huỳnh Xuân Phụng
+- **Học kỳ:** HK1 năm học 2026–2027
+- **AWS Region:** us-east-1
+
+### Thành viên
+
+| STT | MSSV | Họ và tên |
+|---|---|---|
+| 1 | 24110066 | Nguyễn Hữu Vinh |
+| 2 | 24110061 | Trần Nguyễn Tân Tiến |
+
+## 2. Mục tiêu Tuần 4
+
+Tuần 4 tập trung hoàn thiện và đánh giá toàn bộ hệ thống ETL đã xây dựng trong các tuần trước.
+
+Các mục tiêu chính:
+
+- Kiểm tra môi trường phát triển và cấu hình AWS.
+- Kiểm thử chất lượng dữ liệu đầu vào bằng PySpark.
+- Xác thực kết quả ETL bằng Amazon Athena.
+- So sánh hiệu suất giữa Baseline và Optimized Glue Job.
+- Tự động hóa quy trình ETL bằng AWS Glue Workflow.
+- Triển khai hạ tầng bằng AWS CloudFormation.
+- Kiểm tra IAM, S3, Glue Data Catalog và CloudWatch.
+- Sao lưu dữ liệu, dọn dẹp tài nguyên AWS và hoàn thiện tài liệu bàn giao.
+
+## 3. Nội dung thực hiện
+
+### 3.1. Kiểm tra môi trường và repository
+
+- Kiểm tra cấu trúc repository GitHub.
+- Xác nhận môi trường Python và PySpark.
+- Kiểm tra AWS CLI và thông tin tài khoản.
+- Xác nhận Region triển khai là us-east-1.
+- Kiểm tra các tài nguyên AWS hiện có.
+
+### 3.2. Kiểm thử quy trình ETL bằng PySpark
+
+- Kiểm tra dữ liệu CSV đầu vào.
+- Kiểm tra các trường dữ liệu không hợp lệ.
+- Kiểm thử Glue Job Baseline.
+- Kiểm thử Glue Job Optimized.
+- So sánh dữ liệu đầu ra của hai phiên bản.
+- Xác nhận dữ liệu Parquet được tạo thành công.
+
+Kết quả: 43 bài kiểm thử PySpark thành công.
+
+### 3.3. Xác thực dữ liệu bằng Amazon Athena
+
+Thực hiện truy vấn SQL để:
+
+- Kiểm tra tổng số bản ghi.
+- Phát hiện dữ liệu trùng lặp.
+- Kiểm tra dữ liệu không hợp lệ.
+- Kiểm tra tổng doanh thu.
+- Kiểm tra dữ liệu phân vùng theo năm và tháng.
+- Kiểm tra dữ liệu sau thời gian lưu trữ.
+
+Kết quả: 7 truy vấn kiểm tra Athena thành công.
+
+### 3.4. Tối ưu hiệu suất ETL
+
+So sánh hai Glue Job:
+
+| Tiêu chí | Baseline | Optimized |
+|---|---:|---:|
+| Trạng thái | SUCCEEDED | SUCCEEDED |
+| Thời gian chạy | 99 giây | 88 giây |
+| DPU-seconds | 199 | 177 |
+| Worker Type | G.1X | G.1X |
+| Số Workers | 2 | 2 |
+
+Kết quả:
+- Thời gian chạy giảm khoảng 11,11%.
+- DPU-seconds giảm khoảng 11,06%.
+- Hai phiên bản cho kết quả dữ liệu tương đương theo các truy vấn kiểm tra.
+
+### 3.5. Tự động hóa bằng AWS Glue Workflow
+
+Sử dụng AWS CloudFormation để triển khai:
+
+- Glue Workflow.
+- Scheduled Trigger.
+- Conditional Trigger cho Raw Crawler.
+- Conditional Trigger cho Glue ETL Job.
+- Conditional Trigger cho Curated Crawler.
+
+Kết quả kiểm thử:
+
+- CloudFormation Stack: CREATE_COMPLETE.
+- Workflow: retail-etl-workflow.
+- Max Concurrent Runs: 1.
+- Workflow Run: COMPLETED.
+- Tổng số hành động: 3.
+- Thành công: 3.
+- Thất bại: 0.
+
+### 3.6. Kiểm tra bảo mật và giám sát
+
+Thực hiện kiểm tra:
+
+- IAM Role LabRole.
+- Cấu hình Glue Jobs và Crawlers.
+- S3 Block Public Access.
+- S3 Server-Side Encryption AES256.
+- Resource Tags.
+- Glue Data Catalog.
+- Athena Workgroup.
+- CloudWatch Log Groups.
+- Lịch sử chạy Glue Job và DPU-seconds.
+
+Kết quả: Các cấu hình và tài nguyên được kiểm tra, xuất dữ liệu phục vụ báo cáo.
+
+### 3.7. Sao lưu và dọn dẹp tài nguyên AWS
+
+- Sao lưu dữ liệu S3 trước khi xóa.
+- Sao lưu thông tin tài nguyên AWS.
+- Xóa CloudFormation Workflow Stack.
+- Xóa Glue Jobs và Crawlers theo kế hoạch Cleanup.
+- Xóa các bảng và Glue Database.
+- Xóa S3 Bucket sau khi hoàn thành sao lưu.
+- Kiểm tra lại trạng thái tài nguyên sau Cleanup.
+
+Dữ liệu sao lưu được lưu trong repository tại thư mục results.
+
+## 4. Kết quả đạt được
+
+| STT | Nội dung | Kết quả |
+|---|---|---|
+| 1 | Kiểm thử PySpark | 43 bài thành công |
+| 2 | Kiểm tra Athena | 7 truy vấn thành công |
+| 3 | Tối ưu ETL | Giảm thời gian và DPU |
+| 4 | Workflow | 3/3 hành động thành công |
+| 5 | CloudFormation | Triển khai thành công |
+| 6 | Kiểm tra bảo mật | Hoàn thành xác thực |
+| 7 | Sao lưu và Cleanup | Hoàn thành |
+| 8 | Báo cáo và minh chứng | Đã tổng hợp |
+
+## 5. Tổ chức lưu trữ tài liệu
+
+```text
+tuan_4/
+├── README.md
+├── docs/
+├── evidence/
+│   ├── tien/
+│   └── vinh/
+├── infra/
+├── results/
+│   ├── tien/
+│   └── vinh/
+└── sql/
+```
+
+Các tài liệu Markdown chứa nội dung báo cáo, ảnh minh chứng lưu trong evidence, dữ liệu kiểm thử và kết quả AWS được lưu trong results.
+
+## 6. Khó khăn và hướng xử lý
+
+**Khó khăn:**
+- Việc kiểm tra và khôi phục tài nguyên AWS cần đối chiếu nhiều cấu hình.
+- Cần đảm bảo dữ liệu Baseline và Optimized tương đương.
+- Việc triển khai Workflow yêu cầu các Trigger được cấu hình đúng điều kiện.
+- Cần sao lưu dữ liệu trước khi thực hiện Cleanup để tránh mất dữ liệu.
+
+**Hướng xử lý:**
+- Sử dụng AWS CLI để kiểm tra trực tiếp tài nguyên.
+- Sử dụng PySpark và Athena để đối chiếu kết quả.
+- Sử dụng CloudFormation để quản lý Workflow.
+- Xuất dữ liệu JSON, TXT và lưu ảnh minh chứng.
+- Kiểm tra lại tài nguyên sau khi dọn dẹp.
+
+## 7. Kết luận
+
+Tuần 4 đã hoàn thành các nội dung kiểm thử, xác thực dữ liệu, tối ưu hóa ETL, triển khai tự động hóa, kiểm tra bảo mật và dọn dẹp tài nguyên AWS.
+
+Kết quả cho thấy quy trình ETL có thể chuyển đổi dữ liệu CSV sang Parquet, hỗ trợ phân vùng dữ liệu, truy vấn bằng Athena và cải thiện thời gian xử lý thông qua tối ưu hóa.
+
+Các báo cáo, dữ liệu kiểm thử và ảnh minh chứng đã được lưu trữ trong repository GitHub để phục vụ đánh giá và bàn giao dự án.
+
+**Lưu ý:** Worklog chi tiết của hai thành viên được tổng hợp trong tài liệu phân công và nhật ký làm việc riêng.
+
+---
+
+**ĐẠI DIỆN NHÓM**
+
+Nguyễn Hữu Vinh – 24110066
+
+Trần Nguyễn Tân Tiến – 24110061
