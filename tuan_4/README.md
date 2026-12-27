@@ -208,21 +208,4 @@ Tuần 4 đã hoàn thành các nội dung kiểm thử, xác thực dữ liệu
 Các báo cáo, kết quả và ảnh minh chứng được lưu trong repository để phục vụ kiểm tra, đánh giá và bàn giao dự án.
 '@ | Set-Content tuan_4/README.md -Encoding UTF8
 
-# ===== VALIDATION =====
-
-Write-Host "`n===== README VALIDATION =====" -ForegroundColor Green
-
-Get-Item README.md, tuan_4/README.md |
-    Select-Object FullName, Length
-
-Write-Host "`n===== GIT COMMIT AND PUSH =====" -ForegroundColor Cyan
-
-git add README.md tuan_4/README.md
-git diff --cached --stat
-git commit -m "Week 4: Complete Vietnamese project documentation"
-git push origin main
-
-Write-Host "`n===== FINAL GIT STATUS =====" -ForegroundColor Green
-git status
-```
 
