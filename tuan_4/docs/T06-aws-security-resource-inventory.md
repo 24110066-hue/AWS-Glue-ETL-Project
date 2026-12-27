@@ -1,190 +1,203 @@
-# WEEK 4 – T06: AWS SECURITY, MONITORING AND RESOURCE INVENTORY
+# TUẦN 4 – T06: KIỂM TRA BẢO MẬT AWS, GIÁM SÁT VÀ THỐNG KÊ TÀI NGUYÊN
 
-**Student:** Tran Nguyen Tan Tien  
-**Student ID:** 24110061  
-**Project:** ETL Pipeline with AWS Glue (PySpark)  
+**Sinh viên:** Trần Nguyễn Tân Tiến  
+**MSSV:** 24110061  
+**Đề tài:** ETL Pipeline with AWS Glue (PySpark)  
 **AWS Region:** us-east-1  
 **AWS Account:** 895744494442  
-**Date:** December 27, 2026
+**Ngày thực hiện:** 27/12/2026
 
 ---
 
-## 1. Objectives
+## 1. Mục tiêu
 
-The objectives of this task are:
+Các mục tiêu của nhiệm vụ này bao gồm:
 
-- Verify IAM permissions and AWS Glue job security configurations.
-- Inspect AWS Glue crawler configurations and execution status.
-- Validate Amazon S3 security settings, encryption and public access restrictions.
-- Verify resource tags across AWS services.
-- Inspect AWS Glue Data Catalog databases and tables.
-- Review Amazon Athena and CloudWatch monitoring configurations.
-- Inventory AWS resources and S3 objects used by the ETL pipeline.
+- Kiểm tra quyền IAM và cấu hình bảo mật của các AWS Glue Job.
+- Kiểm tra cấu hình AWS Glue Crawler và trạng thái thực thi.
+- Xác minh các thiết lập bảo mật của Amazon S3, mã hóa dữ liệu và hạn chế truy cập công khai.
+- Kiểm tra việc gắn thẻ tài nguyên (Resource Tags) trên các dịch vụ AWS.
+- Kiểm tra cơ sở dữ liệu và các bảng trong AWS Glue Data Catalog.
+- Kiểm tra cấu hình Amazon Athena và giám sát thông qua CloudWatch.
+- Thống kê các tài nguyên AWS và đối tượng S3 được sử dụng trong ETL Pipeline.
 
-## 2. IAM and AWS Glue Job Security
+## 2. Kiểm tra IAM và bảo mật AWS Glue Job
 
-The project uses the existing IAM role `LabRole`.
+Dự án sử dụng IAM Role có sẵn với tên `LabRole`.
 
 **IAM Role ARN:**
+
 `arn:aws:iam::895744494442:role/LabRole`
 
-Both Glue jobs were inspected:
+Đã tiến hành kiểm tra hai Glue Job của dự án:
 
-| Configuration | Baseline Job | Optimized Job |
+| Cấu hình | Baseline Job | Optimized Job |
 |---|---|---|
-| Job name | retail-csv-to-parquet | retail-csv-to-parquet-optimized |
+| Tên Job | retail-csv-to-parquet | retail-csv-to-parquet-optimized |
 | IAM Role | LabRole | LabRole |
 | Glue Version | 5.0 | 5.0 |
 | Worker Type | G.1X | G.1X |
-| Number of Workers | 2 | 2 |
-| Max Concurrent Runs | 1 | 1 |
-| Timeout | 15 minutes | 15 minutes |
-| Max Retries | 0 | 0 |
+| Số lượng Worker | 2 | 2 |
+| Số lần chạy đồng thời tối đa | 1 | 1 |
+| Thời gian chờ tối đa | 15 phút | 15 phút |
+| Số lần thử lại tối đa | 0 | 0 |
 
-Both jobs use the same IAM execution role and resource limits.
+Cả hai Glue Job đều sử dụng chung IAM Role và giới hạn tài nguyên đã cấu hình.
 
-## 3. AWS Glue Crawler Security
+## 3. Kiểm tra bảo mật AWS Glue Crawler
 
-Two crawlers were inspected:
+Dự án có hai Crawler được kiểm tra:
 
-| Crawler | IAM Role | Database | State |
+| Crawler | IAM Role | Database | Trạng thái |
 |---|---|---|---|
 | retail-raw-crawler | LabRole | retail_etl_db | READY |
 | retail-curated-crawler | LabRole | retail_etl_db | READY |
 
-S3 targets:
+Đường dẫn S3 mục tiêu:
 
-- Raw crawler: `s3://aws-glue-etl-24110066-24110061/raw/sales/`
-- Curated crawler: `s3://aws-glue-etl-24110066-24110061/curated/sales/`
+- Raw Crawler: `s3://aws-glue-etl-24110066-24110061/raw/sales/`
+- Curated Crawler: `s3://aws-glue-etl-24110066-24110061/curated/sales/`
 
-Both crawlers reported their latest crawl status as `SUCCEEDED`.
+Cả hai Crawler đều có trạng thái lần thu thập dữ liệu gần nhất là `SUCCEEDED`, cho thấy quá trình thu thập và cập nhật thông tin dữ liệu đã hoàn thành thành công.
 
-## 4. Amazon S3 Security Validation
+## 4. Kiểm tra bảo mật Amazon S3
 
-The project S3 bucket is:
+Bucket S3 của dự án:
 
 `aws-glue-etl-24110066-24110061`
 
-### 4.1 Bucket Location
+### 4.1. Kiểm tra vị trí Bucket
 
-The bucket location constraint returned `null`, indicating that the bucket is located in the default AWS region, US East (N. Virginia), us-east-1.
+Kết quả lệnh kiểm tra trả về `LocationConstraint: null`, cho biết Bucket được tạo tại khu vực AWS mặc định US East (N. Virginia), tương ứng với `us-east-1`.
 
-### 4.2 Block Public Access
+### 4.2. Kiểm tra Block Public Access
 
-All four S3 Block Public Access settings are enabled:
+Cả bốn thiết lập hạn chế truy cập công khai đều được bật:
 
 - BlockPublicAcls: true
 - IgnorePublicAcls: true
 - BlockPublicPolicy: true
 - RestrictPublicBuckets: true
 
-### 4.3 Default Encryption
+Các thiết lập này giúp ngăn chặn việc cấp quyền truy cập công khai ngoài ý muốn đối với dữ liệu trong Bucket.
 
-The bucket uses server-side encryption with Amazon S3 managed keys (SSE-S3).
+### 4.3. Kiểm tra mã hóa mặc định
 
-Encryption algorithm: `AES256`
+Bucket sử dụng cơ chế mã hóa phía máy chủ SSE-S3 với khóa do Amazon S3 quản lý.
 
-SSE-C encryption is blocked.
+Thuật toán mã hóa: `AES256`
 
-### 4.4 Bucket Policy Status
+Đồng thời, loại mã hóa SSE-C bị chặn theo cấu hình hiện tại.
 
-The GetBucketPolicyStatus command returned `NoSuchBucketPolicy`, indicating that no bucket policy is configured.
+### 4.4. Kiểm tra trạng thái Bucket Policy
 
-This does not indicate that the bucket is public. All four Block Public Access settings remain enabled.
+Lệnh `GetBucketPolicyStatus` trả về lỗi `NoSuchBucketPolicy`, cho biết Bucket hiện không có Bucket Policy được cấu hình.
 
-## 5. AWS Resource Tagging
+Điều này không đồng nghĩa với việc Bucket đang công khai. Cả bốn thiết lập Block Public Access vẫn được bật, góp phần bảo vệ dữ liệu khỏi truy cập công khai ngoài ý muốn.
 
-The project uses consistent resource tags:
+## 5. Kiểm tra Resource Tags
 
-| Key | Value |
+Dự án sử dụng hệ thống gắn thẻ tài nguyên thống nhất:
+
+| Khóa (Key) | Giá trị (Value) |
 |---|---|
 | Project | aws-glue-etl |
 | Environment | Week4 |
 | Owner | 24110066-24110061 |
 
-The tags were verified on:
+Các thẻ đã được xác minh trên:
 
-- Amazon S3 bucket.
+- Amazon S3 Bucket.
 - Baseline Glue Job.
 - Optimized Glue Job.
 - Raw Glue Crawler.
 - Curated Glue Crawler.
-- CloudFormation stack.
+- CloudFormation Stack.
 
-## 6. AWS Glue Data Catalog
+Việc sử dụng Resource Tags giúp phân loại, nhận diện chủ sở hữu và quản lý tài nguyên AWS thuận tiện hơn.
 
-Database: `retail_etl_db`
+## 6. Kiểm tra AWS Glue Data Catalog
 
-Three tables were verified:
+Tên Database: `retail_etl_db`
 
-| Table | Format | Partition Keys |
+Đã xác minh ba bảng dữ liệu:
+
+| Tên bảng | Định dạng | Khóa phân vùng |
 |---|---|---|
-| raw_sales | CSV | None |
+| raw_sales | CSV | Không có |
 | curated_sales | Parquet | year, month |
 | curated_sales_optimized | Parquet | year, month |
 
-The tables point to their corresponding S3 locations.
+Các bảng đều trỏ đến đúng vị trí lưu trữ tương ứng trên Amazon S3.
 
-The raw table stores the original CSV data, while the curated tables store transformed Parquet datasets.
+Trong đó:
 
-## 7. Athena and CloudWatch Monitoring
+- `raw_sales`: Lưu trữ dữ liệu CSV ban đầu.
+- `curated_sales`: Lưu trữ dữ liệu đã xử lý theo phương pháp Baseline dưới định dạng Parquet.
+- `curated_sales_optimized`: Lưu trữ dữ liệu đã tối ưu dưới định dạng Parquet.
 
-### 7.1 Amazon Athena
+Hai bảng Curated sử dụng phân vùng theo năm và tháng nhằm hỗ trợ truy vấn dữ liệu hiệu quả hơn.
+
+## 7. Kiểm tra Amazon Athena và CloudWatch
+
+### 7.1. Amazon Athena
 
 Workgroup: `primary`
 
-Status: `ENABLED`
+Trạng thái: `ENABLED`
 
-The workgroup query returned a null ResultConfiguration, so no output location was reported through that configuration field.
+Kết quả kiểm tra trường ResultConfiguration.OutputLocation trả về `null`. Do đó, chưa ghi nhận được vị trí lưu kết quả truy vấn thông qua trường cấu hình này.
 
-### 7.2 Amazon CloudWatch
+### 7.2. Amazon CloudWatch
 
-The following log groups were inspected:
+Đã kiểm tra các Log Group phục vụ giám sát AWS Glue Job:
 
-| Log Group | Stored Bytes | Retention |
+| Log Group | Dung lượng đã lưu | Thời gian lưu trữ |
 |---|---:|---|
-| /aws-glue/jobs/error | 1,979,316 | Not configured |
-| /aws-glue/jobs/logs-v2 | 0 | Not configured |
-| /aws-glue/jobs/output | 3,366 | Not configured |
+| /aws-glue/jobs/error | 1.979.316 bytes | Chưa cấu hình |
+| /aws-glue/jobs/logs-v2 | 0 bytes | Chưa cấu hình |
+| /aws-glue/jobs/output | 3.366 bytes | Chưa cấu hình |
 
-The log groups exist and provide locations for inspecting Glue job execution logs.
+Các Log Group đã tồn tại và cung cấp vị trí để kiểm tra nhật ký thực thi của Glue Job.
 
-Note: Retention was returned as `None`, meaning no explicit retention period was configured.
+Lưu ý: Giá trị Retention trả về `None`, nghĩa là chưa thiết lập thời gian lưu trữ nhật ký cụ thể.
 
-### 7.3 Glue Job Execution History
+### 7.3. Lịch sử thực thi Glue Job
 
-| Job | Status | Runtime | DPU Seconds |
+| Glue Job | Trạng thái | Thời gian chạy | DPU Seconds |
 |---|---|---:|---:|
-| Baseline | SUCCEEDED | 99 seconds | 199 |
-| Optimized | SUCCEEDED | 88 seconds | 177 |
+| Baseline | SUCCEEDED | 99 giây | 199 |
+| Optimized | SUCCEEDED | 88 giây | 177 |
 
-Both jobs completed successfully.
+Cả hai Glue Job đều thực thi thành công.
 
-## 8. AWS Resource Inventory
+Kết quả cho thấy phiên bản Optimized có thời gian chạy và mức tiêu thụ DPU thấp hơn phiên bản Baseline.
 
-The following resources were verified:
+## 8. Thống kê tài nguyên AWS
 
-| Resource | Count | Status |
+Các tài nguyên của dự án đã được kiểm tra:
+
+| Tài nguyên | Số lượng | Trạng thái |
 |---|---:|---|
 | CloudFormation Stack | 1 | CREATE_COMPLETE |
-| Glue Jobs | 2 | Available |
-| Glue Crawlers | 2 | Available |
-| Glue Workflows | 1 | Available |
-| Glue Catalog Tables | 3 | Available |
+| Glue Jobs | 2 | Khả dụng |
+| Glue Crawlers | 2 | Khả dụng |
+| Glue Workflows | 1 | Khả dụng |
+| Glue Catalog Tables | 3 | Khả dụng |
 
-### 8.1 S3 Object Inventory
+### 8.1. Thống kê đối tượng S3
 
-| S3 Prefix | Objects | Total Size |
+| Đường dẫn S3 | Số đối tượng | Tổng dung lượng |
 |---|---:|---:|
-| raw/sales/ | 2 | 545,887 bytes |
-| curated/sales/ | 96 | 383,138 bytes |
-| experimental/curated/sales/ | 12 | 136,181 bytes |
+| raw/sales/ | 2 | 545.887 bytes |
+| curated/sales/ | 96 | 383.138 bytes |
+| experimental/curated/sales/ | 12 | 136.181 bytes |
 
-The optimized dataset contains fewer Parquet objects and occupies less storage than the baseline dataset.
+Kết quả cho thấy bộ dữ liệu Optimized có số lượng file Parquet ít hơn và dung lượng lưu trữ thấp hơn so với bộ dữ liệu Baseline.
 
-### 8.2 Exported Results
+### 8.2. Xuất kết quả thống kê
 
-The AWS resource inventory was exported into JSON and TXT files:
+Các kết quả kiểm tra tài nguyên AWS được xuất thành các file JSON và TXT:
 
 - stack-inventory.json
 - glue-jobs.json
@@ -193,34 +206,38 @@ The AWS resource inventory was exported into JSON and TXT files:
 - glue-tables.json
 - s3-object-inventory.txt
 
-All five JSON files passed JSON parsing validation.
+Cả năm file JSON đều vượt qua bước kiểm tra cú pháp và phân tích dữ liệu JSON.
 
-## 9. Evidence
-
-Evidence screenshots are stored in:
-
-`tuan_4/evidence/tien/`
-
-| Screenshot | Description |
-|---|---|
-| 32 | IAM and Glue Job Security |
-| 33 | Crawler Security |
-| 34 | S3 Security |
-| 35 | Resource Tags |
-| 36 | Glue Data Catalog |
-| 37 | Athena and CloudWatch Monitoring |
-| 38 | AWS Resource Inventory |
-
-Exported AWS results are stored in:
+Các file được lưu tại:
 
 `tuan_4/results/tien/T06/`
 
-## 10. Conclusion
+## 9. Minh chứng thực hiện
 
-The T06 task successfully verified the security configuration, IAM execution roles, Glue jobs, crawlers, S3 bucket protection, resource tagging, Glue Data Catalog and AWS resource inventory.
+Các ảnh minh chứng được lưu tại:
 
-Both baseline and optimized Glue jobs completed successfully. The project resources were identified and their configurations were exported for documentation and future verification.
+`tuan_4/evidence/tien/`
 
-The validation also identified configurations that could be improved in future work, including explicit CloudWatch log retention and Athena query output configuration.
+| Ảnh minh chứng | Nội dung |
+|---|---|
+| 32 | Kiểm tra IAM và bảo mật Glue Job |
+| 33 | Kiểm tra bảo mật Crawler |
+| 34 | Kiểm tra bảo mật S3 |
+| 35 | Kiểm tra Resource Tags |
+| 36 | Kiểm tra Glue Data Catalog |
+| 37 | Kiểm tra Athena và CloudWatch |
+| 38 | Thống kê tài nguyên AWS |
 
-**Overall result: AWS Security and Resource Inventory Validation Completed.**
+Các kết quả AWS đã xuất được lưu tại:
+
+`tuan_4/results/tien/T06/`
+
+## 10. Kết luận
+
+Nhiệm vụ T06 đã hoàn thành việc kiểm tra cấu hình bảo mật, quyền thực thi IAM, Glue Jobs, Crawlers, bảo vệ S3 Bucket, Resource Tags, Glue Data Catalog và thống kê tài nguyên AWS.
+
+Cả hai Glue Job Baseline và Optimized đều thực thi thành công. Các tài nguyên của dự án đã được kiểm tra và xuất kết quả phục vụ công tác lưu trữ, báo cáo và đối chiếu.
+
+Thông qua quá trình kiểm tra, nhóm cũng xác định được một số cấu hình có thể cải thiện trong tương lai, bao gồm thiết lập thời gian lưu trữ CloudWatch Logs và cấu hình vị trí lưu kết quả truy vấn Athena.
+
+**Kết quả: Hoàn thành kiểm tra bảo mật AWS, giám sát và thống kê tài nguyên.**
