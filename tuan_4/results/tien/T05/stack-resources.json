@@ -1,0 +1,44 @@
+{
+    "StackResourceSummaries": [
+        {
+            "LogicalResourceId": "RetailCuratedTrigger",
+            "PhysicalResourceId": "retail-curated-trigger",
+            "ResourceType": "AWS::Glue::Trigger",
+            "LastUpdatedTimestamp": "2026-12-27T10:49:43.326000+00:00",
+            "ResourceStatus": "CREATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "LogicalResourceId": "RetailETLTrigger",
+            "PhysicalResourceId": "retail-etl-trigger",
+            "ResourceType": "AWS::Glue::Trigger",
+            "LastUpdatedTimestamp": "2026-12-27T10:49:43.353000+00:00",
+            "ResourceStatus": "CREATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "LogicalResourceId": "RetailETLWorkflow",
+            "PhysicalResourceId": "retail-etl-workflow",
+            "ResourceType": "AWS::Glue::Workflow",
+            "LastUpdatedTimestamp": "2026-12-27T10:49:40.276000+00:00",
+            "ResourceStatus": "CREATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        },
+        {
+            "LogicalResourceId": "RetailScheduledTrigger",
+            "PhysicalResourceId": "retail-scheduled-trigger",
+            "ResourceType": "AWS::Glue::Trigger",
+            "LastUpdatedTimestamp": "2026-12-27T10:49:43.571000+00:00",
+            "ResourceStatus": "CREATE_COMPLETE",
+            "DriftInformation": {
+                "StackResourceDriftStatus": "NOT_CHECKED"
+            }
+        }
+    ]
+}

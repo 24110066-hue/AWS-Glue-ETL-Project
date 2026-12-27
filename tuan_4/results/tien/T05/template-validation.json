@@ -1,0 +1,30 @@
+{
+    "Parameters": [
+        {
+            "ParameterKey": "CuratedCrawlerName",
+            "DefaultValue": "retail-curated-crawler",
+            "NoEcho": false
+        },
+        {
+            "ParameterKey": "ScheduleExpression",
+            "DefaultValue": "cron(30 17 21 12 ? 2026)",
+            "NoEcho": false
+        },
+        {
+            "ParameterKey": "GlueJobName",
+            "DefaultValue": "retail-csv-to-parquet",
+            "NoEcho": false
+        },
+        {
+            "ParameterKey": "RawCrawlerName",
+            "DefaultValue": "retail-raw-crawler",
+            "NoEcho": false
+        },
+        {
+            "ParameterKey": "WorkflowName",
+            "DefaultValue": "retail-etl-workflow",
+            "NoEcho": false
+        }
+    ],
+    "Description": "Week 3 Infrastructure as Code for Retail ETL Pipeline. AWS Glue Workflow with scheduled and conditional triggers.\n"
+}
