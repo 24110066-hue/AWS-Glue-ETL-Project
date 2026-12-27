@@ -1,0 +1,82 @@
+{
+    "Stacks": [
+        {
+            "StackId": "arn:aws:cloudformation:us-east-1:895744494442:stack/retail-etl-week4-stack/34c16440-01e3-11f2-b395-0e7efe71f17d",
+            "StackName": "retail-etl-week4-stack",
+            "Description": "Week 3 Infrastructure as Code for Retail ETL Pipeline. AWS Glue Workflow with scheduled and conditional triggers.\n",
+            "Parameters": [
+                {
+                    "ParameterKey": "CuratedCrawlerName",
+                    "ParameterValue": "retail-curated-crawler"
+                },
+                {
+                    "ParameterKey": "ScheduleExpression",
+                    "ParameterValue": "cron(09 11 27 12 ? 2026)"
+                },
+                {
+                    "ParameterKey": "GlueJobName",
+                    "ParameterValue": "retail-csv-to-parquet"
+                },
+                {
+                    "ParameterKey": "RawCrawlerName",
+                    "ParameterValue": "retail-raw-crawler"
+                },
+                {
+                    "ParameterKey": "WorkflowName",
+                    "ParameterValue": "retail-etl-workflow"
+                }
+            ],
+            "CreationTime": "2026-12-27T10:49:35.659000+00:00",
+            "RollbackConfiguration": {},
+            "StackStatus": "CREATE_COMPLETE",
+            "DisableRollback": false,
+            "DeploymentConfig": {
+                "Mode": "STANDARD",
+                "DisableRollback": false
+            },
+            "NotificationARNs": [],
+            "Outputs": [
+                {
+                    "OutputKey": "ETLTriggerName",
+                    "OutputValue": "retail-etl-trigger"
+                },
+                {
+                    "OutputKey": "WorkflowName",
+                    "OutputValue": "retail-etl-workflow"
+                },
+                {
+                    "OutputKey": "ScheduledTriggerName",
+                    "OutputValue": "retail-scheduled-trigger"
+                },
+                {
+                    "OutputKey": "CuratedTriggerName",
+                    "OutputValue": "retail-curated-trigger"
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "aws-glue-etl"
+                },
+                {
+                    "Key": "Owner",
+                    "Value": "24110066-24110061"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "Week4"
+                }
+            ],
+            "EnableTerminationProtection": false,
+            "DriftInformation": {
+                "StackDriftStatus": "NOT_CHECKED"
+            },
+            "LastOperations": [
+                {
+                    "OperationType": "CREATE_STACK",
+                    "OperationId": "34c36010-01e3-11f2-b395-0e7efe71f17d"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,6 @@
+{
+    "JobNames": [
+        "retail-csv-to-parquet",
+        "retail-csv-to-parquet-optimized"
+    ]
+}
