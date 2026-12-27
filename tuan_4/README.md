@@ -77,18 +77,28 @@ tuan_4/
 
 ## 6. Minh chứng
 - Trần Nguyễn Tân Tiến: 41 ảnh minh chứng.
-- Nguyễn Hữu Vinh: 38 ảnh minh chứng.
+- Nguyễn Hữu Vinh: 39 ảnh minh chứng.
 
 Kết quả JSON, TXT và dữ liệu sao lưu được lưu trong thư mục results.
 
 ## 7. Dọn dẹp và bàn giao
-- Xóa CloudFormation Workflow stack.
-- Xóa Glue Jobs và Crawlers theo kế hoạch Cleanup.
-- Xóa các bảng và Glue Database.
-- Sao lưu dữ liệu S3 trước khi xóa bucket.
-- Xác nhận tài nguyên AWS đã được dọn dẹp.
 
-Dữ liệu sao lưu của Vinh được lưu trong results/vinh/V05/.
+Quá trình Cleanup được thực hiện theo hai giai đoạn:
+
+**Giai đoạn 1 – T07: CloudFormation Cleanup**
+- Xóa CloudFormation Stack `retail-etl-week4-stack`.
+- Xóa Glue Workflow và ba Trigger liên quan.
+- Giữ lại hai Glue Jobs, hai Glue Crawlers, Glue Database và S3 Bucket để bảo toàn dữ liệu ETL.
+
+**Giai đoạn 2 – V05: Final AWS Resource Cleanup**
+- Sao lưu toàn bộ dữ liệu S3 trước khi xóa.
+- Xóa hai Glue Jobs và hai Glue Crawlers.
+- Xóa các bảng và Glue Database.
+- Xóa S3 Bucket của dự án.
+- Kiểm tra trạng thái tài nguyên sau Cleanup.
+
+Dữ liệu sao lưu của Nguyễn Hữu Vinh được lưu tại:
+`tuan_4/results/vinh/V05/`
 
 ## 8. Kết luận
 Tuần 4 đã hoàn thành các nội dung kiểm thử, xác thực dữ liệu, tối ưu ETL, tự động hóa Workflow, kiểm tra bảo mật và dọn dẹp tài nguyên.
