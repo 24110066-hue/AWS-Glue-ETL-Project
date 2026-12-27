@@ -1,0 +1,15 @@
+2026-12-27 15:20:31      12012 experimental/curated/sales/year=2026/month=1/part-00000-32292ac3-db19-4d38-b992-594eff68f628.c000.snappy.parquet
+2026-12-27 15:20:32      12744 experimental/curated/sales/year=2026/month=10/part-00000-32292ac3-db19-4d38-b992-594eff68f628.c000.snappy.parquet
+2026-12-27 15:20:32      12063 experimental/curated/sales/year=2026/month=11/part-00000-32292ac3-db19-4d38-b992-594eff68f628.c000.snappy.parquet
+2026-12-27 15:20:32       3080 experimental/curated/sales/year=2026/month=12/part-00000-32292ac3-db19-4d38-b992-594eff68f628.c000.snappy.parquet
+2026-12-27 15:20:31      11404 experimental/curated/sales/year=2026/month=2/part-00000-32292ac3-db19-4d38-b992-594eff68f628.c000.snappy.parquet
+2026-12-27 15:20:31      12165 experimental/curated/sales/year=2026/month=3/part-00000-32292ac3-db19-4d38-b992-594eff68f628.c000.snappy.parquet
+2026-12-27 15:20:31      11821 experimental/curated/sales/year=2026/month=4/part-00000-32292ac3-db19-4d38-b992-594eff68f628.c000.snappy.parquet
+2026-12-27 15:20:31      12129 experimental/curated/sales/year=2026/month=5/part-00000-32292ac3-db19-4d38-b992-594eff68f628.c000.snappy.parquet
+2026-12-27 15:20:32      11687 experimental/curated/sales/year=2026/month=6/part-00000-32292ac3-db19-4d38-b992-594eff68f628.c000.snappy.parquet
+2026-12-27 15:20:32      12569 experimental/curated/sales/year=2026/month=7/part-00000-32292ac3-db19-4d38-b992-594eff68f628.c000.snappy.parquet
+2026-12-27 15:20:32      12247 experimental/curated/sales/year=2026/month=8/part-00000-32292ac3-db19-4d38-b992-594eff68f628.c000.snappy.parquet
+2026-12-27 15:20:32      12260 experimental/curated/sales/year=2026/month=9/part-00000-32292ac3-db19-4d38-b992-594eff68f628.c000.snappy.parquet
+
+Total Objects: 12
+   Total Size: 136181

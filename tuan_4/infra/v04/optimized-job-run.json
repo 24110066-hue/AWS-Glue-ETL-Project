@@ -1,0 +1,24 @@
+{
+    "JobRun": {
+        "Id": "jr_f4728c3a94ca53a3b930c49973b2bbf5acaf3054316dcbc086ef3ffb42ad1a4c",
+        "Attempt": 0,
+        "JobName": "retail-csv-to-parquet-optimized",
+        "JobMode": "SCRIPT",
+        "JobRunQueuingEnabled": false,
+        "StartedOn": "2026-12-27T15:19:11.935000+00:00",
+        "LastModifiedOn": "2026-12-27T15:20:48.798000+00:00",
+        "CompletedOn": "2026-12-27T15:20:48.798000+00:00",
+        "JobRunState": "SUCCEEDED",
+        "PredecessorRuns": [],
+        "AllocatedCapacity": 2,
+        "ExecutionTime": 88,
+        "Timeout": 15,
+        "MaxCapacity": 2.0,
+        "WorkerType": "G.1X",
+        "NumberOfWorkers": 2,
+        "LogGroupName": "/aws-glue/jobs",
+        "GlueVersion": "5.0",
+        "DPUSeconds": 177.0,
+        "ExecutionClass": "STANDARD"
+    }
+}
