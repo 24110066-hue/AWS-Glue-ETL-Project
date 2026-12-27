@@ -1,0 +1,44 @@
+{
+    "Crawler": {
+        "Name": "retail-raw-crawler",
+        "Role": "LabRole",
+        "Targets": {
+            "S3Targets": [
+                {
+                    "Path": "s3://aws-glue-etl-24110066-24110061/raw/sales/",
+                    "Exclusions": []
+                }
+            ],
+            "JdbcTargets": [],
+            "MongoDBTargets": [],
+            "DynamoDBTargets": [],
+            "CatalogTargets": [],
+            "DeltaTargets": [],
+            "IcebergTargets": [],
+            "HudiTargets": [],
+            "LineageTargets": []
+        },
+        "DatabaseName": "retail_etl_db",
+        "Classifiers": [],
+        "RecrawlPolicy": {
+            "RecrawlBehavior": "CRAWL_EVERYTHING"
+        },
+        "SchemaChangePolicy": {
+            "UpdateBehavior": "UPDATE_IN_DATABASE",
+            "DeleteBehavior": "DEPRECATE_IN_DATABASE"
+        },
+        "LineageConfiguration": {
+            "CrawlerLineageSettings": "DISABLE"
+        },
+        "State": "READY",
+        "TablePrefix": "raw_",
+        "CrawlElapsedTime": 0,
+        "CreationTime": "2026-12-27T10:14:45+00:00",
+        "LastUpdated": "2026-12-27T10:14:45+00:00",
+        "Version": 1,
+        "LakeFormationConfiguration": {
+            "UseLakeFormationCredentials": false,
+            "AccountId": ""
+        }
+    }
+}
