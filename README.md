@@ -1,4 +1,4 @@
-# AWS GLUE ETL PIPELINE – CHUYỂN ĐỔI CSV SANG PARQUET BẰNG PYSPARK
+﻿# AWS GLUE ETL PIPELINE – CHUYỂN ĐỔI CSV SANG PARQUET BẰNG PYSPARK
 
 <p align="center">
   <strong>PROJECT: ETL PIPELINE WITH AWS GLUE</strong><br>
@@ -96,6 +96,9 @@ Các mục tiêu chính:
 ## 5. KIẾN TRÚC TỔNG QUAN HỆ THỐNG
 
 ### 5.1. Sơ đồ kiến trúc ETL
+
+![Kiến trúc hệ thống ETL](tuan_3/diagrams/week3-architecture.png)
+
 
 ```text
                  SALES DATA (CSV)
@@ -419,7 +422,7 @@ Sau khi sao lưu dữ liệu:
 
 Dữ liệu backup được lưu tại:
 
-` t u a n _ 4 / r e s u l t s / v i n h / V 0 5 / `
+` tuan_4/results/vinh/V05/ `
 
 Thư mục chứa 203 file, tổng dung lượng 1.102.133 bytes theo kết quả giải nén đã ghi nhận.
 
@@ -484,7 +487,7 @@ AWS-Glue-ETL-Project/
 
 **Bước 1:** Chuẩn bị tài khoản AWS và cấu hình AWS CLI.
 
-**Bước 2:** Tạo IAM Role có đầy đủ quyền cần thiết cho Glue, S3, CloudFormation và Athena.
+**Bước 2:** Sử dụng IAM LabRole có sẵn trong AWS Academy Learner Lab. Không tạo IAM User hoặc IAM Role mới.
 
 **Bước 3:** Tạo S3 Bucket và các thư mục raw, curated, scripts, temp và athena-results.
 
@@ -561,3 +564,12 @@ Repository được lưu trữ trên GitHub nhằm phục vụ việc quản lý
 **Học kỳ:** HK1 – 2026–2027
 
 **KẾT THÚC DỰ ÁN**
+
+## BÁO CÁO VÀ TÀI LIỆU NGHIỆM THU CUỐI KỲ
+
+- [Báo cáo tổng kết cả 4 tuần](tuan_4/docs/bao_cao_cuoi_ky.md)
+- [Báo cáo tuần 4 và SHA từng nhiệm vụ](tuan_4/docs/bao_cao_tuan_4.md)
+- [Worklog tuần 4](tuan_4/docs/worklog.csv)
+- [Sơ đồ kiến trúc](tuan_3/diagrams/week3-architecture.png)
+- [Báo cáo Cleanup cuối kỳ](tuan_4/docs/final-resource-cleanup.md)
+

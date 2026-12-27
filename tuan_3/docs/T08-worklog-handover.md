@@ -1,4 +1,4 @@
-# TUẦN 3 – WORKLOG VÀ BÀN GIAO KẾT QUẢ KIỂM THỬ
+﻿# TUẦN 3 – WORKLOG VÀ BÀN GIAO KẾT QUẢ KIỂM THỬ
 
 **Người thực hiện:** Trần Nguyễn Tân Tiến – 24110061
 
@@ -48,7 +48,7 @@ File tổng hợp:
 
 File log minh chứng:
 
-[T08-worklog-tien.txt](../evidence/tien/T08-worklog-tien.txt)
+Nhật ký PowerShell được lưu trên máy cá nhân. Thời gian thực tế đã được tổng hợp trong worklog.csv.
 
 Giờ dự kiến và giờ thực tế được trình bày riêng biệt.
 

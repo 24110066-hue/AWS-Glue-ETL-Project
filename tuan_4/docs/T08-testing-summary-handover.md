@@ -1,4 +1,4 @@
-# TUẦN 4 – T08: TỔNG HỢP KẾT QUẢ KIỂM THỬ VÀ BÀN GIAO
+﻿# TUẦN 4 – T08: TỔNG HỢP KẾT QUẢ KIỂM THỬ VÀ BÀN GIAO
 
 ## 1. Thông tin sinh viên
 
@@ -329,7 +329,7 @@ Commit bổ sung ảnh minh chứng cleanup:
 
 ### T08 – Tổng hợp và bàn giao
 
-SHA commit của nhiệm vụ T08 sẽ được bổ sung vào báo cáo tổng hợp cuối kỳ sau khi hoàn thành commit và push.
+Commit SHA: `dbee5d5a962849c2ccf2e8f513adfea637d9b944`
 
 ## 13. Bàn giao công việc cho trưởng nhóm
 
