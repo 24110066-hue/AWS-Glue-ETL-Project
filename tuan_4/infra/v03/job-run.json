@@ -1,0 +1,29 @@
+{
+    "JobRuns": [
+        {
+            "Id": "jr_4bc7b486ce3f23427a4667c5c313aa03783a83eb9a4fe6bf8d3f53b05c207bba",
+            "Attempt": 0,
+            "TriggerName": "retail-etl-trigger",
+            "JobName": "retail-csv-to-parquet",
+            "JobMode": "SCRIPT",
+            "JobRunQueuingEnabled": false,
+            "StartedOn": "2026-12-27T11:10:19.900000+00:00",
+            "LastModifiedOn": "2026-12-27T11:12:08.012000+00:00",
+            "CompletedOn": "2026-12-27T11:12:08.012000+00:00",
+            "JobRunState": "SUCCEEDED",
+            "Arguments": {},
+            "PredecessorRuns": [],
+            "AllocatedCapacity": 2,
+            "ExecutionTime": 99,
+            "Timeout": 15,
+            "MaxCapacity": 2.0,
+            "WorkerType": "G.1X",
+            "NumberOfWorkers": 2,
+            "LogGroupName": "/aws-glue/jobs",
+            "GlueVersion": "5.0",
+            "DPUSeconds": 199.0,
+            "ExecutionClass": "STANDARD"
+        }
+    ],
+    "NextToken": "AAMA-EFRSURBSGpsQWpUb0JTeTNQOU5ScnI1SXEzWW1qb1RNUmhaMVFBYnIrZnQ3SXYweEdRR0E3MVo5OEt3L2JJZTJQU3VPc1VIOUFBQUFmakI4QmdrcWhraUc5dzBCQndhZ2J6QnRBZ0VBTUdnR0NTcUdTSWIzRFFFSEFUQWVCZ2xnaGtnQlpRTUVBUzR3RVFRTTRtamR0c1k1aVhwSWhwZ1pBZ0VRZ0R1QjlLNkl0UXg2REhLcy9NSHVoUkhQWWNkVE1IVVYxb3ErUmg2dTAzQnVBYzJmbG11VTY0bnllS1Focm9KSEZHcHBNdWdtNWdsUXRUNmo0dz09V_tuZd-j6boiLEBK_3owGgYZFs7Ii4usGCDzz-HNci2fCG7MvPxvQn4Uel-tl0c4gFJCwURAq5k-qsSzl9O31jRLHzebvz2-1-vW_eH-_S-O-fPvVxlClQazAjyw8UEooIqctu-fhD00OKiXu11fvCqFv645Qz-h1FytyAK2rkhv1P18fUZv_y54kmKKU0hd4Z2meLPW4WO8N67MP5EbodgnvJvVL_qZ5Jk8shyo9mWYKOLffewwyvXTJBjXgJvFoz5KD8GMkGwuB5dV4wG8yYna5oqh6n-7gufYO6HxtOs3_x7Ttychndzx5d4UrGxtCbNXg2StMoUFaVoCctiPTWzlO2ZwfqYhem6EwzCMKq0yKYOd"
+}

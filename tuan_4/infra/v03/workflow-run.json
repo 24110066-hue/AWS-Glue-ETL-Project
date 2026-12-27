@@ -1,0 +1,183 @@
+{
+    "Run": {
+        "Name": "retail-etl-workflow",
+        "WorkflowRunId": "wr_60d95516c0c7c7a6fd161572946722b8cc21a911d29a2bab17a7820e80f3f1cd",
+        "WorkflowRunProperties": {},
+        "StartedOn": "2026-12-27T11:09:19.262000+00:00",
+        "CompletedOn": "2026-12-27T11:12:08.012000+00:00",
+        "Status": "COMPLETED",
+        "Statistics": {
+            "TotalActions": 3,
+            "TimeoutActions": 0,
+            "FailedActions": 0,
+            "StoppedActions": 0,
+            "SucceededActions": 3,
+            "RunningActions": 0,
+            "ErroredActions": 0,
+            "WaitingActions": 0
+        },
+        "Graph": {
+            "Nodes": [
+                {
+                    "Type": "TRIGGER",
+                    "Name": "retail-curated-trigger",
+                    "UniqueId": "wnode_8154601ff62cc0bd52d39b0d60c83a2292f1da723dd899c4ada307c886c96745",
+                    "TriggerDetails": {
+                        "Trigger": {
+                            "Name": "retail-curated-trigger",
+                            "WorkflowName": "retail-etl-workflow",
+                            "Type": "CONDITIONAL",
+                            "State": "ACTIVATED",
+                            "Actions": [
+                                {
+                                    "Arguments": {},
+                                    "CrawlerName": "retail-curated-crawler"
+                                }
+                            ],
+                            "Predicate": {
+                                "Logical": "AND",
+                                "Conditions": [
+                                    {
+                                        "LogicalOperator": "EQUALS",
+                                        "JobName": "retail-csv-to-parquet",
+                                        "State": "SUCCEEDED"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                {
+                    "Type": "TRIGGER",
+                    "Name": "retail-etl-trigger",
+                    "UniqueId": "wnode_0b84a03739be87ac38ac4e308b55f1af8d49ada344fcae38418b9bf643a0db3a",
+                    "TriggerDetails": {
+                        "Trigger": {
+                            "Name": "retail-etl-trigger",
+                            "WorkflowName": "retail-etl-workflow",
+                            "Type": "CONDITIONAL",
+                            "State": "ACTIVATED",
+                            "Actions": [
+                                {
+                                    "JobName": "retail-csv-to-parquet",
+                                    "Arguments": {}
+                                }
+                            ],
+                            "Predicate": {
+                                "Logical": "AND",
+                                "Conditions": [
+                                    {
+                                        "LogicalOperator": "EQUALS",
+                                        "CrawlerName": "retail-raw-crawler",
+                                        "CrawlState": "SUCCEEDED"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                },
+                {
+                    "Type": "TRIGGER",
+                    "Name": "retail-scheduled-trigger",
+                    "UniqueId": "wnode_e26e5a360378a41981cd8bd8734a75cd2940409280adc0ada546e0154f7029f7",
+                    "TriggerDetails": {
+                        "Trigger": {
+                            "Name": "retail-scheduled-trigger",
+                            "WorkflowName": "retail-etl-workflow",
+                            "Type": "SCHEDULED",
+                            "State": "ACTIVATED",
+                            "Schedule": "cron(09 11 27 12 ? 2026)",
+                            "Actions": [
+                                {
+                                    "Arguments": {},
+                                    "CrawlerName": "retail-raw-crawler"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "Type": "CRAWLER",
+                    "Name": "retail-curated-crawler",
+                    "UniqueId": "wnode_44bac06f03997f0f7069fd0fad793cf32032b9aedda6115a233f6f55a9e2ca85",
+                    "CrawlerDetails": {
+                        "Crawls": [
+                            {
+                                "State": "SUCCEEDED",
+                                "StartedOn": "2026-12-27T11:12:39+00:00"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "Type": "JOB",
+                    "Name": "retail-csv-to-parquet",
+                    "UniqueId": "wnode_4512a434d04d0cbe69de7d4292769f841b476e999fd526edfb7836472d4e3ae7",
+                    "JobDetails": {
+                        "JobRuns": [
+                            {
+                                "Id": "jr_4bc7b486ce3f23427a4667c5c313aa03783a83eb9a4fe6bf8d3f53b05c207bba",
+                                "Attempt": 0,
+                                "TriggerName": "retail-etl-trigger",
+                                "JobName": "retail-csv-to-parquet",
+                                "JobMode": "SCRIPT",
+                                "JobRunQueuingEnabled": false,
+                                "StartedOn": "2026-12-27T11:10:19.900000+00:00",
+                                "LastModifiedOn": "2026-12-27T11:12:08.012000+00:00",
+                                "CompletedOn": "2026-12-27T11:12:08.012000+00:00",
+                                "JobRunState": "SUCCEEDED",
+                                "Arguments": {},
+                                "PredecessorRuns": [],
+                                "AllocatedCapacity": 2,
+                                "ExecutionTime": 99,
+                                "Timeout": 15,
+                                "MaxCapacity": 2.0,
+                                "WorkerType": "G.1X",
+                                "NumberOfWorkers": 2,
+                                "LogGroupName": "/aws-glue/jobs",
+                                "GlueVersion": "5.0",
+                                "DPUSeconds": 199.0,
+                                "ExecutionClass": "STANDARD"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "Type": "CRAWLER",
+                    "Name": "retail-raw-crawler",
+                    "UniqueId": "wnode_8a692abdebd68f2a1925d4ea8cafb224439fd197ad107048304f1b92d1e3ca28",
+                    "CrawlerDetails": {
+                        "Crawls": [
+                            {
+                                "State": "SUCCEEDED",
+                                "StartedOn": "2026-12-27T11:09:19+00:00"
+                            }
+                        ]
+                    }
+                }
+            ],
+            "Edges": [
+                {
+                    "SourceId": "wnode_8154601ff62cc0bd52d39b0d60c83a2292f1da723dd899c4ada307c886c96745",
+                    "DestinationId": "wnode_44bac06f03997f0f7069fd0fad793cf32032b9aedda6115a233f6f55a9e2ca85"
+                },
+                {
+                    "SourceId": "wnode_0b84a03739be87ac38ac4e308b55f1af8d49ada344fcae38418b9bf643a0db3a",
+                    "DestinationId": "wnode_4512a434d04d0cbe69de7d4292769f841b476e999fd526edfb7836472d4e3ae7"
+                },
+                {
+                    "SourceId": "wnode_e26e5a360378a41981cd8bd8734a75cd2940409280adc0ada546e0154f7029f7",
+                    "DestinationId": "wnode_8a692abdebd68f2a1925d4ea8cafb224439fd197ad107048304f1b92d1e3ca28"
+                },
+                {
+                    "SourceId": "wnode_8a692abdebd68f2a1925d4ea8cafb224439fd197ad107048304f1b92d1e3ca28",
+                    "DestinationId": "wnode_0b84a03739be87ac38ac4e308b55f1af8d49ada344fcae38418b9bf643a0db3a"
+                },
+                {
+                    "SourceId": "wnode_4512a434d04d0cbe69de7d4292769f841b476e999fd526edfb7836472d4e3ae7",
+                    "DestinationId": "wnode_8154601ff62cc0bd52d39b0d60c83a2292f1da723dd899c4ada307c886c96745"
+                }
+            ]
+        }
+    }
+}

@@ -1,0 +1,61 @@
+{
+    "Triggers": [
+        {
+            "Name": "retail-curated-trigger",
+            "WorkflowName": "retail-etl-workflow",
+            "Type": "CONDITIONAL",
+            "State": "ACTIVATED",
+            "Actions": [
+                {
+                    "Arguments": {},
+                    "CrawlerName": "retail-curated-crawler"
+                }
+            ],
+            "Predicate": {
+                "Logical": "AND",
+                "Conditions": [
+                    {
+                        "LogicalOperator": "EQUALS",
+                        "JobName": "retail-csv-to-parquet",
+                        "State": "SUCCEEDED"
+                    }
+                ]
+            }
+        },
+        {
+            "Name": "retail-etl-trigger",
+            "WorkflowName": "retail-etl-workflow",
+            "Type": "CONDITIONAL",
+            "State": "ACTIVATED",
+            "Actions": [
+                {
+                    "JobName": "retail-csv-to-parquet",
+                    "Arguments": {}
+                }
+            ],
+            "Predicate": {
+                "Logical": "AND",
+                "Conditions": [
+                    {
+                        "LogicalOperator": "EQUALS",
+                        "CrawlerName": "retail-raw-crawler",
+                        "CrawlState": "SUCCEEDED"
+                    }
+                ]
+            }
+        },
+        {
+            "Name": "retail-scheduled-trigger",
+            "WorkflowName": "retail-etl-workflow",
+            "Type": "SCHEDULED",
+            "State": "ACTIVATED",
+            "Schedule": "cron(09 11 27 12 ? 2026)",
+            "Actions": [
+                {
+                    "Arguments": {},
+                    "CrawlerName": "retail-raw-crawler"
+                }
+            ]
+        }
+    ]
+}
