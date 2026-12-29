@@ -1,0 +1,41 @@
+{
+    "Runs": [
+        {
+            "Name": "retail-etl-workflow",
+            "WorkflowRunId": "wr_0d3b9dba5dd017701ab2d9c485aa48059cf04a93376c1cf36e7ee34233a5a21e",
+            "WorkflowRunProperties": {},
+            "StartedOn": "2026-12-29T11:05:28.178000+00:00",
+            "CompletedOn": "2026-12-29T11:05:28.199000+00:00",
+            "Status": "ERROR",
+            "ErrorMessage": "Max concurrent runs exceeded",
+            "Statistics": {
+                "TotalActions": 3,
+                "TimeoutActions": 0,
+                "FailedActions": 0,
+                "StoppedActions": 0,
+                "SucceededActions": 0,
+                "RunningActions": 0,
+                "ErroredActions": 0,
+                "WaitingActions": 0
+            }
+        },
+        {
+            "Name": "retail-etl-workflow",
+            "WorkflowRunId": "wr_27d0d94faa892ec5367371a8e268b46dc85ead94cab136e86ecaf8cffd923457",
+            "WorkflowRunProperties": {},
+            "StartedOn": "2026-12-29T11:03:27.899000+00:00",
+            "CompletedOn": "2026-12-29T11:09:29.137000+00:00",
+            "Status": "COMPLETED",
+            "Statistics": {
+                "TotalActions": 3,
+                "TimeoutActions": 0,
+                "FailedActions": 0,
+                "StoppedActions": 0,
+                "SucceededActions": 3,
+                "RunningActions": 0,
+                "ErroredActions": 0,
+                "WaitingActions": 0
+            }
+        }
+    ]
+}
