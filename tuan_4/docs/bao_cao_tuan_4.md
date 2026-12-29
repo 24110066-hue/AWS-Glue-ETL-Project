@@ -255,7 +255,7 @@ Hai phiên bản Baseline và Optimized có kết quả dữ liệu tương đư
 
 Việc sử dụng coalesce(1) trước khi ghi dữ liệu giúp giảm số lượng file Parquet nhỏ trong bộ dữ liệu thử nghiệm.
 
-Mức cải thiện Runtime và DPU được ghi nhận từ hai lần chạy thực tế trong tuần 4, chưa đại diện cho mọi khối lượng dữ liệu hoặc mọi lần thực thigit add 
+Mức cải thiện Runtime và DPU được ghi nhận từ hai lần chạy thực tế trong Tuần 4, chưa đại diện cho mọi khối lượng dữ liệu hoặc mọi lần thực thi.
 
 ## 11. CloudFormation và Cleanup
 
