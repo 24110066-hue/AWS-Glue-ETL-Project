@@ -21,14 +21,14 @@ Kết quả kiểm tra ban đầu:
 - 3 Glue Catalog Tables.
 - 1 Amazon S3 Bucket chứa 207 objects, tổng dung lượng 1.102.133 bytes.
 
+
 ## 3. Sao lưu dữ liệu
 
-Đã đồng bộ dữ liệu từ Amazon S3 về AWS CloudShell và tải bản sao lưu về máy tính.
+Nhóm đã đồng bộ dữ liệu từ Amazon S3 về AWS CloudShell và tải bản sao lưu `week4-v05-s3-backup.zip` về máy tính.
 
-- File backup: week4-v05-s3-backup.zip.
-- Số file giải nén: 203.
-- Tổng dung lượng: 1.102.133 bytes.
+Đối chiếu thư mục `tuan_4/results/vinh/V05/` trên GitHub tại commit `cd9b2c5`, nhóm ghi nhận **207 tệp**, tổng dung lượng **1.118.114 byte**. Phép đếm bỏ qua hai đối tượng đánh dấu thư mục S3 có kích thước 0 byte.
 
+Bản sao lưu và các minh chứng được lưu trong kho để phục vụ đối chiếu sau khi hoàn thành dự án.
 Dữ liệu được lưu tại:
 
 `tuan_4/results/vinh/V05/`

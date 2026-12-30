@@ -424,7 +424,7 @@ Dữ liệu backup được lưu tại:
 
 ` tuan_4/results/vinh/V05/ `
 
-Thư mục chứa 203 file, tổng dung lượng 1.102.133 bytes theo kết quả giải nén đã ghi nhận.
+Thư mục chứa Đối chiếu thư mục tuan_4/results/vinh/V05/ trên GitHub, bản sao lưu có 207 tệp, tổng dung lượng 1.118.114 byte. Số tệp đã loại hai đối tượng đánh dấu thư mục S3 có kích thước 0 byte.
 
 **Lưu ý:** Sau khi hoàn thành V05, các tài nguyên AWS của pipeline đã được dọn dẹp. Muốn chạy lại hệ thống cần triển khai và cấu hình lại các tài nguyên cần thiết.
 

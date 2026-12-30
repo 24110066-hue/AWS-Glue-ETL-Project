@@ -283,6 +283,8 @@ Xóa S3 Bucket của dự án.
 
 Kiểm tra trạng thái tài nguyên sau khi hoàn tất Cleanup.
 
+Đối chiếu thư mục tuan_4/results/vinh/V05/ trên GitHub, bản sao lưu có 207 tệp, tổng dung lượng 1.118.114 byte. Số tệp đã loại hai đối tượng đánh dấu thư mục S3 có kích thước 0 byte
+
 Bản sao lưu được lưu tại tuan_4/results/vinh/V05/ để phục vụ đối chiếu, kiểm tra và bàn giao.
 
 Như vậy, T07 phụ trách dọn dẹp hạ tầng tự động hóa, còn V05 phụ trách sao lưu và dọn dẹp các tài nguyên AWS còn lại của dự án.

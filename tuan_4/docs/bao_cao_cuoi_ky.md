@@ -144,11 +144,7 @@ Thời gian thực tế được ghi nhận theo từng thành viên và từng 
 
 ## 11. Công cụ AI hỗ trợ
 
-Nhóm sử dụng ChatGPT để tham khảo kiến trúc, hỗ trợ lập trình, viết truy vấn SQL, xây dựng CloudFormation Template, xử lý lỗi và tổng hợp tài liệu.
-
-Hai thành viên trực tiếp thực hiện triển khai, kiểm thử, xác minh kết quả và thu thập minh chứng trên AWS Learner Lab.
-
-Các thành viên chịu trách nhiệm giải thích mã nguồn và cấu hình của dự án trong quá trình vấn đáp.
+Nhóm sử dụng OpenAI Codex (GPT-6.2 Thinking) và ChatGPT để hỗ trợ tham khảo kiến trúc AWS, rà soát mã PySpark, đề xuất truy vấn Athena SQL, rà soát mẫu CloudFormation, phân tích lỗi và biên tập báo cáo. Hai thành viên trực tiếp triển khai, kiểm thử, đối chiếu kết quả và thu thập minh chứng trên AWS Learner Lab. Hai thành viên chịu trách nhiệm giải thích mã nguồn và cấu hình khi phản biện.
 
 ## 12. Tài liệu và mã nguồn
 
